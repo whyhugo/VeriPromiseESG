@@ -1,0 +1,49 @@
+# NTCIR-19 論文：投稿版、審稿意見與修稿
+
+〈TEAM\_10671 at the NTCIR-19 AI CUP-VeriPromise ESG Track: A Multi-Task Ensemble
+for Traditional Chinese ESG Promise Verification〉的正式投稿版、Overleaf 原始檔與
+審稿意見。修稿計畫見 [`REVISION_PLAN.md`](REVISION_PLAN.md)。
+
+`research/diagnosis/` 底下的 `paper_draft_zh_*.tex` 是另一個方向的草稿（標註規範的
+診斷），**不是**這篇投稿論文的前身，修稿時不要從那裡搬內容。
+
+## 檔案
+
+| 路徑 | 內容 | 來源 |
+|---|---|---|
+| `submitted/NTCIR-19_paper_80.pdf` | 正式繳交的 6 頁 PDF（paper id 80），**凍結，不要修改** | 待整理文件/ |
+| `submitted/TEAM_10671_ESG永續承諾驗證競賽_技術文件.pdf` | 競賽正式繳交的技術文件（15 頁，中文）；原本放在 `research/refs/TEAM_10671_competition_report_zh.pdf`，已移到這裡 | 待整理文件/ |
+| `src/main.tex` | Overleaf 原始檔，2026-10-24 匯出；內容與投稿 PDF 一致 | `VeriPromiseESG___NTCIR___19.zip` |
+| `src/ntcirsample.bib` | Overleaf 上的 bib | 同上 |
+| `src/figures/drawio_architecture.pdf` | 投稿版 Figure 1 實際使用的圖 | 同上 |
+| `src/figures/architecture.{pdf,png}` | 較早的架構圖，`main.tex` 沒有引用 | 同上 |
+| `reviews/*.docx` | 三位委員的評語與修改建議（原檔） | ~/Downloads |
+| `reviews/reviews.md` | 上面那份的逐字轉錄 | 本次整理 |
+| `reviews/internal/codex_review_2026-08-31.md` | 投稿前對 622 行早期版本的內部審閱 | `reports.zip` 的 `codex_review2.md` |
+| `template/NTCIR-19_template.tex` | 主辦方的 NTCIR-19 範本 | 原 `research/reports/` |
+
+## 整理時捨棄的重複檔
+
+`待整理文件/` 裡下列檔案與 repo 既有檔案內容相同（多半只差 CRLF 換行），沒有再複製：
+
+- `reports.zip` 的 `NTCIR-19.tex`：與 `src/main.tex` 相同（只差 CRLF）
+- `reports.zip` 的 `ntcirsample.bib`：與 `src/ntcirsample.bib` 只差幾行註解
+- `reports.zip` 的 `figures/architecture.{pdf,png}`：與 `src/figures/` 相同
+- `reports.zip` 的其餘報告與草稿：與 `research/diagnosis/`（原 `research/reports/`）相同（只差 CRLF）
+
+`reports.zip` 中唯一的新檔 `codex_review2.md` 已放到 `reviews/internal/codex_review_2026-08-31.md`。它審的是
+622 行的較早版本，多數意見已在投稿版處理，但第 7、8 點（缺 ablation、缺
+backbone 互補分析）仍未解決，且與委員 C 的意見重疊。
+
+## 投稿版每個數字的出處
+
+| 論文位置 | 數字 | 出處 |
+|---|---|---|
+| Table 3 | 三個系統的 test 分數 | `submissions/{roberta_large_cv5_ensemble,ens_3way_tuned,ens_3way_raw}.csv`，`research/scripts/16_independent_evaluation.py`；`codex_review2.md` 已逐位核對 |
+| Table 4 | 單一 backbone 5-fold CV | `reports/competition_report.md` 第 190 行附近（競賽期訓練，原始實驗目錄不在 repo） |
+| Table 5 joint label | 0.6066 | `research/scripts/14_joint_multitask_control.py` 的 "projected onto feasible set" 列 |
+| Table 5 factorized | 0.6335 | `research/scripts/13_dedicated_heads_full.py`（dedicated cascade） |
+| Table 6 | EQ 混淆矩陣 | `ens_3way_raw.csv`（投稿系統） |
+| §6.4 oracle | 0.4642 → 0.5796，232 列，recall 0.514 | `research/scripts/17_headroom_decomposition.py`，**用的是 `ens_3way_tuned.csv`** |
+| §6.6 | OOF +0.0091 | `scripts/tune_thresholds.py` |
+| Table 7 | bootstrap 區間 | **repo 內找不到產生腳本** |

@@ -1,0 +1,546 @@
+%\documentclass[sigconf]{acmart}
+\documentclass[sigconf,article]{acmart}
+% for NTCIR proceedings
+\settopmatter{printacmref=false} % Removes citation information below abstract
+\renewcommand\footnotetextcopyrightpermission[1]{} % removes footnote with conference information in first column.
+\pagenumbering{gobble} % removes the page numbers for publication
+\usepackage{float}
+\usepackage{CJKutf8}   % one Traditional Chinese example paragraph in Table 1
+\usepackage{colortbl}  % \rowcolor; acmart already loads xcolor, so [table] would clash
+\usepackage{svg}
+\usepackage{orcidlink}
+
+\definecolor{gaincol}{HTML}{157F3D}
+\definecolor{losscol}{HTML}{B3261E}
+\definecolor{nilcol}{HTML}{8A8A8A}
+\definecolor{gainrow}{HTML}{EFF6F0}
+\definecolor{lossrow}{HTML}{FBF0EF}
+\newcommand{\dgain}[1]{\textcolor{gaincol}{$\uparrow$\,#1\%}}
+\newcommand{\dloss}[1]{\textcolor{losscol}{$\downarrow$\,#1\%}}
+\newcommand{\dflat}[1]{\textcolor{nilcol}{#1\%}}
+% \texttt field names are unbreakable at \_ and overflow the column measure
+\newcommand{\ub}{\_\allowbreak}
+% \ub only permits a break; this lets TeX prefer one over an overfull line
+\emergencystretch=3em
+\begin{document}
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{TEAM\_10671 at the NTCIR-19 AI CUP-VeriPromise ESG Track: A Multi-Task Ensemble for Traditional Chinese ESG Promise Verification}
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+% 1st. author
+\author{Hugo Hsiu-Yu Wang, \,\texorpdfstring{\orcidlink{0009-0003-5003-5439}}{}}
+\affiliation{
+    \institution{National Taiwan Normal University}
+    \country{Taiwan}
+}
+\email{hugo.csie@ntnu.edu.tw}
+% 2nd. author
+\author{Chao-Hung Cheng}
+\affiliation{
+    \institution{National Taiwan Normal University}
+    \country{Taiwan}
+}
+\email{daniel.cheng@ntnu.edu.tw}
+% 3rd. author
+\author{De-En Lin}
+\affiliation{
+    \institution{National Taiwan Normal University}
+    \country{Taiwan}
+}
+\email{darrin.de88@gmail.com}
+% 4th. author
+\author{Xin-Shao Hon}
+\affiliation{
+    \institution{National Taiwan Normal University}
+    \country{Taiwan}
+}
+\email{baboom003@gmail.com}
+
+\begin{abstract}
+Traditional Chinese ESG promise verification requires four related predictions:
+promise status, evidence status, evidence quality, and verification timeline.
+The available labeled data are limited, and several target classes are highly
+imbalanced. We develop a supervised multi-task Transformer with a shared
+encoder, four task-specific classification heads, and class-weighted losses.
+The labeled training and validation partitions are merged for stratified
+five-fold cross-validation. We fine-tune RoBERTa, MacBERT, and Chinese
+DeBERTa-v2, then average the probabilities from the resulting 15 checkpoints.
+
+The submitted ensemble achieves an overall Macro-F1 of 0.6600 on the official
+test set, compared with 0.5234 for the retrieval-augmented LLM reference
+baseline. In a matched one-seed comparison, a factorized task-specific
+formulation with hierarchical conditioning exceeds joint-label classification
+by 0.0269 overall Macro-F1, with most of the difference arising from
+verification-timeline prediction. Backbone ensembling and post-hoc threshold
+tuning produce smaller and less stable changes. For the tuned ensemble, an
+oracle analysis that uses gold evidence status when applying the
+evidence-quality gate raises evidence-quality Macro-F1 from 0.4642 to 0.5796,
+indicating substantial error propagation between the two tasks.
+\end{abstract}
+\keywords{ESG promise verification, Traditional Chinese, multi-task learning, ensemble learning, cross-validation, class imbalance}
+\maketitle
+\pagestyle{plain} % removes running headers for NTCIR proceedings
+\section*{Team Name} % GroupID
+TEAM\_10671
+\section*{Subtasks}
+AI Cup - VeriPromiseESG
+%Climb the Dubai Tower subtask (Chinese)\\
+%Climb the Dubai Tower subtask (English)\\
+%Climb the Dubai Tower subtask (Japanese)
+\section{Introduction}
+\label{sec:introduction}
+Traditional Chinese ESG promise verification is a multi-task classification problem involving four related prediction targets: \texttt{promise\ub status}, \texttt{evidence\ub status}, \texttt{evidence\ub quality}, and \texttt{verification\ub timeline}. The task is based on the VeriPromiseESG4K benchmark~\cite{day2026veripromiseesg4k}. We refer readers to the task overview paper for the detailed task motivation, annotation scheme, dataset construction procedure, and official evaluation protocol.
+
+From a modeling perspective, the task presents several challenges. The amount of labeled data is limited, while the label distributions are highly imbalanced and some minority classes contain only a few examples. In particular, the \texttt{Misleading} class in evidence-quality assessment and the \texttt{within\ub 2\ub years} class in verification-timeline inference are extremely rare~\cite{day2026veripromiseesg4k}. In addition, our preliminary experiments showed substantial variation across different train--validation splits, making model selection sensitive to the data partition.
+
+To address these issues, we adopt a shared-encoder multi-task Transformer architecture with four task-specific classification heads and class-weighted cross-entropy losses. We merge the labeled training and validation partitions and perform stratified five-fold cross-validation to obtain a more stable basis for model selection. We further fine-tune three Chinese pretrained encoders---RoBERTa with whole-word masking, MacBERT, and Chinese DeBERTa-v2---and combine the resulting checkpoints through probability-level soft voting.
+
+We also compare joint-label classification with a factorized task-specific
+formulation, examine post-hoc class-specific tuning, and trace downstream
+evidence-quality errors to the evidence-status decision. The submitted system
+uses direct probability averaging followed by argmax.
+
+The main contributions are as follows:
+\begin{itemize}
+    \item We develop a supervised multi-task ensemble that combines 15
+    cross-validation checkpoints from three Chinese pretrained encoders and
+    achieves 0.6600 overall Macro-F1 on the official test set.
+    \item In a matched comparison, we evaluate a factorized task-specific
+    formulation against joint-label classification and locate most of the
+    observed difference in verification-timeline prediction.
+    \item Through error and oracle analyses, we show that evidence-status
+    errors account for substantial downstream evidence-quality error.
+\end{itemize}
+\section{Related Work}
+The ML-ESG shared-task series progressively studied multilingual ESG issue identification, impact-type classification, and impact-duration inference~\cite{chen2023mlesg,chen2023mlesg2,chen2024mlesg3}. In particular, ML-ESG-3 showed that temporal reasoning is substantially more difficult than more clearly defined ESG classification tasks and also reported competitive results from pretrained Transformer models and model ensembles.
+
+ML-Promise extended this line of research to corporate promise verification, defining four related tasks: Promise Identification, Actionable Evidence, Clarity of the Promise--Evidence Pair, and Timing for Verification~\cite{seki2025mlpromise}. Its experiments showed that retrieval-augmented generation can improve evidence-related and temporal reasoning, although the benefits vary across languages and subtasks.
+
+VeriPromiseESG4K further provides a dedicated Traditional Chinese benchmark for ESG promise verification and reports LLM-based reference baselines with and without retrieval augmentation~\cite{day2026veripromiseesg4k}. In contrast, our work focuses on supervised multi-task fine-tuning of Chinese pretrained encoders and investigates cross-validation and heterogeneous ensembling under limited and highly imbalanced supervision.
+\section{Task and Data}
+The VeriPromiseESG4K benchmark contains 4,000 paragraph-level Traditional Chinese instances collected from corporate sustainability reports~\cite{day2026veripromiseesg4k}. The official split consists of 1,000 training instances, 1,000 validation instances, and 2,000 test instances. Since both training and validation partitions contain gold labels, we merge them and conduct five-fold cross-validation over the resulting 2,000 labeled instances.
+
+The task contains four prediction targets: \texttt{promise\ub status}, \texttt{evidence\ub status}, \texttt{evidence\ub quality}, and \texttt{verification\ub timeline}. The label distributions are highly imbalanced. In particular, \texttt{Misleading} accounts for only 0.1\% of the evidence-quality labels, while \texttt{within\ub 2\ub years} accounts for only 1.9\% of the verification-timeline labels~\cite{day2026veripromiseesg4k}.
+
+Paragraphs in the training partition average 208 characters and 25.6\% exceed
+256 characters; the longest in the merged 2{,}000 runs to 1{,}131 characters
+and the longest in the test set to 1{,}753. We set the tokenizer limit to 384
+word pieces, which truncates 6.9\% of the merged instances and 7.5\% of the
+test set. No external labeled data are used in our experiments.
+\subsection{Example Instance}
+Table~\ref{tab:example_instance} shows one instance with all four gold
+labels, to make the annotation scheme concrete.
+\begin{table}[t]
+\centering
+\caption{An example instance from the official training partition
+(\texttt{id} 10697), with its four gold labels.}
+\label{tab:example_instance}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Field & Value \\
+\midrule
+Text & \parbox{0.55\columnwidth}{
+\begin{CJK}{UTF8}{bsmi}
+合庫支持臺灣基層體育扎根，2024 年分別於高雄、臺北及臺南等地舉辦 3 場桌球、羽球、棒球育樂營，參與人數約 900 人，提供球員有形的資源及寶貴的經驗傳承，為國家造就更多體育棟樑。
+\end{CJK}
+} \\
+\midrule
+Promise status & Yes \\
+Evidence status & Yes \\
+Evidence quality & Clear \\
+Verification timeline & already \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Method}
+Figure~\ref{fig:architecture} shows the system at its two levels: a single
+multi-task model, and the cross-validated ensemble built around it.
+
+We use a shared-encoder multi-task Transformer architecture. Given an input
+paragraph $x$, a pretrained encoder produces a pooled representation
+$\mathbf{h}$, taken from the encoder's pooler output where one is available and
+otherwise from the \texttt{[CLS]} position of the final hidden layer. After
+dropout with rate 0.1, $\mathbf{h}$ is shared by four task-specific linear
+classification heads:
+
+\begin{equation}
+    \mathbf{z}_k = \mathbf{W}_k \mathbf{h} + \mathbf{b}_k,
+\end{equation}
+where $k$ corresponds to promise status (2 classes), evidence status (3),
+evidence quality (4), or verification timeline (5). The overall objective is the
+unweighted sum of four class-weighted cross-entropy losses:
+
+\begin{equation}
+    \mathcal{L}
+    =
+    \mathcal{L}_{p}
+    +
+    \mathcal{L}_{e}
+    +
+    \mathcal{L}_{q}
+    +
+    \mathcal{L}_{t}.
+\end{equation}
+Balanced class weights are computed independently for each subtask as the
+inverse training frequency of each class, to reduce the influence of highly
+imbalanced label distributions. No weighting is applied between the four task
+losses; in particular, the shared task's own field weighting is not used as a
+training objective.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/drawio_architecture.pdf}
+\caption{System architecture. (a) A single multi-task model. (b) The
+cross-validated ensemble built around it. All fifteen checkpoints are averaged
+in probability space; none is discarded on the basis of its score.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Cross-Validation and Ensemble Inference}
+\label{sec:method_cv}
+
+To improve evaluation stability, we merge the labeled training and validation
+partitions and conduct stratified five-fold cross-validation. The folds are
+stratified using \texttt{evidence\ub status} with random seed 42. For each fold we
+retain the checkpoint with the best validation score under the shared task's own
+field weighting, $0.20\,\mathrm{PS} + 0.30\,\mathrm{ES} +
+0.35\,\mathrm{EQ} + 0.15\,\mathrm{VT}$ over per-task Macro-F1. We refer to
+this quantity as the \emph{selection criterion}. It is used to retain one epoch
+per fold and in the threshold-tuning analysis in
+Section~\ref{sec:threshold}. The primary cross-validation and test results use
+overall Macro-F1, as defined by the dataset paper.
+
+We fine-tune three Chinese pretrained encoders: Chinese RoBERTa-WWM-Ext-Large~\cite{cui2021wwm}, MacBERT-Large~\cite{cui2020macbert}, and Erlangshen-DeBERTa-v2-320M-Chinese~\cite{he2021deberta,wang2022fengshenbang}. Five checkpoints are obtained for each backbone, resulting in 15 models in total.
+
+For ensemble inference, we average the predicted class probabilities from all checkpoints:
+\begin{equation}
+    \bar{p}_k(c \mid x)
+    =
+    \frac{1}{M}
+    \sum_{m=1}^{M}
+    p_k^{(m)}(c \mid x),
+\end{equation}
+where $M=15$. The final prediction is obtained by
+\begin{equation}
+    \hat{y}_k
+    =
+    \arg\max_c \bar{p}_k(c \mid x).
+\end{equation}
+No additional class-specific threshold adjustment is applied to the raw ensemble.
+\section{Experimental Setup}
+All experiments were implemented using PyTorch and HuggingFace Transformers. Training was conducted on a single NVIDIA TITAN RTX GPU with 24\,GB of memory. We used a maximum sequence length of 384 and trained each model for up to 15
+epochs. The checkpoint with the best validation selection-criterion score was
+retained for each fold.
+
+Table~\ref{tab:training_settings} summarizes the main training settings for the three backbone models.
+\begin{table}[t]
+\centering
+\caption{Training settings for the three pretrained encoders.}
+\label{tab:training_settings}
+\small
+\begin{tabular}{lccc}
+\toprule
+Setting & RoBERTa & MacBERT & DeBERTa \\
+\midrule
+Batch size & 16 & 16 & 8 \\
+Learning rate & $4\times10^{-5}$ & $4\times10^{-5}$ & $2\times10^{-5}$ \\
+Epochs & 15 & 15 & 15 \\
+Max. length & 384 & 384 & 384 \\
+Precision & FP16 & FP16 & FP32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use AdamW with a weight decay of 0.01, a warmup ratio of 0.1, and gradient clipping at 1.0. Dropout is set to 0.1 before the task-specific classification heads. Random seed 42 is used for cross-validation splitting.
+
+Mixed-precision training is used for RoBERTa and MacBERT. DeBERTa is trained in FP32 because AMP-based FP16 training caused a gradient-unscaling error in our implementation. The pretrained DeBERTa encoder is also explicitly converted to FP32 after loading to ensure numerical consistency with the classification heads.
+\section{Results and Analysis}
+\subsection{Official Test-Set Results}
+\label{sec:test_results}
+VeriPromiseESG4K reports LLM reference baselines with and without
+retrieval-augmented generation (RAG) on the official 2{,}000-instance test
+set~\cite{day2026veripromiseesg4k}. We evaluate our systems on the same
+instances using overall Macro-F1, Micro-F1, and support-weighted F1. Each
+overall score is the unweighted mean of the corresponding task-level scores.
+\begin{table*}[t]
+\centering
+\caption{Performance on the official test set. Baseline rows and metric
+definitions follow Table~IV of~\cite{day2026veripromiseesg4k}. Shaded rows give
+the relative change of the submitted raw ensemble over the system named in the
+row. PS/ES/EQ/VT: promise status, evidence status, evidence quality, and
+verification timeline.}
+\label{tab:test_results}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{3}{c}{Overall} & \multicolumn{4}{c}{Macro-F1 by task} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Method & Macro-F1 & Micro-F1 & Weighted F1 & PS & ES & EQ & VT \\
+\midrule
+LLM w/o RAG~\cite{day2026veripromiseesg4k} & 0.4976 & 0.6274 & 0.6231 & 0.7298 & 0.5969 & 0.3549 & 0.3090 \\
+LLM w/ RAG~\cite{day2026veripromiseesg4k} & 0.5234 & 0.6588 & 0.6498 & 0.7152 & 0.5958 & 0.3599 & 0.4227 \\
+\midrule
+RoBERTa, 5-fold ensemble & 0.6517 & 0.7624 & 0.7583 & 0.8079 & 0.6994 & 0.4520 & 0.6475 \\
+Three-backbone (tuned) & \textbf{0.6628} & 0.7641 & 0.7627 & \textbf{0.8191} & 0.7132 & \textbf{0.4642} & \textbf{0.6545} \\
+Three-backbone (raw) & 0.6600 & \textbf{0.7719} & \textbf{0.7674} & 0.8170 & \textbf{0.7136} & 0.4617 & 0.6476 \\
+\midrule
+\rowcolor{gainrow}
+\emph{vs.\ LLM w/ RAG} & \dgain{26.1} & \dgain{17.2} & \dgain{18.1} & \dgain{14.2} & \dgain{19.8} & \dgain{28.3} & \dgain{\textbf{53.2}} \\
+\rowcolor{gainrow}
+\emph{vs.\ RoBERTa only} & \dgain{1.3} & \dgain{1.2} & \dgain{1.2} & \dgain{1.1} & \dgain{2.0} & \dgain{2.1} & \dflat{+0.0} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The submitted raw three-backbone ensemble reaches an overall Macro-F1 of
+0.6600, compared with 0.5234 for the RAG reference baseline, an absolute
+difference of 0.1366. It also improves each of the four task-level Macro-F1
+scores.
+
+Adding MacBERT and DeBERTa to the RoBERTa-only ensemble raises overall
+Macro-F1 from 0.6517 to 0.6600. The change is positive on all four subtasks but
+is only 0.0001 for verification timeline. Because we did not measure error
+overlap among the backbones, we do not attribute this difference to a
+particular mechanism.
+
+Evidence quality has the lowest task-level score for the submitted system, the
+tuned ensemble, the RoBERTa-only ensemble, and the RAG baseline. The baseline
+without retrieval is the exception: its verification-timeline score is lower
+than its evidence-quality score. This pattern indicates that the difficulty of
+evidence-quality prediction is not specific to our supervised models.
+\subsection{Cross-Validation Results}
+\label{sec:cv}
+Table~\ref{tab:cv_results} summarizes the five-fold results for the three
+encoders. Overall Macro-F1 is the unweighted mean of the four task-level
+Macro-F1 scores, consistent with Table~\ref{tab:test_results}.
+\begin{table*}[t]
+\centering
+\caption{Single-backbone five-fold cross-validation over the 2{,}000 merged
+labeled instances.}
+\label{tab:cv_results}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Backbone & Overall & Promise & Timeline & Evid. Status & Evid. Quality \\
+\midrule
+RoBERTa & \textbf{0.642} & \textbf{0.809} & \textbf{0.599} & \textbf{0.697} & \textbf{0.462} \\
+MacBERT & 0.630 & 0.800 & 0.592 & 0.683 & 0.445 \\
+DeBERTa & 0.609 & 0.785 & 0.532 & 0.680 & 0.440 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+RoBERTa has the highest score on every subtask, while the difference between
+the highest and lowest overall scores is 0.033. The fold-level standard
+deviations of the checkpoint-selection criterion are 0.0165, 0.0149, and
+0.0182 for RoBERTa, MacBERT, and DeBERTa, respectively.
+
+Earlier development experiments with base-size encoders on a single hold-out
+split also showed sensitivity to random seed. The observed ranges were 0.0367
+for Chinese BERT-base and 0.0469 for Chinese RoBERTa-base. These runs used a
+different evaluation setting and the field-weighted selection criterion, so
+they are contextual evidence rather than direct uncertainty estimates for the
+differences in Table~\ref{tab:cv_results}. We retain all five checkpoints from
+each encoder to reduce dependence on one fold or backbone.
+
+Sensitivity to random seed has also been reported in prior studies of
+pretrained-encoder fine-tuning~\cite{reimers2017reporting,dodge2020finetuning},
+and system rankings obtained on one data split may not reproduce on
+another~\cite{gorman2019splits}.
+
+All three encoders produce the same task ordering: promise status, evidence
+status, verification timeline, and evidence quality. The consistency across
+the three models suggests that the ordering is not specific to one encoder.
+\subsection{Formulation Comparison}
+\label{sec:formulation}
+The four fields can be represented either as separate predictions or as one
+joint label over the combinations permitted by the annotation scheme. We
+compare these formulations using the same RoBERTa encoder, five folds, random
+seed, and training schedule. The joint-label model predicts a permitted
+combination and is consistent by construction. For a matched consistent
+comparison, the factorized model predicts the four fields conditionally in
+hierarchical order. Both systems therefore produce consistent outputs for all
+test instances.
+
+The joint-label model obtains 0.6066 overall Macro-F1 and the factorized model
+0.6335, a difference of 0.0269. Table~\ref{tab:formulation} shows that the
+difference is not distributed across the four tasks. Promise status, evidence
+status, and evidence quality each change by less than 0.006, under 0.7\% in
+relative terms. Verification timeline increases from 0.5273 to 0.6225, a
+relative change of 18.1\%, and accounts for most of the total.
+
+\begin{table*}[t]
+\centering
+\caption{Joint-label against factorized prediction, matched on encoder, folds,
+seed, and schedule, with hierarchy consistency held at 100\% on both sides.
+Overall Macro-F1 is the unweighted mean of the four task-level scores. The
+shaded row gives the relative change of the factorized formulation over the
+joint-label one.}
+\label{tab:formulation}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Formulation & Overall Macro-F1 & PS & ES & EQ & VT \\
+\midrule
+Joint label & 0.6066 & 0.8078 & 0.6822 & 0.4091 & 0.5273 \\
+Factorized, hierarchical & \textbf{0.6335} & \textbf{0.8134} & \textbf{0.6863} & \textbf{0.4118} & \textbf{0.6225} \\
+\midrule
+\rowcolor{gainrow}
+\emph{relative change} & \dgain{4.4} & \dgain{0.7} & \dgain{0.6} & \dgain{0.7} & \dgain{\textbf{18.1}} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+This experiment compares the combined effect of label factorization and
+hierarchical conditioning; it does not isolate head count alone. It is also a
+one-seed control rather than the submitted system. The submitted ensemble uses
+four independent heads and produces hierarchy-consistent outputs for 94.2\%
+of the test instances.
+\subsection{Evidence-Quality Error Analysis}
+\label{sec:eq_analysis}
+Only 0.1\% of VeriPromiseESG4K is labeled \texttt{Misleading}, and evidence
+quality has the lowest reported inter-annotator agreement among the four tasks
+(Krippendorff's $\alpha=0.940$)~\cite{day2026veripromiseesg4k}.
+
+Table~\ref{tab:eq_confusion} gives the test-set confusion matrix for the
+submitted system. Recall for \texttt{Not Clear} is 0.323; its 153 errors are
+assigned to \texttt{Clear} (105) or \texttt{N/A} (48). The system does not
+predict \texttt{Misleading} for any test instance.
+\begin{table*}[t]
+\centering
+\caption{Test-set confusion matrix for \texttt{evidence\ub quality}. Rows are
+gold labels.}
+\label{tab:eq_confusion}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{4}{c}{Predicted} & \\
+\cmidrule(lr){2-5}
+Gold & Clear & Not Clear & Mislead. & N/A & Recall \\
+\midrule
+Clear ($n=1106$) & 973 & 78 & 0 & 55 & 0.880 \\
+Not Clear ($n=226$) & 105 & \textbf{73} & 0 & 48 & \textbf{0.323} \\
+Misleading ($n=3$) & 2 & 1 & 0 & 0 & 0.000 \\
+N/A ($n=665$) & 181 & 71 & 0 & 413 & 0.621 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Evidence quality is downstream of evidence status: an instance receives a
+substantive quality label only when evidence is predicted to exist. In a
+separate oracle analysis of the tuned three-backbone ensemble, we replace
+predicted evidence status with the gold value when applying this gate while
+leaving the quality predictions unchanged. Evidence-quality Macro-F1 then
+increases from 0.4642 to 0.5796, a difference of 0.1154.
+
+The submitted system predicts that evidence exists for 232 test instances
+whose gold label indicates otherwise: 108 have no promise and 124 contain a
+promise without evidence. Recall for the \texttt{No} evidence-status class is
+0.514. The oracle result therefore suggests that evidence-status errors are an
+important source of downstream evidence-quality error; it is not an estimate
+of an improvement available without gold labels.
+\subsection{Verification-Timeline Error Analysis}
+Of the 688 verification-timeline errors, 268 occur between \texttt{already}
+and \texttt{between\ub 2\ub and\ub 5\ub years}: 154 in one direction and 114 in the
+other. The rare \texttt{within\ub 2\ub years} class has the lowest per-class F1
+(0.579), but most errors arise from the more frequent
+\texttt{already}/\texttt{between\ub 2\ub and\ub 5\ub years} boundary. This result is
+consistent with prior work showing that ESG temporal inference often requires
+an implicit planning horizon rather than an explicit date~\cite{chen2024mlesg3}.
+\subsection{Threshold Optimization}
+\label{sec:threshold}
+We use out-of-fold predictions to fit class-specific additive log-space biases
+by coordinate ascent, maximizing each task's Macro-F1 independently. For the
+three-backbone system, tuning increases the out-of-fold aggregate by 0.0091.
+Table~\ref{tab:tuning_deltas} reports the corresponding test-set differences
+and paired bootstrap intervals.
+
+\begin{table*}[t]
+\centering
+\caption{Differences in overall Macro-F1 on the official test set. Intervals are
+2{,}000 paired bootstrap resamples of the 2{,}000 test instances; all systems
+predict the same instances, so each comparison is paired.}
+\label{tab:tuning_deltas}
+\small
+\begin{tabular}{lcc}
+\toprule
+Comparison & $\Delta$ Macro-F1 & 95\% CI \\
+\midrule
+Threshold tuning, three-backbone  & $+0.0028$ & $[-0.0053, +0.0115]$ \\
+Threshold tuning, RoBERTa only    & $-0.0115$ & $[-0.0239, +0.0007]$ \\
+Three backbones over RoBERTa only & $+0.0083$ & $[-0.0011, +0.0179]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+For the three-backbone ensemble, tuning raises overall Macro-F1 from 0.6600
+to 0.6628 but reduces Micro-F1 by 0.0078, weighted F1 by 0.0047, and joint
+exact match by 0.0250. Applying the same procedure to the RoBERTa-only
+ensemble instead lowers overall Macro-F1 by 0.0115. None of the paired
+bootstrap intervals in Table~\ref{tab:tuning_deltas} excludes zero. These
+intervals quantify uncertainty from the sampled test instances, not from model
+training or seed selection. The inconsistent transfer of the tuned biases is
+also consistent with the risk of selection overfitting when model choices are
+based on limited validation estimates~\cite{cawley2010overfitting}.
+
+Given the small and inconsistent test-set changes,
+the submitted system uses probability averaging followed by argmax without
+class-specific adjustment.
+\section{Limitations}
+This study has several limitations. First, the single-backbone comparison in
+Table~\ref{tab:cv_results} is cross-validated over the merged labeled
+partitions rather than measured on the test set. The seed ranges reported for
+context use base-size encoders, a single hold-out split, and a different
+selection criterion; they are not direct uncertainty estimates for the 0.033
+backbone difference.
+
+Second, extremely rare labels remain difficult to learn and evaluate reliably. In particular, the very small number of \texttt{Misleading} examples limits the ability of supervised models to estimate a stable decision boundary.
+
+Third, our system uses only paragraph-level text. Prior work on ML-Promise indicates that relevant ESG evidence may also appear in figures and tables, suggesting that multimodal document information could provide additional useful context~\cite{seki2025mlpromise}.
+
+Fourth, the current ensemble assigns equal weight to all checkpoints, and the
+cross-validation folds are stratified only by \texttt{evidence\ub status}. More
+sophisticated ensemble weighting or multi-label-aware data splitting may
+further improve robustness. However, weighting fitted on out-of-fold
+predictions would require an additional validation-based selection step.
+
+Fifth, the formulation comparison in Section~\ref{sec:formulation} is one
+training run per formulation. The two runs share encoder, folds, seed, and
+schedule, but they are not repeated. The comparison also measures the combined
+effect of label factorization and hierarchical conditioning rather than the
+number of classification heads alone.
+
+Finally, the intervals in Table~\ref{tab:tuning_deltas} quantify uncertainty
+arising from the choice of test instances. They do not cover uncertainty from
+the choice of seeds or systems, and the threshold-tuning result rests on two
+systems. That tuning reverses sign between them shows the effect is not stable
+at this scale; it does not establish its size in general.
+\section{Conclusion}
+We presented a supervised multi-task ensemble for Traditional Chinese ESG
+promise verification. The submitted system combines class-weighted multi-task
+learning, five-fold cross-validation, and probability averaging across
+RoBERTa, MacBERT, and DeBERTa. It achieves 0.6600 overall Macro-F1 on the
+official test set, compared with 0.5234 for the retrieval-augmented reference
+baseline, and improves all four subtasks.
+
+In a matched one-seed comparison, the factorized formulation exceeds
+joint-label classification by 0.0269, mainly through verification-timeline
+prediction. Backbone ensembling and threshold tuning produce smaller test-set
+changes, and the effect of threshold tuning changes direction between the two
+systems examined. Finally, an oracle correction of the evidence-status gate
+for the tuned ensemble raises evidence-quality Macro-F1 by 0.1154, indicating
+that evidence-status errors are an important source of downstream error. Based
+on these results, the submitted system uses the untuned cross-validation
+ensemble.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{ntcirsample}
+
+
+\end{document}
