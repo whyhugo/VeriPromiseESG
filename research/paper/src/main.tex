@@ -72,16 +72,19 @@ The labeled training and validation partitions are merged for stratified
 five-fold cross-validation. We fine-tune RoBERTa, MacBERT, and Chinese
 DeBERTa-v2, then average the probabilities from the resulting 15 checkpoints.
 
-The submitted ensemble achieves an overall Macro-F1 of 0.6600 on the official
-test set, compared with 0.5234 for the retrieval-augmented LLM reference
-baseline. In a matched one-seed comparison, a factorized task-specific
-formulation with hierarchical conditioning exceeds joint-label classification
-by 0.0269 overall Macro-F1, with most of the difference arising from
-verification-timeline prediction. Backbone ensembling and post-hoc threshold
-tuning produce smaller and less stable changes. For the tuned ensemble, an
-oracle analysis that uses gold evidence status when applying the
-evidence-quality gate raises evidence-quality Macro-F1 from 0.4642 to 0.5796,
-indicating substantial error propagation between the two tasks.
+The submitted ensemble achieves an overall Macro-F1, the unweighted mean of
+the four task-level Macro-F1 scores, of 0.6600 on the official test set,
+compared with 0.5234 for the retrieval-augmented LLM reference baseline. In a
+one-seed comparison under the same fold seed and schedule, a factorized
+formulation with separate task-specific encoders and hierarchical conditioning
+exceeds a shared-encoder model whose outputs are projected onto the permitted
+label combinations by 0.0269 overall Macro-F1, with most of the difference
+arising from verification-timeline prediction. Backbone ensembling produces a
+smaller change, and post-hoc threshold tuning shows no reliable test-set gain.
+As a diagnostic upper bound for the submitted system, replacing the predicted
+evidence status with the gold value at the evidence-quality gate raises
+evidence-quality Macro-F1 from 0.4617 to 0.5711, indicating substantial error
+propagation between the two tasks.
 \end{abstract}
 \keywords{ESG promise verification, Traditional Chinese, multi-task learning, ensemble learning, cross-validation, class imbalance}
 \maketitle
@@ -101,7 +104,7 @@ From a modeling perspective, the task presents several challenges. The amount of
 
 To address these issues, we adopt a shared-encoder multi-task Transformer architecture with four task-specific classification heads and class-weighted cross-entropy losses. We merge the labeled training and validation partitions and perform stratified five-fold cross-validation to obtain a more stable basis for model selection. We further fine-tune three Chinese pretrained encoders---RoBERTa with whole-word masking, MacBERT, and Chinese DeBERTa-v2---and combine the resulting checkpoints through probability-level soft voting.
 
-We also compare joint-label classification with a factorized task-specific
+We also compare the shared-encoder model with a factorized task-specific
 formulation, examine post-hoc class-specific tuning, and trace downstream
 evidence-quality errors to the evidence-status decision. The submitted system
 uses direct probability averaging followed by argmax.
@@ -111,11 +114,12 @@ The main contributions are as follows:
     \item We develop a supervised multi-task ensemble that combines 15
     cross-validation checkpoints from three Chinese pretrained encoders and
     achieves 0.6600 overall Macro-F1 on the official test set.
-    \item In a matched comparison, we evaluate a factorized task-specific
-    formulation against joint-label classification and locate most of the
-    observed difference in verification-timeline prediction.
-    \item Through error and oracle analyses, we show that evidence-status
-    errors account for substantial downstream evidence-quality error.
+    \item We compare a factorized task-specific formulation against the
+    shared-encoder model under the same fold seed and schedule, and locate
+    most of the observed difference in verification-timeline prediction.
+    \item Through error analysis and a diagnostic oracle, we show that
+    evidence-status errors account for substantial downstream evidence-quality
+    error.
 \end{itemize}
 \section{Related Work}
 The ML-ESG shared-task series progressively studied multilingual ESG issue identification, impact-type classification, and impact-duration inference~\cite{chen2023mlesg,chen2023mlesg2,chen2024mlesg3}. In particular, ML-ESG-3 showed that temporal reasoning is substantially more difficult than more clearly defined ESG classification tasks and also reported competitive results from pretrained Transformer models and model ensembles.
@@ -213,9 +217,8 @@ retain the checkpoint with the best validation score under the shared task's own
 field weighting, $0.20\,\mathrm{PS} + 0.30\,\mathrm{ES} +
 0.35\,\mathrm{EQ} + 0.15\,\mathrm{VT}$ over per-task Macro-F1. We refer to
 this quantity as the \emph{selection criterion}. It is used to retain one epoch
-per fold and in the threshold-tuning analysis in
-Section~\ref{sec:threshold}. The primary cross-validation and test results use
-overall Macro-F1, as defined by the dataset paper.
+per fold. The cross-validation and test results use overall Macro-F1, as
+defined in Section~\ref{sec:metrics}.
 
 We fine-tune three Chinese pretrained encoders: Chinese RoBERTa-WWM-Ext-Large~\cite{cui2021wwm}, MacBERT-Large~\cite{cui2020macbert}, and Erlangshen-DeBERTa-v2-320M-Chinese~\cite{he2021deberta,wang2022fengshenbang}. Five checkpoints are obtained for each backbone, resulting in 15 models in total.
 
@@ -261,21 +264,44 @@ Precision & FP16 & FP16 & FP32 \\
 We use AdamW with a weight decay of 0.01, a warmup ratio of 0.1, and gradient clipping at 1.0. Dropout is set to 0.1 before the task-specific classification heads. Random seed 42 is used for cross-validation splitting.
 
 Mixed-precision training is used for RoBERTa and MacBERT. DeBERTa is trained in FP32 because AMP-based FP16 training caused a gradient-unscaling error in our implementation. The pretrained DeBERTa encoder is also explicitly converted to FP32 after loading to ensure numerical consistency with the classification heads.
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+For each task $k$, Macro-F1 is the unweighted mean of the per-class F1 scores
+over all classes of that task, with \texttt{N/A} treated as a class. Micro-F1,
+which equals accuracy for single-label prediction, and support-weighted F1 are
+computed per task in the same way. Following the dataset
+paper~\cite{day2026veripromiseesg4k}, each \emph{overall} score is the
+unweighted mean of the four task-level scores:
+\begin{equation}
+    \mathrm{Overall\ Macro\text{-}F1}
+    =
+    \tfrac{1}{4}\left(F_{\mathrm{PS}} + F_{\mathrm{ES}} + F_{\mathrm{EQ}} + F_{\mathrm{VT}}\right),
+\end{equation}
+where $F_k$ is the Macro-F1 of task $k$. Overall Macro-F1 is our primary
+metric, and every result table reports it. Joint exact match is the fraction
+of instances for which all four predicted labels are correct.
+
+The competition's field-weighted score,
+$0.20\,F_{\mathrm{PS}} + 0.30\,F_{\mathrm{ES}} + 0.35\,F_{\mathrm{EQ}} +
+0.15\,F_{\mathrm{VT}}$, is a different quantity. We use it only as the
+selection criterion of Section~\ref{sec:method_cv}, that is, to choose one
+epoch per fold, and it is not reported as a result.
 \section{Results and Analysis}
 \subsection{Official Test-Set Results}
 \label{sec:test_results}
 VeriPromiseESG4K reports LLM reference baselines with and without
 retrieval-augmented generation (RAG) on the official 2{,}000-instance test
 set~\cite{day2026veripromiseesg4k}. We evaluate our systems on the same
-instances using overall Macro-F1, Micro-F1, and support-weighted F1. Each
-overall score is the unweighted mean of the corresponding task-level scores.
+instances using overall Macro-F1, Micro-F1, and support-weighted F1, as
+defined in Section~\ref{sec:metrics}.
 \begin{table*}[t]
 \centering
 \caption{Performance on the official test set. Baseline rows and metric
 definitions follow Table~IV of~\cite{day2026veripromiseesg4k}. Shaded rows give
 the relative change of the submitted raw ensemble over the system named in the
-row. PS/ES/EQ/VT: promise status, evidence status, evidence quality, and
-verification timeline.}
+row. The tuned row was not submitted and is shown for reference only
+(Section~\ref{sec:threshold}). PS/ES/EQ/VT: promise status, evidence status,
+evidence quality, and verification timeline.}
 \label{tab:test_results}
 \small
 \begin{tabular}{lccccccc}
@@ -360,17 +386,32 @@ status, verification timeline, and evidence quality. The consistency across
 the three models suggests that the ordering is not specific to one encoder.
 \subsection{Formulation Comparison}
 \label{sec:formulation}
-The four fields can be represented either as separate predictions or as one
-joint label over the combinations permitted by the annotation scheme. We
-compare these formulations using the same RoBERTa encoder, five folds, random
-seed, and training schedule. The joint-label model predicts a permitted
-combination and is consistent by construction. For a matched consistent
-comparison, the factorized model predicts the four fields conditionally in
-hierarchical order. Both systems therefore produce consistent outputs for all
-test instances.
+% REVISION: numbers below are the original 4-epoch, one-seed runs (scripts 13
+% and 14); to be replaced by the 15-epoch, three-seed runs (REVISION_PLAN 8.2).
+The annotation scheme permits only some combinations of the four labels; for
+example, an instance without a promise has \texttt{N/A} for the other three
+fields. We compare two ways of producing hierarchy-consistent outputs. The
+\emph{shared-encoder} model is the architecture of
+Figure~\ref{fig:architecture}(a): one encoder with four heads, each predicting
+its full label set including \texttt{N/A}. Its four independent predictions
+are then projected onto a permitted combination. When no promise is
+predicted, the downstream fields are set to \texttt{N/A}. Otherwise, a
+predicted \texttt{N/A} evidence status becomes \texttt{Yes}, and a predicted
+\texttt{N/A} timeline, or quality where evidence exists, is replaced by its
+highest-probability non-\texttt{N/A} label. In this comparison the
+shared-encoder model weights its four task losses by the competition field
+weights, unlike the submitted system.
+The \emph{factorized} model trains a separate encoder for each task, using
+only the instances to which the task applies: evidence status and verification
+timeline on instances with a promise, and evidence quality on instances with
+evidence. At inference it predicts the four fields in hierarchical order,
+conditioning on its own upstream predictions. Both use the same pretrained
+RoBERTa encoder, five-fold cross-validation with the same fold seed, and the
+same optimizer and schedule, and both produce consistent outputs for all test
+instances.
 
-The joint-label model obtains 0.6066 overall Macro-F1 and the factorized model
-0.6335, a difference of 0.0269. Table~\ref{tab:formulation} shows that the
+The shared-encoder model obtains 0.6066 overall Macro-F1 and the factorized
+model 0.6335, a difference of 0.0269. Table~\ref{tab:formulation} shows that the
 difference is not distributed across the four tasks. Promise status, evidence
 status, and evidence quality each change by less than 0.006, under 0.7\% in
 relative terms. Verification timeline increases from 0.5273 to 0.6225, a
@@ -378,18 +419,18 @@ relative change of 18.1\%, and accounts for most of the total.
 
 \begin{table*}[t]
 \centering
-\caption{Joint-label against factorized prediction, matched on encoder, folds,
-seed, and schedule, with hierarchy consistency held at 100\% on both sides.
-Overall Macro-F1 is the unweighted mean of the four task-level scores. The
-shaded row gives the relative change of the factorized formulation over the
-joint-label one.}
+\caption{Shared-encoder model with projected outputs against the factorized
+model, with the same pretrained encoder, fold seed, and schedule, and with
+hierarchy consistency at 100\% on both sides. Overall Macro-F1 is the
+unweighted mean of the four task-level scores. The shaded row gives the
+relative change of the factorized model over the shared-encoder one.}
 \label{tab:formulation}
 \small
 \begin{tabular}{lccccc}
 \toprule
 Formulation & Overall Macro-F1 & PS & ES & EQ & VT \\
 \midrule
-Joint label & 0.6066 & 0.8078 & 0.6822 & 0.4091 & 0.5273 \\
+Shared encoder, projected & 0.6066 & 0.8078 & 0.6822 & 0.4091 & 0.5273 \\
 Factorized, hierarchical & \textbf{0.6335} & \textbf{0.8134} & \textbf{0.6863} & \textbf{0.4118} & \textbf{0.6225} \\
 \midrule
 \rowcolor{gainrow}
@@ -398,9 +439,13 @@ Factorized, hierarchical & \textbf{0.6335} & \textbf{0.8134} & \textbf{0.6863} &
 \end{tabular}
 \end{table*}
 
-This experiment compares the combined effect of label factorization and
-hierarchical conditioning; it does not isolate head count alone. It is also a
-one-seed control rather than the submitted system. The submitted ensemble uses
+The two models differ in three respects at once: one shared encoder against
+four separate encoders, training on all instances against training on the
+applicable subset, and, for evidence quality, the label set, since the
+factorized quality model is a two-way \texttt{Clear}/\texttt{Not Clear}
+classifier and never predicts \texttt{Misleading}. The comparison measures their combined effect and does not
+isolate any one of them. It is also a one-seed control rather than the
+submitted system. The submitted ensemble uses
 four independent heads and produces hierarchy-consistent outputs for 94.2\%
 of the test instances.
 \subsection{Evidence-Quality Error Analysis}
@@ -434,18 +479,26 @@ N/A ($n=665$) & 181 & 71 & 0 & 413 & 0.621 \\
 \end{table*}
 
 Evidence quality is downstream of evidence status: an instance receives a
-substantive quality label only when evidence is predicted to exist. In a
-separate oracle analysis of the tuned three-backbone ensemble, we replace
-predicted evidence status with the gold value when applying this gate while
-leaving the quality predictions unchanged. Evidence-quality Macro-F1 then
-increases from 0.4642 to 0.5796, a difference of 0.1154.
+substantive quality label only when evidence is predicted to exist. To measure
+how much evidence-quality error enters through this gate, we run an oracle
+analysis on the submitted system. The predicted evidence status is replaced
+with the gold value when applying the gate, and the quality predictions are
+otherwise unchanged. Instances whose gold evidence status is not \texttt{Yes}
+receive \texttt{N/A}. For the 103 instances whose gold evidence status is
+\texttt{Yes} but for which the system predicted \texttt{N/A}, no quality
+prediction exists; we assign \texttt{Clear}, the majority substantive class in
+the labeled data. Under this rule, evidence-quality Macro-F1 increases from
+0.4617 to 0.5711, a difference of 0.1094. If those 103 instances are left as
+\texttt{N/A}, so that the oracle only removes false-positive gate decisions,
+the difference is 0.0895.
 
-The submitted system predicts that evidence exists for 232 test instances
-whose gold label indicates otherwise: 108 have no promise and 124 contain a
+The submitted system predicts that evidence exists for 247 test instances
+whose gold label indicates otherwise: 121 have no promise and 126 contain a
 promise without evidence. Recall for the \texttt{No} evidence-status class is
-0.514. The oracle result therefore suggests that evidence-status errors are an
-important source of downstream evidence-quality error; it is not an estimate
-of an improvement available without gold labels.
+0.534. Because the oracle uses gold labels, its result is a diagnostic upper
+bound on what correcting the gate alone could contribute, not an improvement
+available to any deployable system. It indicates that evidence-status errors
+are an important source of downstream evidence-quality error.
 \subsection{Verification-Timeline Error Analysis}
 Of the 688 verification-timeline errors, 268 occur between \texttt{already}
 and \texttt{between\ub 2\ub and\ub 5\ub years}: 154 in one direction and 114 in the
@@ -454,13 +507,15 @@ other. The rare \texttt{within\ub 2\ub years} class has the lowest per-class F1
 \texttt{already}/\texttt{between\ub 2\ub and\ub 5\ub years} boundary. This result is
 consistent with prior work showing that ESG temporal inference often requires
 an implicit planning horizon rather than an explicit date~\cite{chen2024mlesg3}.
-\subsection{Threshold Optimization}
+\subsection{Post-hoc Threshold Tuning}
 \label{sec:threshold}
 We use out-of-fold predictions to fit class-specific additive log-space biases
 by coordinate ascent, maximizing each task's Macro-F1 independently. For the
-three-backbone system, tuning increases the out-of-fold aggregate by 0.0091.
-Table~\ref{tab:tuning_deltas} reports the corresponding test-set differences
-and paired bootstrap intervals.
+three-backbone system, tuning raises out-of-fold overall Macro-F1 from 0.6523
+to 0.6624. This gain is measured on the same predictions the biases were
+fitted to, so it is an optimistic in-sample estimate. Table~\ref{tab:tuning_deltas}
+reports the corresponding test-set differences with paired bootstrap
+intervals.
 
 \begin{table*}[t]
 \centering
@@ -473,9 +528,9 @@ predict the same instances, so each comparison is paired.}
 \toprule
 Comparison & $\Delta$ Macro-F1 & 95\% CI \\
 \midrule
-Threshold tuning, three-backbone  & $+0.0028$ & $[-0.0053, +0.0115]$ \\
-Threshold tuning, RoBERTa only    & $-0.0115$ & $[-0.0239, +0.0007]$ \\
-Three backbones over RoBERTa only & $+0.0083$ & $[-0.0011, +0.0179]$ \\
+Threshold tuning, three-backbone  & $+0.0028$ & $[-0.0051, +0.0117]$ \\
+Threshold tuning, RoBERTa only    & $-0.0115$ & $[-0.0238, +0.0011]$ \\
+Three backbones over RoBERTa only & $+0.0083$ & $[-0.0014, +0.0181]$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -490,9 +545,12 @@ training or seed selection. The inconsistent transfer of the tuned biases is
 also consistent with the risk of selection overfitting when model choices are
 based on limited validation estimates~\cite{cawley2010overfitting}.
 
-Given the small and inconsistent test-set changes,
-the submitted system uses probability averaging followed by argmax without
-class-specific adjustment.
+We therefore do not regard threshold tuning as an improvement. The test-set
+changes are small, they differ in sign between the two systems, and the
+three-backbone gain in overall Macro-F1 comes with losses on the other three
+overall metrics. The submitted system uses probability averaging followed by
+argmax without class-specific adjustment, and the tuned row of
+Table~\ref{tab:test_results} is reported only for comparison.
 \section{Limitations}
 This study has several limitations. First, the single-backbone comparison in
 Table~\ref{tab:cv_results} is cross-validated over the merged labeled
@@ -512,10 +570,11 @@ further improve robustness. However, weighting fitted on out-of-fold
 predictions would require an additional validation-based selection step.
 
 Fifth, the formulation comparison in Section~\ref{sec:formulation} is one
-training run per formulation. The two runs share encoder, folds, seed, and
-schedule, but they are not repeated. The comparison also measures the combined
-effect of label factorization and hierarchical conditioning rather than the
-number of classification heads alone.
+training run per formulation. The two runs share the pretrained encoder, fold
+seed, and schedule, but they are not repeated. The comparison measures the
+combined effect of separate encoders, conditional training, and the reduced
+quality label set; it does not compare against a classifier over joint label
+combinations.
 
 Finally, the intervals in Table~\ref{tab:tuning_deltas} quantify uncertainty
 arising from the choice of test instances. They do not cover uncertainty from
@@ -530,13 +589,15 @@ RoBERTa, MacBERT, and DeBERTa. It achieves 0.6600 overall Macro-F1 on the
 official test set, compared with 0.5234 for the retrieval-augmented reference
 baseline, and improves all four subtasks.
 
-In a matched one-seed comparison, the factorized formulation exceeds
-joint-label classification by 0.0269, mainly through verification-timeline
-prediction. Backbone ensembling and threshold tuning produce smaller test-set
-changes, and the effect of threshold tuning changes direction between the two
-systems examined. Finally, an oracle correction of the evidence-status gate
-for the tuned ensemble raises evidence-quality Macro-F1 by 0.1154, indicating
-that evidence-status errors are an important source of downstream error. Based
+In a one-seed comparison, the factorized formulation exceeds the
+shared-encoder model with projected outputs by 0.0269, mainly through
+verification-timeline prediction. Backbone ensembling produces a smaller test-set change, and
+threshold tuning shows no reliable gain: its effect changes direction between
+the two systems examined, and no paired bootstrap interval excludes zero. Finally, as a diagnostic upper bound, correcting the
+evidence-status gate of the submitted system with gold labels raises
+evidence-quality Macro-F1 by 0.1094, or by 0.0895 when no quality label is
+imputed, indicating that evidence-status errors are an important source of
+downstream error. Based
 on these results, the submitted system uses the untuned cross-validation
 ensemble.
 \bibliographystyle{ACM-Reference-Format}

@@ -348,3 +348,8 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
   - 每個 pod 跑 `research/runpod/run_seed.sh`，先用 `--smoke` 跑一次。
 - **A3 的限制。** `--full-train` 的 linear warmup 會依 A3 自己的 epoch 數排程，跟 C 的
   15 epoch 排程不同，論文要寫明。
+- **不依賴實驗的段落已改好**（`src/main.tex`，尚未在 Overleaf 編譯）：
+  - R3：新增 §Evaluation Metrics，定義各項指標；明寫競賽加權只用於挑 epoch，不當結果報告。
+  - R5：§6.4 改用 raw 系統的數字，寫明 Clear 補值規則和不補值時的 +0.0895，並標為診斷上限。摘要和結論同步修改。
+  - R2：§6.6 改名為 Post-hoc Threshold Tuning。OOF 增益改報不加權的數字，並註明是 in-sample；Table 7 改用腳本 55 的區間；明寫 tuned 那一列沒有提交。
+  - Table 5：「joint label」改稱「shared encoder, projected」，寫清楚投影規則、兩邊的三個差異，以及 shared-encoder 那次是用加權 loss 訓練的。Table 5 的數字等 §8.2 跑完再換，tex 裡有 `% REVISION` 註記。
