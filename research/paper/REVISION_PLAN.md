@@ -4,7 +4,11 @@
 `reviews/reviews.md`、投稿前內部審閱 `reviews/internal/codex_review_2026-08-31.md`，
 以及 `research/scripts/`、`research/output/` 中既有的實驗。
 
-初版 2026-10-25；2026-10-29 重新評估，加入 §1.3 的訓練預算證據與 §3 的先導實驗。
+初版 2026-10-25；2026-10-29 重新評估，加入 §1.3 的訓練預算證據與 §3 的先導實驗；
+2026-10-30 依截止日重排，見 **§8（以 §8 為準）**。
+
+外部條件（2026-10-30 確認）：camera-ready **11 月 1 日**截止，頁數上限 **8 頁**（投稿版
+6 頁），標題大概可以改。
 
 ---
 
@@ -231,17 +235,92 @@ Table 5 的結論必須撤回並明白寫出原因：投稿版的比較沒有控
 
 ## 6. 執行順序
 
-1. 確認外部條件（§7）。
-2. Clone gold 標籤，做 P0；同時改寫不依賴實驗的段落（R3、R5 的措辭、Table 5 術語）。
-3. 給 `scripts/train_baseline.py` 加 `--split-seed`；把腳本 13 的 cascade 改成投稿設定。
-4. 跑 P1，依結果選定 §4 的情境，跟共同作者對齊。
-5. 跑 P2、P3（可平行）。
-6. 改寫論文、寫回覆信。
+已由 §8 取代。
 
 ## 7. 待確認
 
-- [ ] camera-ready 截止日、頁數上限、能否改標題
-- [ ] 競賽期的 `experiments/`（checkpoint、OOF 與 test 機率）是否還在訓練機器上
-- [ ] 同意從 GitHub clone 資料集取得 gold 標籤（`data/veripromiseesgdataset/`）
-- [ ] 算力：TITAN RTX 本機，或 RunPod
+- [x] camera-ready 11/1 截止、上限 8 頁、標題大概可改
+- [x] 競賽期的 `experiments/` 已下載到 `/Users/whyhugo/Developer/ai-cup/experiments`，但見 §8.1：checkpoint 都不完整
+- [ ] 測試集 gold 標籤：本地沒有（§8.1），需要 clone 官方資料集 repo
+- [x] 算力：之後一律用 RunPod，設定方式見 `research/runpod/SETUP_MAC.md`
 - [ ] 共同作者分工；情境 B 時的措辭
+
+---
+
+## 8. 11/1 截止下的實際範圍（2026-10-30）
+
+§3 的完整格子（約 70–85 GPU 小時）在兩天內做不完。這一節是實際要做的範圍，以這一節為準。
+
+### 8.1 現有資源的狀況
+
+- **`experiments/` 的 checkpoint 全部不完整。** 每個 `best_model.pt` 都只有約 70 MB
+  （RoBERTa-large 應超過 1 GB），zip 結構損壞，無法載入，應該是下載中斷。
+  可用的是每個 fold 的 `predictions_val.json`（OOF **標籤**，沒有機率）、`cv_summary.json`、
+  `history.json`。要重新取得 checkpoint，得從訓練機器
+  `/datas/store163/whyhugo/aicup/VeriPromiseESG/experiments/` 重新下載（約 20 GB）。
+  下面的計畫**不依賴這些 checkpoint**。
+- **本地沒有測試集 gold。** `data/vpesg4k_test_2000.{csv,json}` 只有 `id`、`data`、
+  `company` 等欄位，沒有四個標籤欄位。gold 是賽後才在
+  `github.com/veripromiseesg/veripromiseesgdataset` 釋出的（腳本 05 的說明），論文所有
+  test 數字都靠它。P0 和所有 test 評分都需要它。
+- **OOF 預測已足夠做 backbone 互補分析（R7）。** 用三個 backbone 的 2,000 列 OOF 標籤
+  先算了一次：
+
+  | 任務 | 單一 backbone Macro-F1（rob／mac／deb） | 兩兩答錯相關 phi | 兩兩不一致率 | RoBERTa 準確率 → 任一答對 |
+  |---|---|---|---|---|
+  | PS | 0.810／0.800／0.784 | 0.54–0.66 | 7–10% | 0.896 → 0.943 |
+  | ES | 0.698／0.684／0.680 | 0.50–0.56 | 16–19% | 0.781 → 0.888 |
+  | EQ | 0.463／0.446／0.443 | 0.50–0.52 | 24–26% | 0.715 → 0.850 |
+  | VT | 0.604／0.599／0.539 | 0.44–0.49 | 29–33% | 0.629 → 0.803 |
+
+  錯誤相關遠小於 1，越下游的任務不一致越多，但三者投票的 Macro-F1 只比 RoBERTa 多
+  0.006–0.017。還缺「同一 backbone 不同 seed」的基準，才能判斷這是 backbone 的
+  異質性，還是任何兩個模型都會有的差異；這個基準由 §8.2 的多 seed run 提供。
+
+### 8.2 合併後的訓練（一套流程，3 個 seed，3 個 pod 平行）
+
+fold 切分固定用 seed 42，只換初始化 seed：42、13、77。全部用 RoBERTa，在同一種 GPU 上跑。
+
+| run | 用途 | 流程 | 每個 seed |
+|---|---|---|---|
+| J：共享 encoder，15 epochs，loss 不加權 | Table 5 的 joint 側（R1、R6）；F0 → F1 的投影代價 | 腳本 14，加 `--seed`、`--loss-weights none`、儲存機率 | ✓ |
+| D：factorized cascade，15 epochs | Table 5 的 factorized 側（R1、R6） | 腳本 13，加 `--seed`、儲存機率 | ✓ |
+| Jw：同 J，但 loss 用 0.20/0.30/0.35/0.15 加權 | 直接量化 loss 加權的影響 | 腳本 14 | 只跑 seed 42 |
+| C：投稿設定的 5-fold CV | 1 backbone × 3 seeds（R4 的同模型數對照）；同 backbone 跨 seed 的互補基準（R7）；單一 fold 對 5-fold 平均（ablation） | `scripts/train_baseline.py`，加 `--split-seed`、讓 `predict_test.py` 儲存各 checkpoint 的機率 | ✓ |
+| A1：只用官方 train 1,000 列，用官方 val 挑 epoch | ablation：合併 train+val 的貢獻 | `train_baseline.py` | ✓ |
+| A3：合併 2,000 列全部訓練，固定 epoch 數 | ablation：不切 fold、單一模型 | `train_baseline.py --full-train`，epoch 數取 C 各 fold 最佳 epoch 的中位數 | ✓ |
+
+J 和 D 用同一支程式的同一套訓練設定（OneCycle、15 epochs、取最後一個 epoch），彼此是
+嚴格對照，只差 formulation。它們跟投稿系統的設定（linear warmup、挑最佳 epoch）不同，
+這點在論文中說明；C 用的才是投稿設定。
+
+ablation（回應委員 C 的「各模組的獨立貢獻」）用的四個點：
+
+| 設定 | 訓練資料 | 推論 |
+|---|---|---|
+| A1 | 官方 train 1,000 列 | 單一模型 |
+| C 的單一 fold | 合併後的 80%（1,600 列） | 單一模型 |
+| A3 | 合併 2,000 列 | 單一模型 |
+| C | 合併後 5 個 fold | 5 個模型平均 |
+
+這樣可以把「資料量」和「fold 平均」分開。限制：A1 用 1,000 列 val 挑 epoch，A3 不挑
+epoch，選模方式不完全一樣，論文要寫明。
+
+時間粗估（RTX 4090 約為 TITAN RTX 兩倍快）：C 約 55 分鐘、J 約 55 分鐘、D 約 2.5–3 小時、
+A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 那個 pod，再多約 1 小時。
+
+**不做**：MacBERT 與 DeBERTa 的多 seed（DeBERTa 一輪約 7 小時）、真正的 joint-label
+分類器 F2（論文改稱「shared-encoder」，不再用 joint-label 這個詞）、腳本 15 的獨立 encoder
+完整標籤版 F3。這些寫進 Limitations。
+
+### 8.3 時程
+
+| 時間 | 你 | Claude |
+|---|---|---|
+| 10/30 | 加 SSH 公鑰、建 network volume、開 3 個 pod，把 IP 和 port 給 Claude；決定是否 clone gold | 改腳本 13、14、`train_baseline.py`、`predict_test.py`；本機用 `--limit-data` 做冒煙測試；P0（需要 gold）；先改不依賴實驗的段落（R3、R5、R2、Table 5 術語） |
+| 10/30 晚 – 10/31 | 確認 pod 在跑 | 在 3 個 pod 上啟動與監看訓練，結果拉回本機 |
+| 10/31 | 依 P1（J 對 D）的結果，跟共同作者決定 §4 的情境 | 產生所有新表格與 bootstrap 區間；依情境改寫摘要、緒論、§6、結論 |
+| 11/1 | 最後校稿、在 Overleaf 編譯、提交 | 回覆信草稿、數字出處核對 |
+
+風險：D 要跑 4 個 encoder，是最慢的一項。如果 10/31 中午前 3 個 seed 還沒跑完，就用
+已完成的 seed 寫，並在論文標明實際的 seed 數。
