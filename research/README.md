@@ -50,6 +50,7 @@ research/
 | 17 | `evidence_quality` 的 oracle 拆解 | `headroom_decomposition.md` | §6.4 oracle |
 | 18 | 不同目標函數下的決策規則 | `decision_rule_objectives.md` | — |
 | 20 | 訓練 epoch 數對各任務的影響 | `training_budget_curve.md` | —（修稿關鍵，見 `paper/REVISION_PLAN.md`） |
+| 55 | 修稿用：重算 Table 3、6、7 與 §6.4 oracle（raw 與 tuned 兩版），純 Python | `camera_ready_checks.md` | Table 3、6、7，§6.4 |
 
 ### B 線：ML-Promise 比較
 

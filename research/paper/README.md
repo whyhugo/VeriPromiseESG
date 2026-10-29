@@ -39,11 +39,11 @@ backbone 互補分析）仍未解決，且與委員 C 的意見重疊。
 
 | 論文位置 | 數字 | 出處 |
 |---|---|---|
-| Table 3 | 三個系統的 test 分數 | `submissions/{roberta_large_cv5_ensemble,ens_3way_tuned,ens_3way_raw}.csv`，`research/scripts/16_independent_evaluation.py`；`codex_review2.md` 已逐位核對 |
+| Table 3、Table 6 | 三個系統的 test 分數、EQ 混淆矩陣（腳本 55 也重算並一致） | `submissions/{roberta_large_cv5_ensemble,ens_3way_tuned,ens_3way_raw}.csv`，`research/scripts/16_independent_evaluation.py`；`codex_review2.md` 已逐位核對 |
 | Table 4 | 單一 backbone 5-fold CV | `reports/competition_report.md` 第 190 行附近（競賽期訓練，原始實驗目錄不在 repo） |
 | Table 5 joint label | 0.6066 | `research/scripts/14_joint_multitask_control.py` 的 "projected onto feasible set" 列 |
 | Table 5 factorized | 0.6335 | `research/scripts/13_dedicated_heads_full.py`（dedicated cascade） |
 | Table 6 | EQ 混淆矩陣 | `ens_3way_raw.csv`（投稿系統） |
-| §6.4 oracle | 0.4642 → 0.5796，232 列，recall 0.514 | `research/scripts/17_headroom_decomposition.py`，**用的是 `ens_3way_tuned.csv`** |
+| §6.4 oracle | 0.4642 → 0.5796，232 列，recall 0.514 | `research/scripts/17_headroom_decomposition.py`，**用的是 `ens_3way_tuned.csv`**。投稿系統（raw）的對應值見腳本 55：0.4617 → 0.5711（+0.1094），247 列（121 + 126），recall 0.534；若預測為 N/A 的列不補 Clear，增益為 +0.0895 |
 | §6.6 | OOF +0.0091 | `scripts/tune_thresholds.py` |
-| Table 7 | bootstrap 區間 | **repo 內找不到產生腳本** |
+| Table 7 | bootstrap 區間 | 原始腳本已遺失；`research/scripts/55_camera_ready_checks.py` 重算，點估計相同，區間差距在 0.0004 內 |
