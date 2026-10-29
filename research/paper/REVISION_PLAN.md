@@ -1,0 +1,247 @@
+# 修稿計畫（camera-ready）
+
+依據：投稿版 `submitted/NTCIR-19_paper_80.pdf`（原始檔 `src/main.tex`）、三位委員的意見
+`reviews/reviews.md`、投稿前內部審閱 `reviews/internal/codex_review_2026-08-31.md`，
+以及 `research/scripts/`、`research/output/` 中既有的實驗。
+
+初版 2026-10-25；2026-10-29 重新評估，加入 §1.3 的訓練預算證據與 §3 的先導實驗。
+
+---
+
+## 0. 結論
+
+1. 三位委員的意見方向一致：**主軸從「ensemble 系統」改為「factorization 與階層錯誤
+   傳遞」**，ensemble 降為強基線。B、C 要求的實驗（一致設定、多 seed、backbone 互補）
+   都是為了讓這個主軸站得住。
+2. 但新主軸所依據的 Table 5，現有證據**指向它可能是訓練設定造成的假象**（§1.3）：
+   joint 模型只訓練 4 個 epoch，而且 VT 的 loss 被乘上 0.15。在 15 epoch、不加權的
+   設定下，共享 encoder 的 VT（0.6475）反而略高於 factorized（0.6392）。
+3. 所以第一步不是跑完整的格子實驗，而是**一個約 2 GPU 小時的先導實驗**（§3 P1），
+   先確認 Table 5 的差距在投稿設定下是否還存在。論文主軸怎麼寫，取決於這個結果（§4）。
+4. 不需要 GPU 的修改可以先做：釐清指標定義、oracle 改用投稿系統重算、Table 5 術語
+   修正、threshold 段落改為保守表述。這些只缺測試集 gold 標籤（需 clone 資料集）。
+
+---
+
+## 1. 投稿版本身的問題（委員沒有指出，但修稿必須處理）
+
+### 1.1 Table 5 的「joint label」不是 joint-label 分類器
+
+論文寫「the joint-label model predicts a permitted combination」，讀起來像是對合法標籤組合
+做單一分類。實際來源是 `research/scripts/14_joint_multitask_control.py` 的 "projected onto
+feasible set" 列：共享 encoder 加四個 head 的多任務模型，推論時才把四個 head 的機率投影到
+合法組合上。
+
+### 1.2 Table 5 的「factorized」同時改變了三件事
+
+來源是 `research/scripts/13_dedicated_heads_full.py`：
+
+- 四個**各自獨立的 RoBERTa-large**（參數量是對照組的 4 倍）；
+- 每個模型只用上游 gold 為 Yes 的列訓練（條件式訓練），標籤集合不含 N/A；
+- `evidence_quality` 改成 Clear／Not Clear 二分類，`Misleading` 永遠不會被預測。
+
+用 `research/scripts/15_dedicated_ensemble_free.py` 可以部分拆開（四項等權平均，由報告數字
+換算，RoBERTa，1 seed，4 epochs）：
+
+| 系統 | overall Macro-F1 | VT |
+|---|---:|---:|
+| 共享 encoder，投影（Table 5 的 joint） | 0.6066 | 0.5273 |
+| 獨立 encoder，完整標籤集，投影 | 0.6279 | 0.6020 |
+| 獨立 encoder，條件式訓練，cascade（Table 5 的 factorized） | 0.6335 | 0.6225 |
+
+0.0269 的差距中，約 0.021 來自「每個任務各自一個 encoder」，約 0.006 來自條件式訓練。
+
+### 1.3 Table 5 用的訓練設定跟投稿系統不同，而且差異正好偏向 VT
+
+| | 投稿系統（Method 一節，`scripts/train_baseline.py`） | 腳本 13、14、15 |
+|---|---|---|
+| epochs | 15，依 selection criterion 挑最佳 epoch | 4，不挑 checkpoint |
+| learning rate | 4e-5（RoBERTa），linear warmup | 1e-5，OneCycle |
+| 任務 loss 權重 | 不加權（論文明寫） | 腳本 14 **用 0.20/0.30/0.35/0.15 加權**（第 49、130 行），VT 權重最低 |
+| fold seed | 42 | 20260824 |
+| 精度 | FP16 | BF16 |
+
+`research/output/training_budget_curve.md`（腳本 20）顯示，VT 是四個任務中**最晚收斂**的：
+第 4 epoch 的 validation Macro-F1 是 0.588，第 14 epoch 是 0.626（+0.038）。
+`evidence_quality` 在第 3 epoch 就已飽和。
+
+把現有的 VT 數字放在一起：
+
+| 設定 | 共享 encoder 的 VT | 獨立 encoder 的 VT |
+|---|---:|---:|
+| 4 epochs、lr 1e-5（腳本 13–15） | 0.5273（投影）／0.5291（自由），且 VT loss × 0.15 | 0.6020（完整標籤）／0.6225（條件式） |
+| 15 epochs | **0.6475**（投稿設定的 RoBERTa 5-fold，Table 3） | **0.6392**（腳本 20，lr 1e-5） |
+
+對應的 overall Macro-F1：4 epochs 時共享 0.6066、獨立 0.6335；15 epochs 時共享 **0.6517**、
+獨立 **0.6419**。
+
+15 epoch 這兩列的 lr 和 seed 都不同，不是嚴格的對照。但方向很清楚：**Table 5 的 VT 差距
+很可能來自 joint 模型訓練不足，加上 VT loss 被降權，而不是 factorization 本身**。這是修稿
+最大的風險，必須先用 §3 的先導實驗確認。
+
+### 1.4 Oracle 分析用的系統跟投稿系統不同
+
+§6.4 的 0.4642 → 0.5796，以及「232 列、recall 0.514」，來自
+`research/scripts/17_headroom_decomposition.py`，用的是 `ens_3way_tuned.csv`。但內文寫的是
+「The submitted system predicts…」，而投稿系統是 `ens_3way_raw.csv`。Table 6 的混淆矩陣用的
+則是 raw。
+
+oracle 的實作也不只是「換成 gold gate」：gold 說有證據、模型卻預測 N/A 的列，會被補成
+`Clear`（腳本 17 第 70–72 行）。論文寫的「leaving the quality predictions unchanged」不精確。
+
+### 1.5 指標定義有一處混用（直接關係到委員 B）
+
+- §6.6 的「tuning increases the out-of-fold aggregate by 0.0091」是**競賽加權分數**
+  （`scripts/tune_thresholds.py` 第 149–150 行用 0.20/0.30/0.35/0.15 彙總），但同一節
+  Table 7 和正文其他地方報的都是**等權**的 overall Macro-F1。
+- §4.1 用加權分數挑 checkpoint，§6.2 的 fold 標準差（0.0165 等）也是加權分數的標準差。
+- Overall Micro-F1、weighted F1 的彙總方式（四項等權平均）只在 §6.1 一句帶過。
+
+### 1.6 其他
+
+- Table 7 的 bootstrap 區間在 repo 裡找不到產生腳本。
+- 本機沒有測試集 gold 標籤（`data/veripromiseesgdataset/` 不存在），也沒有競賽期的
+  `experiments/` 目錄（各 fold 的 checkpoint、OOF 與 test 機率）。
+- `scripts/train_baseline.py` 的 `--seed` **同時決定 fold 切分和模型初始化**（第 263–267、
+  713 行）。多 seed 實驗若要固定 fold、只換初始化，需要多一個 `--split-seed` 參數。
+
+---
+
+## 2. 委員意見 → 修改項目
+
+| # | 委員 | 意見 | 要做的事 | 需要 GPU？ |
+|---|---|---|---|---|
+| R1 | A | story 轉向 factorization 與階層錯誤傳遞 | 改寫摘要、緒論、貢獻、結論；Table 5 與錯誤傳遞分析升為主結果。**寫法取決於 P1 結果**（§4） | 要：P1、P2 |
+| R2 | A | threshold tuning 保守解讀 | §6.6 縮短，改為附帶分析；有多 seed 結果時補上方向是否穩定 | 選做：P3 順便產出 |
+| R3 | B | 釐清 overall Macro-F1 與競賽加權分數 | 新增一小段 Evaluation：overall = 四項等權平均（同 dataset paper Table IV）；加權分數**只**用於挑 checkpoint；§6.6 的 0.0091 改報等權版本或明說是加權（§1.5） | 不需要 |
+| R4 | B | 以一致設定檢驗集成增益 | Ensemble 比較改為**同模型數**：3 backbones × 1 seed 對 1 backbone × 3 seeds（都是 15 個模型），同 fold、raw argmax | 要：P3 |
+| R5 | B | oracle gate 明確標為診斷上限 | 表格與內文改為「diagnostic upper bound」；改用 raw 系統重算；說明補 Clear 的規則，兩種版本都報 | 不需要（要 gold） |
+| R6 | C | 多 seed 重複 | 主要比較報 3 seeds 的平均 ± 標準差，加跨 seed 的配對檢定 | 要：P2、P3 |
+| R7 | C | backbone 互補分析 | 新增一小節：答錯與否的相關、不一致率、oracle-any、leave-one-out，並以同 backbone 跨 seed 的數字為基準 | 要：P3 的預測 |
+
+---
+
+## 3. 實驗（依優先順序）
+
+所有訓練實驗都用**投稿系統的設定**：15 epochs、各 backbone 原本的 lr 與 batch size、
+class-weighted loss 且任務之間**不加權**、依 selection criterion 挑 epoch、fold seed 42。
+
+### P0 不需要 GPU（clone gold 之後立刻可做）
+
+- 用 `ens_3way_raw.csv` 重算 §6.4 的 oracle 與 232 列、recall 0.514（R5）。
+- 逐層 oracle：PS 換成 gold 之後 ES、VT、EQ 各提升多少；ES 換成 gold 之後 EQ 提升多少。
+  Gate 報兩種版本：只換 gate，以及換 gate 並把 N/A 補成 Clear（R1、R5）。
+- 寫 Table 7 的 paired bootstrap 腳本，之後所有區間都由它產生。
+- 用等權彙總重算 §6.6 的 OOF 增益（需要 OOF 機率；若 `experiments/` 找不回來，改在 P3
+  的新 run 上算）。
+
+### P1 先導：Table 5 在投稿設定下還成立嗎？（最優先，約 2 GPU 小時）
+
+RoBERTa，fold seed 42，1 個 seed：
+
+- **J15**：共享 encoder 四 head，投稿設定（不加權 loss、15 epochs）。若找得回競賽期的
+  RoBERTa checkpoint，可直接沿用，不必重訓。
+- **D15**：腳本 13 的 cascade，改成 15 epochs、投稿設定的 lr 與 checkpoint 選擇。
+
+判讀：D15 − J15 的 overall Macro-F1 與 VT 差距。如果差距縮到 0.01 以內或反轉，就照 §4
+的情境 B 走；否則照情境 A 走。
+
+### P2 Formulation 格子（R1、R6）
+
+RoBERTa，每格 × 3 seeds：
+
+| 格子 | encoder | 訓練資料／標籤 | 解碼 |
+|---|---|---|---|
+| F0 | 共享，4 heads | 全部列、完整標籤 | 各自 argmax（= 投稿系統的單一 backbone） |
+| F1 | 同 F0 | 同 F0 | 投影到合法組合（共用 F0 的權重，不需另外訓練） |
+| F2 | 共享，單一 head | joint label（合法組合共 17 個；train+val 只出現 15 個，其中 3 個各只有 1 列） | argmax（真正的 joint-label） |
+| F3 | 每個任務一個 | 全部列、完整標籤 | 投影 |
+| F4 | 每個任務一個 | 條件式訓練 | cascade（= Table 5 的 factorized） |
+| F0w | 同 F0，但任務 loss 用 0.20/0.30/0.35/0.15 加權 | | 只跑 1 seed，用來量 loss 加權的影響 |
+
+可以拆出的效應：強制階層（F0 → F1）、真 joint-label 對 factorized（F2 對 F3/F4）、獨立
+encoder（F1 → F3）、條件式訓練（F3 → F4）、loss 加權（F0w 對 F0）。F2 若時間不夠可以
+不做，但論文就必須停用「joint-label」這個詞。
+
+### P3 投稿系統多 seed、ensemble 增益與 backbone 互補（R4、R6、R7、R2）
+
+- 三個 backbone × 5 folds × 3 seeds，fold 固定為 seed 42，只換初始化（需要先加
+  `--split-seed`）。seed 42 那一份若能從競賽機器找回 `experiments/`，就只需再跑 2 個 seed。
+- 從預測計算（不需再訓練）：
+  - 1、2、3 個 backbone 的所有組合，每個 seed 一份，報平均 ± 標準差。
+  - **同模型數對照**：3 backbones × 1 seed 對上 1 backbone × 3 seeds。
+  - 每個任務、每對 backbone：答錯與否的相關（phi 或 Cohen's κ）、不一致率、oracle-any
+    上限；以同一 backbone 跨 seed 的相同數字作為基準。
+  - Leave-one-backbone-out。
+  - 每個 seed 各跑一次 threshold tuning，看調整方向是否穩定。
+
+### 算力估計
+
+以 `reports/competition_report.md` 第 177–179 行的 TITAN RTX 實測時間為準：RoBERTa 5-fold 約
+106 分鐘，MacBERT 約 105 分鐘，DeBERTa 約 434 分鐘。
+
+| 項目 | 估計 |
+|---|---|
+| P1 | 約 2 小時（J15 可沿用則約 1 小時以上，視 D15 的條件式子集大小而定） |
+| P2 | F0 約 1.8 h × 3、F3／F4 各約 4 × 1.8 h × 3、F2 約 1.8 h × 3、F0w 約 1.8 h，合計約 50 小時 |
+| P3 | 兩個新 seed × (1.8 + 1.8 + 7.2) h ≈ 22 小時；seed 42 也要重訓則約 33 小時 |
+
+全部約 70–85 GPU 小時（TITAN RTX）。RunPod 上的較新 GPU 可大幅縮短，設定沿用
+`research/runpod/`。
+
+---
+
+## 4. 論文主軸：依 P1 結果分兩種情境
+
+**情境 A：factorized 在投稿設定下仍明顯勝出。**
+照委員 A 的建議改寫：factorization 是主結果，P2 的格子拆出它的來源（獨立 encoder 或條件式
+訓練），P0 的逐層 oracle 說明錯誤如何沿階層傳遞，ensemble 降為強基線。
+
+**情境 B：差距消失或反轉（依 §1.3，這個可能性較高）。**
+Table 5 的結論必須撤回並明白寫出原因：投稿版的比較沒有控制訓練預算與任務 loss 權重。
+主軸仍然放在委員 A 要的 factorization 與錯誤傳遞，但內容變成：
+
+1. 在一致的設定下，factorization 相對共享 encoder 沒有可靠的增益；先前觀察到的 VT 差距
+   來自訓練預算與 loss 權重（P2 的 F0w 與 P1 直接量化這一點）。
+2. 錯誤傳遞（P0 的逐層 oracle）是站得住的發現，成為主結果。
+3. 強制階層一致性的代價（F0 → F1）。
+
+情境 B 需要在回覆信中坦白說明。撤回投稿版的主要對照是重大修改，**寫之前要先和共同作者、
+必要時和主辦方確認**。
+
+---
+
+## 5. 論文修改（依章節）
+
+| 章節 | 修改 | 依賴 |
+|---|---|---|
+| 標題 | 若主辦方允許，副標題改為 factorization／error propagation；否則維持 | 主辦方 |
+| 摘要、緒論、貢獻、結論 | 依 §4 的情境改寫 | P1、P2 |
+| 新增 Evaluation 小節 | 定義三種 overall 的彙總方式；selection criterion 只用來挑 checkpoint（R3） | 無 |
+| §6.1 | 數字不變；ensemble 增益改用 P3 的同模型數對照 | P3 |
+| §6.2 | 加權分數的 fold 標準差要標明是加權分數，或改報等權 | P0 |
+| §6.3 Table 5 | 換成 P2 的格子，報平均 ± 標準差；術語修正（§1.1、§1.2） | P2 |
+| §6.4 | 改用 raw；逐層 oracle；標為 diagnostic upper bound；寫明補 Clear 的規則（R5） | P0 |
+| 新增小節 | Backbone complementarity（R7） | P3 |
+| §6.6 | 縮短、保守表述；0.0091 改為等權或標明加權（R2、R3） | P0、P3 |
+| §7 Limitations | 刪掉已解決的（one seed 等），新增尚未解決的 | 全部 |
+| 回覆信 | 逐點對應 R1–R7 | 全部 |
+
+---
+
+## 6. 執行順序
+
+1. 確認外部條件（§7）。
+2. Clone gold 標籤，做 P0；同時改寫不依賴實驗的段落（R3、R5 的措辭、Table 5 術語）。
+3. 給 `scripts/train_baseline.py` 加 `--split-seed`；把腳本 13 的 cascade 改成投稿設定。
+4. 跑 P1，依結果選定 §4 的情境，跟共同作者對齊。
+5. 跑 P2、P3（可平行）。
+6. 改寫論文、寫回覆信。
+
+## 7. 待確認
+
+- [ ] camera-ready 截止日、頁數上限、能否改標題
+- [ ] 競賽期的 `experiments/`（checkpoint、OOF 與 test 機率）是否還在訓練機器上
+- [ ] 同意從 GitHub clone 資料集取得 gold 標籤（`data/veripromiseesgdataset/`）
+- [ ] 算力：TITAN RTX 本機，或 RunPod
+- [ ] 共同作者分工；情境 B 時的措辭
