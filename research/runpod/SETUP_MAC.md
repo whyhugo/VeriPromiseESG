@@ -24,7 +24,7 @@ TCP SSH 埠**：可以直接 `ssh`、`scp`、`rsync`，不再需要那些變通�
 
 | 項目 | 建議 |
 |---|---|
-| Network Volume | 先建一個約 50 GB 的 volume，放 HF 模型快取和實驗輸出。pod 關掉後資料還在，多個 pod 也能共用。volume 綁定資料中心，選一個有目標 GPU 庫存的資料中心 |
+| 磁碟 | 不需要 network volume（它會把 pod 綁在單一資料中心，較難找到 3 張同型號的卡）。每個 pod 設 Container Disk 30 GB、Volume Disk 50 GB（掛在 `/workspace`）即可。結果跑完就 rsync 回本機 |
 | GPU | 同一組比較的所有 run 都用**同一種 GPU**。RoBERTa-large、長度 384、bs 16、fp16 用 24 GB 就夠。截止日前時間比錢緊，建議 **3 個 pod 平行跑**（一個 seed 一個 pod）。RTX 4090 便宜、約為 TITAN RTX 的兩倍快；A100 或 H100 更快。價格以 console 為準 |
 | Template | RunPod PyTorch（CUDA 12.x 那一版） |
 | 連線設定 | 確認 **Expose TCP Ports** 有 `22`，並勾選 SSH 存取。開好後，pod 頁面的 Connect 會顯示 `ssh root@<IP> -p <PORT>` |
