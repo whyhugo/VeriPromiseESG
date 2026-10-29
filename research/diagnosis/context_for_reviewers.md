@@ -1,5 +1,9 @@
 # Context for a reviewer seeing this project for the first time
 
+> **2026-10-29 note.** This briefing describes the *diagnosis* track (why
+> `evidence_quality` is hard), which was **not** the paper submitted to NTCIR-19.
+> The submitted paper, its reviews and the revision plan are in `research/paper/`.
+
 This file exists so someone can be dropped into the repository and understand,
 in one read, what was done, what survived scrutiny, what was withdrawn, and
 where every number lives. It is written for a reader with no prior exposure to
@@ -83,10 +87,10 @@ alpha): ① 0.977, ② 0.962, ③ 0.940, ④ 0.955.
 | The competition system's outputs | `submissions/*.csv` |
 | 52 experiment scripts | `research/scripts/` |
 | One report per script | `research/output/` |
-| Two long progress reports | `research/reports/progress_report_2026-08-2{5,7}.*` |
-| The span/divergence report | `research/reports/span_and_divergence_2026-08-28.tex` |
-| **The current paper draft (Chinese)** | `research/reports/paper_draft_zh_2026-08-30.tex` |
-| A structural checker for that draft | `research/reports/check_tex.py` |
+| Two long progress reports | `research/diagnosis/progress_report_2026-08-2{5,7}.*` |
+| The span/divergence report | `research/diagnosis/span_and_divergence_2026-08-28.tex` |
+| **The current paper draft (Chinese)** | `research/diagnosis/paper_draft_zh_2026-08-30.tex` |
+| A structural checker for that draft | `research/diagnosis/check_tex.py` |
 
 **The references, all in `research/refs/`:**
 
@@ -102,7 +106,7 @@ alpha): ① 0.977, ② 0.962, ③ 0.940, ④ 0.955.
 | `03-AICUP-AICUP-ChiuY.pdf` | Translation or Multilingual Retrieval? (7 pp) | NTCIR-18 special session. **The closest template**: a controlled comparison proposing no new model, with baseline, approximate upper bound, paired t-test, error analysis and runtime |
 | `chuang25b.pdf` | Chuang et al., Learning to Route LLMs with Confidence Tokens (Self-REF), ICML 2025 | The method Appendix B reimplements |
 | `NeurIPS-2024-simpo-...pdf` | Meng et al., SimPO | Considered and rejected as a fix; see section 7 of the progress reports |
-| `TEAM_10671_competition_report_zh.pdf` | The authors' own competition report (15 pp, Chinese) | Where the system in section 4 came from, and the training details |
+| `../paper/submitted/TEAM_10671_ESG永續承諾驗證競賽_技術文件.pdf` | The authors' own competition report (15 pp, Chinese); moved out of `research/refs/` | Where the system in section 4 came from, and the training details |
 
 **One warning about that last file.** It is a competition report and it opens
 with a leaderboard placement. **The paper must not mention the ranking, the
