@@ -2,6 +2,15 @@
 
 AI CUP - ESG 永續承諾驗證競賽 2026
 
+## 倉庫結構
+
+| 位置 | 內容 |
+|---|---|
+| `scripts/`、`submissions/`、`reports/`、`EXPERIMENT_SUMMARY.md` | 競賽系統：訓練、推論、threshold tuning、提交檔與競賽報告 |
+| `data/` | 官方資料集與欄位定義（`DATA.md`） |
+| `research/paper/` | NTCIR-19 投稿論文、審稿意見與修稿計畫 |
+| `research/` 其他 | 論文相關實驗與另外兩條研究線，見 `research/README.md` |
+
 ## 簡介
 
 隨著全球永續發展目標（SDGs）與淨零碳排政策推動、監管趨勢日益加劇，企業揭露 ESG 承諾已逐漸從自願性作法，轉變為投資人、監理機關與公民社會衡量企業責信與治理能力的重要指標。
