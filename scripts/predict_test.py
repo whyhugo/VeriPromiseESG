@@ -108,6 +108,13 @@ def parse_args() -> argparse.Namespace:
         help="Optional class_bias.json from tune_thresholds.py. Per-class biases "
         "are added to the averaged log-prob before argmax.",
     )
+    p.add_argument(
+        "--save-probs",
+        type=Path,
+        default=None,
+        help="Optional .pt path. Saves each checkpoint's softmax probabilities "
+        "separately (before averaging), with ids and label orders.",
+    )
     return p.parse_args()
 
 
@@ -123,6 +130,7 @@ def main() -> None:
     num_labels = {field: len(labels) for field, labels in EVAL_FIELDS.items()}
     # Accumulated softmax probabilities per field, averaged over checkpoints.
     prob_sum = {field: torch.zeros(num_samples, num_labels[field]) for field in EVAL_FIELDS}
+    per_ckpt: dict[str, dict[str, torch.Tensor]] = {}
 
     for ckpt_path in args.checkpoint:
         print(f"Loading {ckpt_path}")
@@ -142,6 +150,7 @@ def main() -> None:
             batch_size=args.batch_size,
             shuffle=False,
         )
+        probs_ckpt = {field: torch.zeros(num_samples, num_labels[field]) for field in EVAL_FIELDS}
         offset = 0
         with torch.no_grad():
             for batch in loader:
@@ -150,9 +159,11 @@ def main() -> None:
                 logits = model(input_ids=input_ids, attention_mask=attention_mask)
                 bs = input_ids.size(0)
                 for field in EVAL_FIELDS:
-                    probs = torch.softmax(logits[field], dim=-1).cpu()
-                    prob_sum[field][offset:offset + bs] += probs
+                    probs_ckpt[field][offset:offset + bs] = torch.softmax(logits[field].float(), dim=-1).cpu()
                 offset += bs
+        for field in EVAL_FIELDS:
+            prob_sum[field] += probs_ckpt[field]
+        per_ckpt[str(ckpt_path)] = probs_ckpt
         del model
         if device.type == "cuda":
             torch.cuda.empty_cache()
@@ -182,6 +193,11 @@ def main() -> None:
         writer.writerows(predictions)
 
     print(f"Wrote {len(predictions)} rows from {len(args.checkpoint)} checkpoint(s) -> {args.output}")
+
+    if args.save_probs:
+        args.save_probs.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"ids": ids, "labels": EVAL_FIELDS, "probs": per_ckpt}, args.save_probs)
+        print(f"Saved per-checkpoint probabilities -> {args.save_probs}")
 
 
 if __name__ == "__main__":

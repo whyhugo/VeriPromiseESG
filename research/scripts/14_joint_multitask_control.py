@@ -26,6 +26,7 @@ import argparse
 import csv
 import io
 import os
+import random
 import sys
 
 import numpy as np
@@ -66,6 +67,13 @@ def na(v):
     return "N/A" if v in ("", "N/A") else v
 
 
+def set_seed(s):
+    random.seed(s)
+    np.random.seed(s)
+    torch.manual_seed(s)
+    torch.cuda.manual_seed_all(s)
+
+
 class MultiDS(Dataset):
     def __init__(self, rows, tok, maxlen, with_y=True):
         self.rows, self.tok, self.m, self.with_y = rows, tok, maxlen, with_y
@@ -100,7 +108,7 @@ class JointModel(nn.Module):
         return [h(out) for h in self.heads]
 
 
-def run_fold(tr_rows, eval_rows_list, model_name, maxlen, epochs, bs, lr):
+def run_fold(tr_rows, eval_rows_list, model_name, maxlen, epochs, bs, lr, task_w):
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model_name)
     mdl = JointModel(model_name).to("cuda")
@@ -127,8 +135,8 @@ def run_fold(tr_rows, eval_rows_list, model_name, maxlen, epochs, bs, lr):
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 outs = mdl(**enc)
-                loss = sum(w * losses[j](outs[j].float(), ys[:, j])
-                           for j, (_, w) in enumerate(FIELDS))
+                loss = sum(task_w[j] * losses[j](outs[j].float(), ys[:, j])
+                           for j in range(len(FIELDS)))
             scaler.scale(loss).backward()
             scaler.step(opt)
             scaler.update()
@@ -190,28 +198,63 @@ def main():
     ap.add_argument("--bs", type=int, default=16)
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--seed", type=int, default=SEED,
+                    help="initialisation seed; fold k uses seed + k")
+    ap.add_argument("--split-seed", type=int, default=SEED,
+                    help="fold split seed, kept fixed while --seed varies")
+    ap.add_argument("--loss-weights", choices=["competition", "none"],
+                    default="competition",
+                    help="competition: task losses weighted .20/.30/.35/.15; "
+                         "none: unweighted sum")
+    ap.add_argument("--tag", default="",
+                    help="suffix for output files, so runs do not overwrite each other")
+    ap.add_argument("--out-dir", default=CACHE,
+                    help="where per-fold and final probabilities are written")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="smoke test: keep only the first N train+val and test rows")
     args = ap.parse_args()
+    task_w = ([w for _, w in FIELDS] if args.loss_weights == "competition"
+              else [1.0] * len(FIELDS))
+    sfx = "_" + args.tag if args.tag else ""
+    os.makedirs(args.out_dir, exist_ok=True)
 
     trv = load("vpesg4k_train_1000") + load("vpesg4k_val_1000")
     te = load("vpesg4k_test_2000.csv")
+    if args.limit:
+        trv, te = trv[:args.limit], te[:args.limit]
     strat = np.array([LABELS["evidence_quality"].index(na(r["evidence_quality"]))
                       if na(r["evidence_quality"]) in LABELS["evidence_quality"] else 0
                       for r in trv])
 
-    torch.manual_seed(SEED)
-    np.random.seed(SEED)
     test_prob = [np.zeros((len(te), len(LABELS[f]))) for f, _ in FIELDS]
-    skf = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=SEED)
-    for k, (ia, _) in enumerate(skf.split(np.zeros(len(trv)), strat)):
-        res = run_fold([trv[i] for i in ia], [te], args.model, args.maxlen,
-                       args.epochs, args.bs, args.lr)
+    oof_prob = [np.zeros((len(trv), len(LABELS[f]))) for f, _ in FIELDS]
+    skf = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=args.split_seed)
+    for k, (ia, ib) in enumerate(skf.split(np.zeros(len(trv)), strat)):
+        # One file per fold, so a pod that dies mid-run resumes where it stopped.
+        fold_path = os.path.join(args.out_dir, "joint%s_fold%d.npz" % (sfx, k))
+        if os.path.exists(fold_path):
+            z = np.load(fold_path)
+            res = [[z["oof_%d" % j] for j in range(len(FIELDS))],
+                   [z["test_%d" % j] for j in range(len(FIELDS))]]
+            print("fold %d/%d loaded from %s" % (k + 1, args.folds, fold_path), flush=True)
+        else:
+            set_seed(args.seed + k)
+            res = run_fold([trv[i] for i in ia], [[trv[i] for i in ib], te],
+                           args.model, args.maxlen, args.epochs, args.bs, args.lr,
+                           task_w)
+            np.savez(fold_path, val_idx=ib,
+                     **{"oof_%d" % j: res[0][j] for j in range(len(FIELDS))},
+                     **{"test_%d" % j: res[1][j] for j in range(len(FIELDS))})
+            print("fold %d/%d done" % (k + 1, args.folds), flush=True)
         for j in range(len(FIELDS)):
-            test_prob[j] += res[0][j] / args.folds
-        print("fold %d/%d done" % (k + 1, args.folds), flush=True)
+            oof_prob[j][ib] = res[0][j]
+            test_prob[j] += res[1][j] / args.folds
 
-    np.savez(os.path.join(CACHE, "joint_multitask_test_probs.npz"),
+    np.savez(os.path.join(args.out_dir, "joint_multitask_probs%s.npz" % sfx),
              te_ids=np.array([r["id"] for r in te]),
-             **{f: test_prob[j] for j, (f, _) in enumerate(FIELDS)})
+             trv_ids=np.array([r["id"] for r in trv]),
+             **{"test_" + f: test_prob[j] for j, (f, _) in enumerate(FIELDS)},
+             **{"oof_" + f: oof_prob[j] for j, (f, _) in enumerate(FIELDS)})
 
     free = {}
     for i, r in enumerate(te):
@@ -248,28 +291,35 @@ def main():
     A("# Joint multi-task control")
     A("")
     A("Generated by `research/scripts/14_joint_multitask_control.py`. Encoder "
-      "`%s`, %d folds, seed %d -- identical to script 13, so the only difference "
-      "is the formulation." % (args.model, args.folds, SEED))
+      "`%s`, %d folds, %d epochs, lr %g, split seed %d, initialisation seed %d "
+      "(fold k uses seed + k), task losses %s."
+      % (args.model, args.folds, args.epochs, args.lr, args.split_seed, args.seed,
+         "weighted .20/.30/.35/.15" if args.loss_weights == "competition"
+         else "unweighted"))
     A("")
-    A("| system | total | PS (.20) | ES (.30) | EQ (.35) | VT (.15) | SCR |")
-    A("|---|---:|---:|---:|---:|---:|---:|")
-    for tag, pm in [("joint multi-task, free argmax", free),
-                    ("joint multi-task, projected onto feasible set", rep)]:
+    A("`overall` is the unweighted mean of the four task Macro-F1 scores (the "
+      "paper's metric); `comp.` is the competition weighting.")
+    A("")
+    A("| system | overall | comp. | PS | ES | EQ | VT | SCR |")
+    A("|---|---:|---:|---:|---:|---:|---:|---:|")
+    for tag, pm in [("shared encoder, free argmax", free),
+                    ("shared encoder, projected onto feasible set", rep)]:
         t, c = official(te, pm)
         s, _ = scr(pm, te)
-        A("| %s | **%.4f** | %.4f | %.4f | %.4f | %.4f | %.1f%% |"
-          % (tag, t, c["promise_status"], c["evidence_status"],
+        A("| %s | **%.4f** | %.4f | %.4f | %.4f | %.4f | %.4f | %.1f%% |"
+          % (tag, sum(c.values()) / 4, t, c["promise_status"], c["evidence_status"],
              c["evidence_quality"], c["verification_timeline"], s))
-    A("| dedicated cascade (script 13) | 0.6061 | 0.8134 | 0.6863 | 0.4118 | 0.6225 | 100.0% |")
-    A("| competition ensemble, 3 backbones x 5 folds | 0.6384 | 0.8191 | 0.7132 | 0.4642 | 0.6545 | 94.2% |")
+    if not args.tag:
+        A("| dedicated cascade (script 13, 4 epochs) | 0.6335 | 0.6061 | 0.8134 | 0.6863 | 0.4118 | 0.6225 | 100.0% |")
+        A("| competition ensemble, 3 backbones x 5 folds | 0.6628 | 0.6384 | 0.8191 | 0.7132 | 0.4642 | 0.6545 | 94.2% |")
     A("")
-    A("The first two rows share every model weight, so their difference is the "
+    A("The two shared-encoder rows share every model weight, so their difference is the "
       "cost of enforcing the hierarchy alone. Rows one and three share encoder, "
       "folds and seed, so their difference is the cost of the formulation alone. "
       "Only the last row differs in ensembling.")
     A("")
 
-    dest = os.path.join(OUT, "joint_multitask_control.md")
+    dest = os.path.join(OUT, "joint_multitask_control%s.md" % sfx)
     open(dest, "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("wrote", dest, flush=True)
     print("\n".join(L))

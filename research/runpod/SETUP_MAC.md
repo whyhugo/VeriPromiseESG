@@ -55,7 +55,24 @@ rsync -avz -e "ssh -p <PORT> -i ~/.ssh/id_ed25519" root@<IP>:/workspace/VeriProm
 把每個 pod 的 `IP` 和 `PORT` 貼給 Claude，它就能從這台 Mac 直接 ssh 上去：建環境、
 送程式、啟動與監看訓練、把結果拉回來。
 
-## 5. 用完
+## 5. 跑修稿實驗
+
+`research/runpod/run_seed.sh` 是一個 pod 要跑的全部內容（J、D、C、A1、A3，見
+`research/paper/REVISION_PLAN.md` §8.2）。三個 pod 各給一個初始化 seed，fold 切分都固定用 42。
+rsync 會把 `data/veripromiseesgdataset/`（test gold）一起送上去。
+
+```bash
+pip install -q "transformers>=4.30" scikit-learn pandas
+bash research/runpod/run_seed.sh 42 --smoke     # 約 10 分鐘，先確認整條流程能跑完
+tmux new -d -s run "bash research/runpod/run_seed.sh 42 --with-jw 2>&1 | tee experiments/run_s42.log"
+```
+
+另外兩個 pod 分別用 `13` 和 `77`，不加 `--with-jw`。每一步完成時會寫一個 `.done`
+標記；pod 中斷後重跑同一行指令，就會跳過已完成的步驟，腳本 13、14 也會從最後完成的
+fold 接續。結果都在 `experiments/rev_s<seed>/`。每個 test 機率檔存好後，checkpoint
+就會刪掉，以節省磁碟。
+
+## 6. 用完
 
 - 實驗跑完、結果拉回來之後，就 **Terminate pod**。pod 開著就持續計費。
 - Network volume 關機後仍按容量計費，論文定稿後再刪。

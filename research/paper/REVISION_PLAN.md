@@ -324,3 +324,27 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
 
 風險：D 要跑 4 個 encoder，是最慢的一項。如果 10/31 中午前 3 個 seed 還沒跑完，就用
 已完成的 seed 寫，並在論文標明實際的 seed 數。
+
+### 8.4 進度（2026-10-30）
+
+- **Gold 已取得。** 官方資料集已 clone 到 `data/veripromiseesgdataset/`。train、val 與 test
+  的文字跟本地 `data/` 完全一致，唯一的差別是 test 多了四個標籤欄位。
+- **P0 完成**（腳本 55，`research/output/camera_ready_checks.md`）：
+  - Table 3、Table 6 逐位一致。
+  - Table 7 點估計相同，區間差距在 0.0004 內，可以改引腳本 55。
+  - §6.4 要改用**投稿系統（raw）**的數字：EQ 0.4617 → 0.5711（+0.1094）；gate
+    誤判 247 列（121 列沒有承諾、126 列有承諾但沒有證據）；ES=No 的 recall 0.534。
+    這是 Clear 補值規則下的結果（gold ES=Yes 但預測 EQ=N/A 的 103 列補 Clear），
+    論文要寫明這條規則；若不補值，增益是 +0.0895。
+- **Table 5 措辭。** 腳本 13 是對每個任務的條件子集各自做分層切分，跟腳本 14 的
+  fold 並不相同。論文不能寫「same folds」，要改成「same fold seed」或「same
+  protocol」。
+- **腳本已改好，還沒在 GPU 上測過**（本機沒有 torch）：
+  - 腳本 13、14：加 `--seed`、`--split-seed`、`--tag`、`--out-dir`、`--limit`，
+    儲存 OOF 與 test 機率，並可從最後完成的 fold 接續。
+  - 腳本 14：另加 `--loss-weights`。
+  - `train_baseline.py`：加 `--split-seed`、`--holdout-val`。
+  - `predict_test.py`：加 `--save-probs`。
+  - 每個 pod 跑 `research/runpod/run_seed.sh`，先用 `--smoke` 跑一次。
+- **A3 的限制。** `--full-train` 的 linear warmup 會依 A3 自己的 epoch 數排程，跟 C 的
+  15 epoch 排程不同，論文要寫明。

@@ -28,6 +28,7 @@ import argparse
 import csv
 import io
 import os
+import random
 import sys
 
 import numpy as np
@@ -69,6 +70,13 @@ def load(fn):
 def na(v):
     v = (v or "").strip()
     return "N/A" if v in ("", "N/A") else v
+
+
+def set_seed(s):
+    random.seed(s)
+    np.random.seed(s)
+    torch.manual_seed(s)
+    torch.cuda.manual_seed_all(s)
 
 
 class DS(Dataset):
@@ -147,20 +155,33 @@ def main():
     ap.add_argument("--bs", type=int, default=16)
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--seed", type=int, default=SEED,
+                    help="initialisation seed; fold k of task t uses seed + 10*t + k")
+    ap.add_argument("--split-seed", type=int, default=SEED,
+                    help="fold split seed, kept fixed while --seed varies")
+    ap.add_argument("--tag", default="",
+                    help="suffix for output files, so runs do not overwrite each other")
+    ap.add_argument("--out-dir", default=CACHE,
+                    help="where per-fold and final probabilities are written")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="smoke test: keep only the first N train+val and test rows")
     args = ap.parse_args()
+    sfx = "_" + args.tag if args.tag else ""
+    os.makedirs(args.out_dir, exist_ok=True)
 
     trv = load("vpesg4k_train_1000") + load("vpesg4k_val_1000")
     te = load("vpesg4k_test_2000.csv")
+    if args.limit:
+        trv, te = trv[:args.limit], te[:args.limit]
     te_txt = [r["data"] or "" for r in te]
     base = {r["id"]: dict(r) for r in
             csv.DictReader(open(os.path.join(SUBS, args.base_sub), encoding="utf-8-sig"))}
 
-    torch.manual_seed(SEED)
-    np.random.seed(SEED)
     test_prob = {}
+    oof_prob = {}
     oof_report = {}
 
-    for task, spec in TASKS.items():
+    for t_idx, (task, spec) in enumerate(TASKS.items()):
         labels = spec["labels"]
         pool = []
         for r in trv:
@@ -179,22 +200,34 @@ def main():
 
         oof = np.zeros((len(pool), len(labels)))
         tp = np.zeros((len(te), len(labels)))
-        skf = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=SEED)
+        skf = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=args.split_seed)
         for k, (ia, ib) in enumerate(skf.split(np.zeros(len(pool)), y)):
-            pv, pt = run_fold([txt[i] for i in ia], y[ia],
-                              [[txt[i] for i in ib], te_txt], len(labels),
-                              args.model, args.maxlen, args.epochs, args.bs, args.lr)
+            # One file per task and fold, so a pod that dies mid-run resumes.
+            fold_path = os.path.join(args.out_dir, "dedicated%s_%s_fold%d.npz" % (sfx, task, k))
+            if os.path.exists(fold_path):
+                z = np.load(fold_path)
+                pv, pt = z["oof"], z["test"]
+                print("  [%s] fold %d/%d loaded" % (task, k + 1, args.folds), flush=True)
+            else:
+                set_seed(args.seed + 10 * t_idx + k)
+                pv, pt = run_fold([txt[i] for i in ia], y[ia],
+                                  [[txt[i] for i in ib], te_txt], len(labels),
+                                  args.model, args.maxlen, args.epochs, args.bs, args.lr)
+                np.savez(fold_path, val_idx=ib, oof=pv, test=pt)
+                print("  [%s] fold %d/%d" % (task, k + 1, args.folds), flush=True)
             oof[ib] = pv
             tp += pt / args.folds
-            print("  [%s] fold %d/%d" % (task, k + 1, args.folds), flush=True)
         test_prob[task] = tp
+        oof_prob[task] = (np.array([r["id"] for r in pool]), oof)
         oof_f1 = f1_score(y, oof.argmax(1), average="macro", zero_division=0)
         oof_report[task] = oof_f1
         print("[%s] OOF macro-F1 %.4f" % (task, oof_f1), flush=True)
 
-    np.savez(os.path.join(CACHE, "dedicated_heads_test_probs.npz"),
+    np.savez(os.path.join(args.out_dir, "dedicated_heads_probs%s.npz" % sfx),
              te_ids=np.array([r["id"] for r in te]),
-             **{k: v for k, v in test_prob.items()})
+             **{"test_" + k: v for k, v in test_prob.items()},
+             **{"oof_ids_" + k: v[0] for k, v in oof_prob.items()},
+             **{"oof_" + k: v[1] for k, v in oof_prob.items()})
 
     # ---- compose with the hierarchy enforced by construction ----
     pm = {}
@@ -217,8 +250,9 @@ def main():
                 if es == "Yes" else "N/A")
         pm[rid] = row
 
-    with open(os.path.join(SUBS, "dedicated_heads.csv"), "w", encoding="utf-8-sig",
-              newline="") as f:
+    sub_path = (os.path.join(args.out_dir, "dedicated_heads%s.csv" % sfx) if args.tag
+                else os.path.join(SUBS, "dedicated_heads.csv"))
+    with open(sub_path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["id"] + [k for k, _ in FIELDS])
         w.writeheader()
         for r in te:
@@ -229,10 +263,12 @@ def main():
     A("# Dedicated heads for all four subtasks")
     A("")
     A("Generated by `research/scripts/13_dedicated_heads_full.py`. Encoder `%s`, "
-      "%d-fold CV on train+val, test touched once. Each head is trained on the "
+      "%d-fold CV on train+val, %d epochs, lr %g, split seed %d, "
+      "initialisation seed %d; test touched once. Each head is trained on the "
       "conditioning its label definition implies; the cascade at inference uses "
       "predicted upstream labels, so the annotation hierarchy holds by "
-      "construction." % (args.model, args.folds))
+      "construction." % (args.model, args.folds, args.epochs, args.lr,
+                         args.split_seed, args.seed))
     A("")
     A("| subtask | OOF macro-F1 |")
     A("|---|---:|")
@@ -242,6 +278,11 @@ def main():
 
     tot0, c0 = official(te, base)
     tot1, c1 = official(te, pm)
+    A("`overall` is the unweighted mean of the four task Macro-F1 scores (the "
+      "paper's metric); `total` is the competition weighting.")
+    A("")
+    A("**overall (unweighted): %.4f**" % (sum(c1.values()) / 4))
+    A("")
     A("| system | total | PS (.20) | ES (.30) | EQ (.35) | VT (.15) |")
     A("|---|---:|---:|---:|---:|---:|")
     A("| official LLM w/o RAG | 0.4956 | 0.7298 | 0.5969 | 0.3549 | 0.3090 |")
@@ -273,7 +314,7 @@ def main():
       % (100.0 * (len(te) - bad) / len(te), bad, len(te)))
     A("")
 
-    dest = os.path.join(OUT, "dedicated_heads_full.md")
+    dest = os.path.join(OUT, "dedicated_heads_full%s.md" % sfx)
     open(dest, "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("wrote", dest, flush=True)
     print("\n".join(L))
