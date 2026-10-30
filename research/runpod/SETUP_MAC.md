@@ -64,8 +64,23 @@ rsync 會把 `data/veripromiseesgdataset/`（test gold）一起送上去。
 ```bash
 pip install -q "transformers>=4.30" scikit-learn pandas
 bash research/runpod/run_seed.sh 42 --smoke     # 約 10 分鐘，先確認整條流程能跑完
-tmux new -d -s run "bash research/runpod/run_seed.sh 42 --with-jw 2>&1 | tee experiments/run_s42.log"
+tmux new -d -s run "bash research/runpod/run_seed.sh 42 --with-jw --stop-after 2 2>&1 | tee -a experiments/run_s42.log; echo EXIT \${PIPESTATUS[0]} >> experiments/run_s42.log"
 ```
+
+`--stop-after 2`：腳本結束（不論成功或失敗）兩小時後，pod 會自己 stop。stop 之後
+`/workspace` 還在，只按磁碟計費。如果需要 pod 繼續開著，就建立
+`experiments/KEEP_ALIVE`。log 用 `tee -a`，重跑時舊的 log 才不會被覆蓋。
+
+開跑後，在 Mac 上每個 pod 各開一個監看：
+
+```bash
+bash research/runpod/watch_pull.sh <IP> <PORT> <seed>
+```
+
+它每 5 分鐘讀一次 log。跑完（`EXIT 0`）時，會把結果拉回本機、比對檔案數和位元組數，
+一致才 terminate pod。出錯、log 有 Traceback 或 OOM、或連續 3 次連不上時，它會立刻
+結束，pod 不動。這個腳本要用 `bash` 跑，不要把迴圈直接貼進 zsh：zsh 不會把
+`$var` 拆成多個字，之前的 inline 監看就是因為這樣一直沒觸發。
 
 另外兩個 pod 分別用 `13` 和 `77`，不加 `--with-jw`。每一步完成時會寫一個 `.done`
 標記；pod 中斷後重跑同一行指令，就會跳過已完成的步驟，腳本 13、14 也會從最後完成的
