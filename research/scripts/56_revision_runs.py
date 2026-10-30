@@ -16,9 +16,9 @@ labels, and writes research/output/revision_runs.md and revision_runs.json:
   5  Complementarity on out-of-fold labels (R7): three backbones against three
      seeds of one backbone.
 
-Overall Macro-F1 is the unweighted mean of the four task Macro-F1 scores, with
-labels taken as the union of gold and predicted classes (as in sklearn and
-script 55). Paired bootstrap: 2,000 resamples of the 2,000 test instances, one
+Overall Macro-F1 is the unweighted mean of the four task Macro-F1 scores, each
+over the task's full label set (a class absent from both gold and prediction
+scores 0), as in the paper, the training code and script 55. Paired bootstrap: 2,000 resamples of the 2,000 test instances, one
 shared set of resamples for every comparison.
 
     uv run --no-project --with numpy --with torch python research/scripts/56_revision_runs.py
@@ -90,8 +90,8 @@ class Scorer:
 
     @staticmethod
     def _macro(g, p, k, idx=None):
-        """Macro-F1 over the classes present in gold or prediction. With idx
-        (B, n), returns one value per resample."""
+        """Macro-F1 over all k classes of the task. With idx (B, n), returns
+        one value per resample."""
         if idx is None:
             idx = np.arange(len(g))[None, :]
         b = idx.shape[0]
@@ -99,9 +99,8 @@ class Scorer:
         conf = np.bincount(flat, minlength=b * k * k).reshape(b, k, k)
         tp = np.einsum("bii->bi", conf)
         gn, pn = conf.sum(2), conf.sum(1)
-        present = (gn + pn) > 0
-        f1 = np.where(present, 2 * tp / np.maximum(gn + pn, 1), 0.0)
-        return f1.sum(1) / present.sum(1)
+        f1 = 2 * tp / np.maximum(gn + pn, 1)
+        return f1.sum(1) / k
 
     def scores(self, e):
         per = {f: float(self._macro(self.g[f], e[f], len(self.labels[f]))[0])
@@ -470,7 +469,7 @@ def main():
             gv = np.array([g[i][f] for i in oid])
             pv = {k: np.array([runs[k][1][i][f] for i in oid]) for k in keys}
             err = {k: (pv[k] != gv).astype(float) for k in keys}
-            single = [macro_str(gv, pv[k]) for k in keys]
+            single = [macro_str(gv, pv[k], f) for k in keys]
             a, b, c = (pv[k] for k in keys)
             vote = np.where(b == c, b, a)
             phi = np.mean([np.corrcoef(err[x], err[y])[0, 1]
@@ -480,13 +479,13 @@ def main():
             anyc = 1 - np.mean(np.prod([err[k] for k in keys], axis=0))
             A(row(gname if f == FIELDS[0] else "",
                   [SHORT[f], " / ".join("%.3f" % x for x in single),
-                   "%.3f" % macro_str(gv, vote), "%.2f" % phi, "%.1f%%" % (100 * dis),
+                   "%.3f" % macro_str(gv, vote, f), "%.2f" % phi, "%.1f%%" % (100 * dis),
                    "%.3f → %.3f" % (best_acc, anyc)]))
             R["complementarity"][gname][SHORT[f]] = {
-                "single": single, "vote": macro_str(gv, vote), "phi": float(phi),
+                "single": single, "vote": macro_str(gv, vote, f), "phi": float(phi),
                 "disagree": float(dis), "best_acc": float(best_acc), "any": float(anyc)}
         ov_single = [np.mean([macro_str(np.array([g[i][f] for i in oid]),
-                                        np.array([runs[k][1][i][f] for i in oid]))
+                                        np.array([runs[k][1][i][f] for i in oid]), f)
                               for f in FIELDS]) for k in keys]
         ov_vote = np.mean([R["complementarity"][gname][SHORT[f]]["vote"] for f in FIELDS])
         A(row("", ["overall", " / ".join("%.3f" % x for x in ov_single),
@@ -511,20 +510,21 @@ def main():
     print("\n".join(L))
 
 
-def macro_str(g, p):
-    """Macro-F1 of two string label arrays over the classes present in either."""
+def macro_str(g, p, f):
+    """Macro-F1 of two string label arrays over all classes of task f."""
+    assert set(g) | set(p) <= set(J_LABELS[f]), f
     f1 = []
-    for c in sorted(set(g) | set(p)):
+    for c in J_LABELS[f]:
         tp = np.sum((g == c) & (p == c))
         d = np.sum(g == c) + np.sum(p == c)
-        f1.append(2 * tp / d)
+        f1.append(2 * tp / d if d else 0.0)
     return float(np.mean(f1))
 
 
 def S_oof_scores(gold, pred):
     oid = sorted(gold)
     per = {SHORT[f]: macro_str(np.array([gold[i][f] for i in oid]),
-                               np.array([pred[i][f] for i in oid])) for f in FIELDS}
+                               np.array([pred[i][f] for i in oid]), f) for f in FIELDS}
     return {"overall": float(np.mean(list(per.values()))), **per}
 
 

@@ -13,8 +13,8 @@ script for them:
             the submitted table survived)
 
 "Overall Macro-F1" is the unweighted mean of the four task Macro-F1 scores,
-labels taken as the union of gold and predicted classes, as in sklearn and
-script 16. The competition-weighted score is reported next to it only so the
+each over the task's full label set (N/A included; a class absent from both
+gold and predictions scores 0), as in the paper and the training code. The competition-weighted score is reported next to it only so the
 two can be told apart. Pure Python: runs without numpy or sklearn.
 """
 import argparse
@@ -39,6 +39,11 @@ SYSTEMS = {"rob": "roberta_large_cv5_ensemble.csv",
            "tuned": "ens_3way_tuned.csv",
            "rob_tuned": "roberta_large_cv5_ensemble_tuned.csv"}
 ES, EQ = "evidence_status", "evidence_quality"
+LABELS = {"promise_status": ["No", "Yes"],
+          "evidence_status": ["N/A", "No", "Yes"],
+          "evidence_quality": ["Clear", "Misleading", "N/A", "Not Clear"],
+          "verification_timeline": ["N/A", "already", "between_2_and_5_years",
+                                    "more_than_5_years", "within_2_years"]}
 
 
 def na(v):
@@ -72,8 +77,8 @@ def f1_from_conf(conf, labels):
 
 def task_scores(gold, pred, ids, field, labels=None):
     conf = Counter((gold[i][field], pred[i][field]) for i in ids)
-    if labels is None:
-        labels = sorted({g for g, _ in conf} | {p for _, p in conf})
+    labels = labels or LABELS[field]
+    assert {g for g, _ in conf} | {p for _, p in conf} <= set(labels), field
     return f1_from_conf(conf, labels)
 
 
@@ -123,8 +128,7 @@ def boot_delta(gold, a, b, ids, n, seed):
                 conf = Counter()
                 for j, c in w.items():
                     conf[src[f][j]] += c
-                labels = sorted({g for g, _ in conf} | {p for _, p in conf})
-                d += sign * f1_from_conf(conf, labels)[0] / 4
+                d += sign * f1_from_conf(conf, LABELS[f])[0] / 4
         deltas.append(d)
     deltas.sort()
     return deltas[int(0.025 * n)], deltas[int(0.975 * n) - 1]

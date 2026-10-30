@@ -355,7 +355,7 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
   - Table 5：「joint label」改稱「shared encoder, projected」，寫清楚投影規則、兩邊的三個差異，以及 shared-encoder 那次是用加權 loss 訓練的。Table 5 的數字等 §8.2 跑完再換，tex 裡有 `% REVISION` 註記。
 - **§8.2 的 run 全部完成**（2026-10-30，三台 RTX 4090 各約 2–2.7 小時），結果在
   `experiments/rev_s{42,13,77}/`，分析是腳本 56（`research/output/revision_runs.md`）：
-  - P1 判讀：D − J（投影）三 seed 平均 +0.0094 [+0.0006, +0.0184]，各 seed +0.0006、
+  - P1 判讀：D − J（投影）三 seed 平均 +0.0094 [+0.0006, +0.0183]，各 seed +0.0006、
     +0.0144、+0.0134；VT +0.0264。差距低於 §4 設的 0.01 門檻，形式上屬情境 B，但區間
     不含 0。論文寫成「factorized 有小幅、依 seed 而異的優勢，舊版的 0.0269 來自較短的
     預跑」，沒有改標題，也沒有把 factorization 升為主軸。作者是唯一決定者，不需要另外確認（2026-10-30）。

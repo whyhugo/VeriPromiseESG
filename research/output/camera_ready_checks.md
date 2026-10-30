@@ -50,6 +50,6 @@ Each downstream task is substantive only when its parent is Yes (ES and VT under
 | comparison | delta | 95% CI |
 |---|---:|---|
 | threshold tuning, three-backbone | +0.0028 | [-0.0051, +0.0117] |
-| threshold tuning, RoBERTa only | -0.0115 | [-0.0238, +0.0011] |
-| three backbones over RoBERTa only (raw) | +0.0083 | [-0.0014, +0.0181] |
+| threshold tuning, RoBERTa only | -0.0115 | [-0.0237, +0.0011] |
+| three backbones over RoBERTa only (raw) | +0.0083 | [-0.0014, +0.0180] |
 

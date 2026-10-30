@@ -58,8 +58,9 @@ gitignored）、`../experiments/` 的三個原始 5-fold 目錄（TITAN RTX）�
 |---|---|---|
 | §5 硬體段落 | seed 42 重跑 +0.0012 [−0.0074, +0.0102] | §2 |
 | §6.2 seed 段落 | OOF 0.6451 ± 0.0092，test 0.6514 ± 0.0012 | §2 |
-| Table 5 與 §6.3 文字 | J（free、projected）、D 三 seed 平均 ± 標準差；D − J proj +0.0094 [+0.0006, +0.0184]；各 seed 差距；Jw −0.0014 | §1。舊版的 0.6066／0.6335 是 4 epochs、fold seed 20260824 的預跑 |
+| Table 5 與 §6.3 文字 | J（free、projected）、D 三 seed 平均 ± 標準差；D − J proj +0.0094 [+0.0006, +0.0183]；各 seed 差距；Jw −0.0014 | §1。舊版的 0.6066／0.6335 是 4 epochs、fold seed 20260824 的預跑 |
 | Table（ensembles）上半與 §6.4 文字 | 5／15 成員的 test 分數與差距 | §3 |
 | Table（ensembles）下半與 §6.4 文字 | phi、不一致率、any-correct、投票 Macro-F1、同 seed 重跑的不一致率 | §5 |
 | Table（ablation）與文字 | A1、單一 fold、A3、C 與各步差距 | §4 |
+| §6.2 fold 標準差 | 0.0205、0.0225、0.0234（四題平均，樣本標準差；舊版是競賽加權的 0.0165 等） | `../experiments/*/cv_summary.json` 的 per_field per_fold |
 | Table（propagation）與 §6.6 文字、摘要、結論 | 各層 gate 錯誤與 content 錯誤的拆分、gold 上游當 gate 的 oracle 增益 | 腳本 55，`camera_ready_checks.md` 的「Error propagation」小節 |

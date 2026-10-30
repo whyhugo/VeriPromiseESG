@@ -383,9 +383,9 @@ DeBERTa & 0.609 & 0.785 & 0.532 & 0.680 & 0.440 \\
 \end{table*}
 
 RoBERTa has the highest score on every subtask, while the difference between
-the highest and lowest overall scores is 0.033. The fold-level standard
-deviations of the checkpoint-selection criterion are 0.0165, 0.0149, and
-0.0182 for RoBERTa, MacBERT, and DeBERTa, respectively.
+the highest and lowest overall scores is 0.033. The standard deviations of
+overall Macro-F1 across the five folds are 0.0205, 0.0225, and 0.0234 for
+RoBERTa, MacBERT, and DeBERTa, respectively.
 
 To measure sensitivity to the initialization seed, we reran the RoBERTa
 configuration with seeds 42, 13, and 77 on the same folds. Pooled out-of-fold
@@ -435,7 +435,7 @@ predictions average the five fold models.
 Table~\ref{tab:formulation} reports the mean and standard deviation over the
 three seeds. The factorized model exceeds the projected shared-encoder model
 by 0.0094 overall Macro-F1. The 95\% paired bootstrap interval of this
-seed-averaged difference, $[+0.0006, +0.0184]$, covers test-set sampling only.
+seed-averaged difference, $[+0.0006, +0.0183]$, covers test-set sampling only.
 Per seed, the differences are $+0.0006$, $+0.0144$, and $+0.0134$, so the
 advantage is small and not uniform across seeds. Verification timeline
 contributes the largest per-task change, $+0.0264$, and promise status
@@ -575,10 +575,10 @@ third trains one model on all 2{,}000 instances for a fixed number of epochs,
 the median best epoch of that seed's folds (10, 7, and 4 for the three seeds),
 without validation. Merging the two labeled partitions helps: a fold model
 trained on 1{,}600 instances exceeds the official-train model by 0.0191
-($[+0.0092, +0.0311]$), and training on all 2{,}000 adds 0.0106
-($[+0.0021, +0.0174]$). Averaging the five fold models adds 0.0242 over a
-single fold model ($[+0.0197, +0.0297]$), and 0.0136 over the single model
-trained on all data ($[+0.0064, +0.0240]$), even though each fold model sees
+($[+0.0092, +0.0289]$), and training on all 2{,}000 adds 0.0106
+($[+0.0041, +0.0175]$). Averaging the five fold models adds 0.0242 over a
+single fold model ($[+0.0196, +0.0291]$), and 0.0136 over the single model
+trained on all data ($[+0.0064, +0.0211]$), even though each fold model sees
 fewer instances. The first and third settings select epochs differently from
 the submitted recipe, and the third schedules its learning-rate warmup over
 fewer epochs, so their comparison with the fold models is approximate.
@@ -700,8 +700,8 @@ predict the same instances, so each comparison is paired.}
 Comparison & $\Delta$ Macro-F1 & 95\% CI \\
 \midrule
 Threshold tuning, three-backbone  & $+0.0028$ & $[-0.0051, +0.0117]$ \\
-Threshold tuning, RoBERTa only    & $-0.0115$ & $[-0.0238, +0.0011]$ \\
-Three backbones over RoBERTa only & $+0.0083$ & $[-0.0014, +0.0181]$ \\
+Threshold tuning, RoBERTa only    & $-0.0115$ & $[-0.0237, +0.0011]$ \\
+Three backbones over RoBERTa only & $+0.0083$ & $[-0.0014, +0.0180]$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

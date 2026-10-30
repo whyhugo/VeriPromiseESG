@@ -18,16 +18,16 @@ Per seed, overall:
 
 | seed | J free | J proj | D | D − J proj | 95% CI |
 |---|---:|---:|---:|---:|---:|
-| 42 | 0.6429 | 0.6418 | 0.6424 | +0.0006 | [-0.0116, +0.0130] |
+| 42 | 0.6429 | 0.6418 | 0.6424 | +0.0006 | [-0.0113, +0.0130] |
 | 13 | 0.6435 | 0.6394 | 0.6537 | +0.0144 | [+0.0029, +0.0262] |
-| 77 | 0.6451 | 0.6430 | 0.6564 | +0.0134 | [+0.0010, +0.0262] |
+| 77 | 0.6451 | 0.6430 | 0.6564 | +0.0134 | [+0.0014, +0.0262] |
 
 Differences of seed means (overall), and per task:
 
 | comparison | Δ overall | 95% CI | ΔPS | ΔES | ΔEQ | ΔVT |
 |---|---:|---:|---:|---:|---:|---:|
-| D − J proj | +0.0094 | [+0.0006, +0.0184] | +0.0111 | +0.0057 | -0.0055 | +0.0264 |
-| D − J free | +0.0070 | [-0.0017, +0.0158] | +0.0111 | +0.0039 | -0.0112 | +0.0241 |
+| D − J proj | +0.0094 | [+0.0006, +0.0183] | +0.0111 | +0.0057 | -0.0055 | +0.0264 |
+| D − J free | +0.0070 | [-0.0014, +0.0158] | +0.0111 | +0.0039 | -0.0112 | +0.0241 |
 | J proj − J free | -0.0025 | [-0.0053, +0.0005] | +0.0000 | -0.0018 | -0.0057 | -0.0023 |
 | Jw proj − J proj (seed 42) | -0.0014 | [-0.0097, +0.0076] | +0.0003 | +0.0024 | +0.0034 | -0.0118 |
 | Jw free − J free (seed 42) | -0.0004 | [-0.0079, +0.0075] | +0.0003 | +0.0067 | +0.0025 | -0.0110 |
@@ -58,7 +58,7 @@ Rerun seed 42 − original seed 42 (same folds, seed and recipe; GPU, library ve
 |---|---:|---:|
 | RoBERTa 3 seeds − RoBERTa 1 seed (mean) | +0.0075 | [+0.0029, +0.0123] |
 | three backbones − RoBERTa 3 seeds | +0.0010 | [-0.0089, +0.0112] |
-| three backbones − RoBERTa 1 seed (mean of reruns) | +0.0085 | [-0.0002, +0.0176] |
+| three backbones − RoBERTa 1 seed (mean of reruns) | +0.0085 | [-0.0002, +0.0175] |
 
 The three-backbone ensemble was trained on the TITAN RTX; the RoBERTa reruns on RTX 4090. Its RoBERTa members are the original seed-42 run.
 
@@ -75,10 +75,10 @@ A1: official train (1,000 rows) only, epoch chosen on official val. One fold of 
 
 | step | Δ overall (seed mean) | 95% CI |
 |---|---:|---:|
-| more data: one fold − A1 | +0.0191 | [+0.0092, +0.0311] |
-| all data, no validation: A3 − one fold | +0.0106 | [+0.0021, +0.0174] |
-| fold averaging: C − one fold | +0.0242 | [+0.0197, +0.0297] |
-| C − A3 | +0.0136 | [+0.0064, +0.0240] |
+| more data: one fold − A1 | +0.0191 | [+0.0092, +0.0289] |
+| all data, no validation: A3 − one fold | +0.0106 | [+0.0041, +0.0175] |
+| fold averaging: C − one fold | +0.0242 | [+0.0196, +0.0291] |
+| C − A3 | +0.0136 | [+0.0064, +0.0211] |
 
 ## 5. Complementarity on out-of-fold labels (R7)
 
