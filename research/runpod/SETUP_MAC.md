@@ -74,7 +74,7 @@ tmux new -d -s run "bash research/runpod/run_seed.sh 42 --with-jw --stop-after 2
 開跑後，在 Mac 上每個 pod 各開一個監看：
 
 ```bash
-bash research/runpod/watch_pull.sh <IP> <PORT> <seed>
+bash research/runpod/watch_pull.sh <IP> <PORT> rev_s42   # 第一批的版面，見 §6 的說明
 ```
 
 它每 5 分鐘讀一次 log。跑完（`EXIT 0`）時，會把結果拉回本機、比對檔案數和位元組數，
@@ -87,7 +87,25 @@ bash research/runpod/watch_pull.sh <IP> <PORT> <seed>
 fold 接續。結果都在 `experiments/rev_s<seed>/`。每個 test 機率檔存好後，checkpoint
 就會刪掉，以節省磁碟。
 
-## 6. 用完
+## 6. 第二批（`run_batch2.sh`）
+
+五個 pod 各跑一個編號（內容見腳本開頭的註解；REVISION_PLAN.md §9）。fold 一樣固定用 42。
+
+```bash
+pip install -q "transformers>=4.30" scikit-learn pandas
+bash research/runpod/run_batch2.sh 1 --smoke     # 先確認整條流程能跑完
+tmux new -d -s run "bash research/runpod/run_batch2.sh 1 --stop-after 2 2>&1 | tee -a experiments/run_b2_p1.log; echo EXIT \${PIPESTATUS[0]} >> experiments/run_b2_p1.log"
+```
+
+Mac 上的監看改用名稱：
+
+```bash
+bash research/runpod/watch_pull.sh <IP> <PORT> b2_p1
+```
+
+結果在 `experiments/b2_p<編號>/`，各 run 的報告在其中的 `reports/`。
+
+## 7. 用完
 
 - 實驗跑完、結果拉回來之後，就 **Terminate pod**。pod 開著就持續計費。
 - Network volume 關機後仍按容量計費，論文定稿後再刪。

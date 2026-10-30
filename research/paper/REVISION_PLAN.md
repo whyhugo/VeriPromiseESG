@@ -377,3 +377,25 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
 - **不做**：R2 的「每個 seed 各做一次 threshold tuning」（選做）。C 的三個 seed 有 test
   機率，但 threshold tuning 要 OOF 機率，而 train_baseline 只存 OOF 標籤。Limitations
   已寫明 tuning 的結論只基於兩個系統。
+
+---
+
+## 9. 第二批實驗（2026-10-31，不受截止日限制）
+
+目的：把 D − J 的 +0.0094 拆開、讓它在更多 seed 下站得住，並回答「拆解式能不能改善提交系統」。
+
+| run | 內容 | seed | 腳本 |
+|---|---|---|---|
+| F3 | 每個任務一個 encoder，全部 2,000 列、含 N/A 的完整標籤集，投影解碼；fold 與 J 相同 | 42、13、77、101、202 | 13 `--formulation full` |
+| J、D | 補兩個 seed，湊滿 5 個 | 101、202 | 14、13 |
+| Dsub | D 改用投稿配方（pooled head、linear warmup、grad clip、fp16／DeBERTa fp32、每個任務每個 fold 挑驗證 Macro-F1 最好的 epoch） | RoBERTa 42、13、77；MacBERT、DeBERTa 42 | 13 `--recipe submitted` |
+
+可以回答的比較：
+- J → F3（獨立 encoder 的效果，兩邊都投影）、F3 → D（條件式訓練加 cascade 的效果），各 5 個 seed。
+- D − J 的 5 seed 平均與區間。
+- Dsub RoBERTa 對 C，同配方、同 seed 一對一（3 個 seed）。
+- 三 backbone Dsub（各任務機率跨 backbone 平均後再 cascade）對提交系統 0.6600。
+
+限制：Dsub 每個任務各自挑 epoch，C 是四個任務一起用 selection criterion 挑；cascade 的 fold 是各任務的條件子集各自分層，跟 C 不同。
+
+分配：5 台 RTX 4090，`research/runpod/run_batch2.sh <1-5>`，估計總共約 20 GPU 小時、5–6 小時跑完（DeBERTa 那台最久）。

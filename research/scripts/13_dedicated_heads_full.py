@@ -23,6 +23,23 @@ which script 05 measured as costing 0.003-0.005.
 Misleading is never predicted (2 training instances).
 
 5-fold CV on train+val for out-of-fold estimates, test touched once.
+
+Two switches turn the same script into the other runs of the formulation
+comparison:
+
+  --formulation full   one model per subtask, each trained on all rows over
+                       its full label set including N/A (F3 of the revision
+                       plan). Folds are those of script 14 (stratified by
+                       evidence_quality with --split-seed), and the saved
+                       probabilities use script 14's label order, so the same
+                       free and projected decoding applies to both.
+  --recipe submitted   the training recipe of scripts/train_baseline.py:
+                       pooled output + dropout + linear head, AdamW, linear
+                       warmup over 10% of steps, gradient clipping at 1.0,
+                       fp16 or fp32 (--amp), and the epoch with the best
+                       held-out fold Macro-F1 kept per subtask and fold.
+                       The default, --recipe schedule, is the common schedule
+                       of scripts 13 and 14 (OneCycle, bf16, last epoch).
 """
 import argparse
 import csv
@@ -30,6 +47,7 @@ import io
 import os
 import random
 import sys
+import time
 
 import numpy as np
 import torch
@@ -60,6 +78,16 @@ TASKS = {
         "cond": ("promise_status", "Yes")},
     "evidence_quality": {"labels": ["Not Clear", "Clear"],
                          "cond": ("evidence_status", "Yes")},
+}
+# Script 14's label sets and order, for --formulation full.
+FULL_TASKS = {
+    "promise_status": {"labels": ["No", "Yes"], "cond": None},
+    "evidence_status": {"labels": ["N/A", "No", "Yes"], "cond": None},
+    "verification_timeline": {
+        "labels": ["N/A", "already", "within_2_years", "between_2_and_5_years",
+                   "more_than_5_years"], "cond": None},
+    "evidence_quality": {"labels": ["N/A", "Not Clear", "Clear", "Misleading"],
+                         "cond": None},
 }
 
 
@@ -92,7 +120,49 @@ class DS(Dataset):
         return {k: v.squeeze(0) for k, v in e.items()}, torch.tensor(self.y[i])
 
 
-def run_fold(tr_txt, tr_y, eval_txts, nlab, model_name, maxlen, epochs, bs, lr):
+class PooledHead(nn.Module):
+    """The classifier of scripts/train_baseline.py for a single task."""
+
+    def __init__(self, model_name, nlab, dropout):
+        from transformers import AutoModel
+        super().__init__()
+        # Erlangshen DeBERTa-v2 ships fp16 weights; fp32 like train_baseline.
+        self.encoder = AutoModel.from_pretrained(model_name).float()
+        self.drop = nn.Dropout(dropout)
+        self.head = nn.Linear(self.encoder.config.hidden_size, nlab)
+
+    def forward(self, input_ids, attention_mask, **_):
+        out = self.encoder(input_ids=input_ids, attention_mask=attention_mask)
+        pooled = getattr(out, "pooler_output", None)
+        if pooled is None:
+            pooled = out.last_hidden_state[:, 0]
+        return self.head(self.drop(pooled))
+
+
+def predict(mdl, tok, txts, nlab, maxlen, bs, amp):
+    dle = DataLoader(DS(txts, [0] * len(txts), tok, maxlen), batch_size=bs * 2)
+    ps = []
+    mdl.eval()
+    with torch.no_grad():
+        for enc, _ in dle:
+            enc = {k: v.to("cuda") for k, v in enc.items()}
+            with torch.amp.autocast("cuda", dtype=amp or torch.float32,
+                                    enabled=amp is not None):
+                lg = mdl(**enc)
+                lg = getattr(lg, "logits", lg).float()
+            ps.append(torch.softmax(lg, -1).cpu().numpy())
+    return np.concatenate(ps) if ps else np.zeros((0, nlab))
+
+
+def class_weights(tr_y, nlab):
+    cnt = np.bincount(tr_y, minlength=nlab).astype(float)
+    return torch.tensor(len(tr_y) / (nlab * np.maximum(cnt, 1)),
+                        dtype=torch.float32, device="cuda")
+
+
+def run_fold(tr_txt, tr_y, val_txt, val_y, te_txt, nlab, model_name, maxlen,
+             epochs, bs, lr):
+    """Common schedule: OneCycle, bf16, last epoch. Returns (val, test, epoch)."""
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model_name)
     mdl = AutoModelForSequenceClassification.from_pretrained(
@@ -101,10 +171,7 @@ def run_fold(tr_txt, tr_y, eval_txts, nlab, model_name, maxlen, epochs, bs, lr):
     dl = DataLoader(DS(tr_txt, tr_y, tok, maxlen), batch_size=bs, shuffle=True)
     sched = torch.optim.lr_scheduler.OneCycleLR(
         opt, max_lr=lr, total_steps=max(1, len(dl) * epochs), pct_start=0.1)
-    cnt = np.bincount(tr_y, minlength=nlab).astype(float)
-    w = torch.tensor(len(tr_y) / (nlab * np.maximum(cnt, 1)),
-                     dtype=torch.float32, device="cuda")
-    lossf = nn.CrossEntropyLoss(weight=w)
+    lossf = nn.CrossEntropyLoss(weight=class_weights(tr_y, nlab))
     scaler = torch.amp.GradScaler("cuda")
     mdl.train()
     for _ in range(epochs):
@@ -118,21 +185,80 @@ def run_fold(tr_txt, tr_y, eval_txts, nlab, model_name, maxlen, epochs, bs, lr):
             scaler.step(opt)
             scaler.update()
             sched.step()
-    mdl.eval()
-    outs = []
-    for txts in eval_txts:
-        dle = DataLoader(DS(txts, [0] * len(txts), tok, maxlen), batch_size=bs * 2)
-        ps = []
-        with torch.no_grad():
-            for enc, _ in dle:
-                enc = {k: v.to("cuda") for k, v in enc.items()}
-                with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                    lg = mdl(**enc).logits.float()
-                ps.append(torch.softmax(lg, -1).cpu().numpy())
-        outs.append(np.concatenate(ps) if ps else np.zeros((0, nlab)))
+    outs = [predict(mdl, tok, t, nlab, maxlen, bs, torch.bfloat16)
+            for t in (val_txt, te_txt)]
     del mdl
     torch.cuda.empty_cache()
-    return outs
+    return outs[0], outs[1], epochs
+
+
+def run_fold_submitted(tr_txt, tr_y, val_txt, val_y, te_txt, nlab, model_name,
+                       maxlen, epochs, bs, lr, amp, warmup=0.10, clip=1.0,
+                       dropout=0.10):
+    """Recipe of scripts/train_baseline.py; keeps the epoch with the best
+    Macro-F1 on the held-out fold. Returns (val, test, best epoch)."""
+    from transformers import AutoTokenizer, get_linear_schedule_with_warmup
+    tok = AutoTokenizer.from_pretrained(model_name)
+    mdl = PooledHead(model_name, nlab, dropout).to("cuda")
+    opt = torch.optim.AdamW(mdl.parameters(), lr=lr, weight_decay=0.01)
+    dl = DataLoader(DS(tr_txt, tr_y, tok, maxlen), batch_size=bs, shuffle=True)
+    total = len(dl) * epochs
+    sched = get_linear_schedule_with_warmup(opt, int(warmup * total), total)
+    lossf = nn.CrossEntropyLoss(weight=class_weights(tr_y, nlab))
+    scaler = torch.amp.GradScaler("cuda", enabled=amp is not None)
+    best, best_ep, best_state = -1.0, 0, None
+    for ep in range(1, epochs + 1):
+        mdl.train()
+        for enc, y in dl:
+            enc = {k: v.to("cuda") for k, v in enc.items()}
+            y = y.to("cuda")
+            opt.zero_grad(set_to_none=True)
+            with torch.amp.autocast("cuda", dtype=amp or torch.float32,
+                                    enabled=amp is not None):
+                loss = lossf(mdl(**enc).float(), y)
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(mdl.parameters(), clip)
+            scaler.step(opt)
+            scaler.update()
+            sched.step()
+        pv = predict(mdl, tok, val_txt, nlab, maxlen, bs, amp)
+        f1 = f1_score(val_y, pv.argmax(1), labels=list(range(nlab)),
+                      average="macro", zero_division=0)
+        if f1 > best:
+            best, best_ep = f1, ep
+            best_state = {k: v.detach().to("cpu", copy=True)
+                          for k, v in mdl.state_dict().items()}
+        print("    epoch %d val macro-F1 %.4f" % (ep, f1), flush=True)
+    mdl.load_state_dict(best_state)
+    outs = [predict(mdl, tok, t, nlab, maxlen, bs, amp) for t in (val_txt, te_txt)]
+    del mdl, best_state
+    torch.cuda.empty_cache()
+    return outs[0], outs[1], best_ep
+
+
+def decode_full(test_prob, i):
+    """Free argmax and the projection of script 14 (as in script 56), for
+    --formulation full."""
+    lab = {t: FULL_TASKS[t]["labels"] for t in FULL_TASKS}
+    p = {t: test_prob[t][i] for t in FULL_TASKS}
+    row = {t: lab[t][int(p[t].argmax())] for t in FULL_TASKS}
+    free = dict(row)
+
+    def best_non_na(t):
+        return next(lab[t][o] for o in np.argsort(-p[t]) if lab[t][o] != "N/A")
+    if row["promise_status"] == "No":
+        row.update({t: "N/A" for t in FULL_TASKS if t != "promise_status"})
+    else:
+        if row["verification_timeline"] == "N/A":
+            row["verification_timeline"] = best_non_na("verification_timeline")
+        if row["evidence_status"] == "N/A":
+            row["evidence_status"] = "Yes"
+    if row["evidence_status"] != "Yes":
+        row["evidence_quality"] = "N/A"
+    elif row["evidence_quality"] == "N/A":
+        row["evidence_quality"] = best_non_na("evidence_quality")
+    return free, row
 
 
 def official(gold_rows, pred_map):
@@ -165,7 +291,17 @@ def main():
                     help="where per-fold and final probabilities are written")
     ap.add_argument("--limit", type=int, default=0,
                     help="smoke test: keep only the first N train+val and test rows")
+    ap.add_argument("--formulation", choices=["cascade", "full"], default="cascade",
+                    help="cascade: conditional training and decoding (D); full: "
+                         "every task on all rows with N/A as a class (F3)")
+    ap.add_argument("--recipe", choices=["schedule", "submitted"], default="schedule",
+                    help="schedule: OneCycle, bf16, last epoch; submitted: the "
+                         "train_baseline recipe with best-epoch selection")
+    ap.add_argument("--amp", choices=["fp16", "none"], default="fp16",
+                    help="--recipe submitted only; none trains in fp32 (DeBERTa)")
     args = ap.parse_args()
+    tasks = TASKS if args.formulation == "cascade" else FULL_TASKS
+    amp = torch.float16 if args.amp == "fp16" else None
     sfx = "_" + args.tag if args.tag else ""
     os.makedirs(args.out_dir, exist_ok=True)
 
@@ -181,7 +317,16 @@ def main():
     oof_prob = {}
     oof_report = {}
 
-    for t_idx, (task, spec) in enumerate(TASKS.items()):
+    # --formulation full trains on every row, so it uses script 14's folds.
+    strat = np.array([FULL_TASKS["evidence_quality"]["labels"].index(
+        na(r["evidence_quality"])) if na(r["evidence_quality"]) in
+        FULL_TASKS["evidence_quality"]["labels"] else 0 for r in trv])
+    shared_folds = list(StratifiedKFold(
+        n_splits=args.folds, shuffle=True, random_state=args.split_seed
+    ).split(np.zeros(len(trv)), strat))
+    best_epochs = {}
+
+    for t_idx, (task, spec) in enumerate(tasks.items()):
         labels = spec["labels"]
         pool = []
         for r in trv:
@@ -200,26 +345,43 @@ def main():
 
         oof = np.zeros((len(pool), len(labels)))
         tp = np.zeros((len(te), len(labels)))
-        skf = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=args.split_seed)
-        for k, (ia, ib) in enumerate(skf.split(np.zeros(len(pool)), y)):
+        if args.formulation == "full":
+            assert len(pool) == len(trv)
+            folds = shared_folds
+        else:
+            folds = StratifiedKFold(n_splits=args.folds, shuffle=True,
+                                    random_state=args.split_seed).split(
+                                        np.zeros(len(pool)), y)
+        best_epochs[task] = []
+        for k, (ia, ib) in enumerate(folds):
             # One file per task and fold, so a pod that dies mid-run resumes.
             fold_path = os.path.join(args.out_dir, "dedicated%s_%s_fold%d.npz" % (sfx, task, k))
             if os.path.exists(fold_path):
                 z = np.load(fold_path)
                 pv, pt = z["oof"], z["test"]
+                ep = int(z["epoch"]) if "epoch" in z else args.epochs
                 print("  [%s] fold %d/%d loaded" % (task, k + 1, args.folds), flush=True)
             else:
                 set_seed(args.seed + 10 * t_idx + k)
-                pv, pt = run_fold([txt[i] for i in ia], y[ia],
-                                  [[txt[i] for i in ib], te_txt], len(labels),
-                                  args.model, args.maxlen, args.epochs, args.bs, args.lr)
-                np.savez(fold_path, val_idx=ib, oof=pv, test=pt)
-                print("  [%s] fold %d/%d" % (task, k + 1, args.folds), flush=True)
+                t0 = time.time()
+                fold_args = ([txt[i] for i in ia], y[ia], [txt[i] for i in ib], y[ib],
+                             te_txt, len(labels), args.model, args.maxlen,
+                             args.epochs, args.bs, args.lr)
+                if args.recipe == "submitted":
+                    pv, pt, ep = run_fold_submitted(*fold_args, amp=amp)
+                else:
+                    pv, pt, ep = run_fold(*fold_args)
+                np.savez(fold_path, val_idx=ib, oof=pv, test=pt, epoch=ep)
+                print("  [%s] fold %d/%d, epoch %d, %.1f min"
+                      % (task, k + 1, args.folds, ep, (time.time() - t0) / 60),
+                      flush=True)
+            best_epochs[task].append(ep)
             oof[ib] = pv
             tp += pt / args.folds
         test_prob[task] = tp
         oof_prob[task] = (np.array([r["id"] for r in pool]), oof)
-        oof_f1 = f1_score(y, oof.argmax(1), average="macro", zero_division=0)
+        oof_f1 = f1_score(y, oof.argmax(1), labels=list(range(len(labels))),
+                          average="macro", zero_division=0)
         oof_report[task] = oof_f1
         print("[%s] OOF macro-F1 %.4f" % (task, oof_f1), flush=True)
 
@@ -227,12 +389,17 @@ def main():
              te_ids=np.array([r["id"] for r in te]),
              **{"test_" + k: v for k, v in test_prob.items()},
              **{"oof_ids_" + k: v[0] for k, v in oof_prob.items()},
-             **{"oof_" + k: v[1] for k, v in oof_prob.items()})
+             **{"oof_" + k: v[1] for k, v in oof_prob.items()},
+             **{"epochs_" + k: np.array(v) for k, v in best_epochs.items()})
 
     # ---- compose with the hierarchy enforced by construction ----
-    pm = {}
+    pm, pm_free = {}, {}
     for i, r in enumerate(te):
         rid = r["id"]
+        if args.formulation == "full":
+            pm_free[rid], pm[rid] = decode_full(test_prob, i)
+            pm[rid]["id"] = rid
+            continue
         ps = TASKS["promise_status"]["labels"][int(test_prob["promise_status"][i].argmax())]
         row = {"id": rid, "promise_status": ps}
         if ps == "No":
@@ -260,7 +427,8 @@ def main():
 
     L = []
     A = L.append
-    A("# Dedicated heads for all four subtasks")
+    A("# Dedicated heads for all four subtasks (%s, recipe %s)"
+      % (args.formulation, args.recipe))
     A("")
     A("Generated by `research/scripts/13_dedicated_heads_full.py`. Encoder `%s`, "
       "%d-fold CV on train+val, %d epochs, lr %g, split seed %d, "
@@ -270,10 +438,10 @@ def main():
       "construction." % (args.model, args.folds, args.epochs, args.lr,
                          args.split_seed, args.seed))
     A("")
-    A("| subtask | OOF macro-F1 |")
-    A("|---|---:|")
+    A("| subtask | OOF macro-F1 | epoch per fold |")
+    A("|---|---:|---|")
     for t, v in oof_report.items():
-        A("| `%s` | %.4f |" % (t, v))
+        A("| `%s` | %.4f | %s |" % (t, v, " ".join(map(str, best_epochs[t]))))
     A("")
 
     tot0, c0 = official(te, base)
@@ -282,6 +450,10 @@ def main():
       "paper's metric); `total` is the competition weighting.")
     A("")
     A("**overall (unweighted): %.4f**" % (sum(c1.values()) / 4))
+    if pm_free:
+        A("")
+        A("Free argmax, before projection (overall, unweighted): %.4f"
+          % (sum(official(te, pm_free)[1].values()) / 4))
     A("")
     A("| system | total | PS (.20) | ES (.30) | EQ (.35) | VT (.15) |")
     A("|---|---:|---:|---:|---:|---:|")
