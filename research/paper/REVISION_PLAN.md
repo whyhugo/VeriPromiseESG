@@ -353,3 +353,16 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
   - R5：§6.4 改用 raw 系統的數字，寫明 Clear 補值規則和不補值時的 +0.0895，並標為診斷上限。摘要和結論同步修改。
   - R2：§6.6 改名為 Post-hoc Threshold Tuning。OOF 增益改報不加權的數字，並註明是 in-sample；Table 7 改用腳本 55 的區間；明寫 tuned 那一列沒有提交。
   - Table 5：「joint label」改稱「shared encoder, projected」，寫清楚投影規則、兩邊的三個差異，以及 shared-encoder 那次是用加權 loss 訓練的。Table 5 的數字等 §8.2 跑完再換，tex 裡有 `% REVISION` 註記。
+- **§8.2 的 run 全部完成**（2026-10-30，三台 RTX 4090 各約 2–2.7 小時），結果在
+  `experiments/rev_s{42,13,77}/`，分析是腳本 56（`research/output/revision_runs.md`）：
+  - P1 判讀：D − J（投影）三 seed 平均 +0.0094 [+0.0006, +0.0184]，各 seed +0.0006、
+    +0.0144、+0.0134；VT +0.0264。差距低於 §4 設的 0.01 門檻，形式上屬情境 B，但區間
+    不含 0。論文寫成「factorized 有小幅、依 seed 而異的優勢，舊版的 0.0269 來自較短的
+    預跑」，沒有改標題，也沒有把 factorization 升為主軸。**這個寫法需要共同作者確認。**
+  - Jw − J（seed 42）−0.0014，loss 加權不是主因。
+  - C 重跑：test 0.6514 ± 0.0012，原始 0.6517；seed 42 重跑 +0.0012。
+  - R4：15 成員時三 backbone − RoBERTa 三 seed = +0.0010 [−0.0089, +0.0112]。
+  - Ablation：A1 0.6082 → 單 fold 0.6273 → A3 0.6378 → C 0.6514。
+  - R7：backbone 之間的錯誤相關較低、不一致較多，但投票增益反而小於同 backbone 三 seed。
+  - 論文已更新：摘要、貢獻、§5 硬體段落、§6.1、§6.2、Table 5 與文字、新 §6.4（兩張表）、
+    Limitations、結論。尚未在 Overleaf 編譯，頁數需要確認（上限 8 頁）。

@@ -74,13 +74,15 @@ DeBERTa-v2, then average the probabilities from the resulting 15 checkpoints.
 
 The submitted ensemble achieves an overall Macro-F1, the unweighted mean of
 the four task-level Macro-F1 scores, of 0.6600 on the official test set,
-compared with 0.5234 for the retrieval-augmented LLM reference baseline. In a
-one-seed comparison under the same fold seed and schedule, a factorized
+compared with 0.5234 for the retrieval-augmented LLM reference baseline. Over
+three initialization seeds with a common training schedule, a factorized
 formulation with separate task-specific encoders and hierarchical conditioning
 exceeds a shared-encoder model whose outputs are projected onto the permitted
-label combinations by 0.0269 overall Macro-F1, with most of the difference
-arising from verification-timeline prediction. Backbone ensembling produces a
-smaller change, and post-hoc threshold tuning shows no reliable test-set gain.
+label combinations by 0.0094 overall Macro-F1, mostly through
+verification-timeline prediction. With 15 checkpoints on each side, the
+three-backbone ensemble and a three-seed RoBERTa ensemble differ by only
+0.0010, and averaging the five fold models contributes more than any other
+component we ablate. Post-hoc threshold tuning shows no reliable test-set gain.
 As a diagnostic upper bound for the submitted system, replacing the predicted
 evidence status with the gold value at the evidence-quality gate raises
 evidence-quality Macro-F1 from 0.4617 to 0.5711, indicating substantial error
@@ -114,9 +116,14 @@ The main contributions are as follows:
     \item We develop a supervised multi-task ensemble that combines 15
     cross-validation checkpoints from three Chinese pretrained encoders and
     achieves 0.6600 overall Macro-F1 on the official test set.
-    \item We compare a factorized task-specific formulation against the
-    shared-encoder model under the same fold seed and schedule, and locate
-    most of the observed difference in verification-timeline prediction.
+    \item Over three seeds, we compare a factorized task-specific formulation
+    against the shared-encoder model under a common schedule. The factorized
+    model is ahead by 0.0094 overall Macro-F1, mostly in
+    verification-timeline prediction.
+    \item With the number of ensemble members held fixed, and with an
+    ablation of training data and fold averaging, we show that the ensemble
+    gain comes mainly from adding members and averaging folds rather than from
+    combining different backbones.
     \item Through error analysis and a diagnostic oracle, we show that
     evidence-status errors account for substantial downstream evidence-quality
     error.
@@ -238,9 +245,18 @@ where $M=15$. The final prediction is obtained by
 \end{equation}
 No additional class-specific threshold adjustment is applied to the raw ensemble.
 \section{Experimental Setup}
-All experiments were implemented using PyTorch and HuggingFace Transformers. Training was conducted on a single NVIDIA TITAN RTX GPU with 24\,GB of memory. We used a maximum sequence length of 384 and trained each model for up to 15
+All experiments were implemented using PyTorch and HuggingFace Transformers. The
+submitted system was trained on a single NVIDIA TITAN RTX GPU with 24\,GB of
+memory. We used a maximum sequence length of 384 and trained each model for up to 15
 epochs. The checkpoint with the best validation selection-criterion score was
 retained for each fold.
+
+The multi-seed, formulation, and ablation runs of
+Sections~\ref{sec:formulation} and~\ref{sec:ablation} were trained later on
+NVIDIA RTX 4090 GPUs (24\,GB), and every comparison among them uses this one
+GPU type. Rerunning the submitted RoBERTa configuration with seed 42 on this
+hardware changes its test overall Macro-F1 by $+0.0012$ (95\% paired bootstrap
+interval $[-0.0074, +0.0102]$).
 
 Table~\ref{tab:training_settings} summarizes the main training settings for the three backbone models.
 \begin{table}[t]
@@ -332,9 +348,9 @@ scores.
 
 Adding MacBERT and DeBERTa to the RoBERTa-only ensemble raises overall
 Macro-F1 from 0.6517 to 0.6600. The change is positive on all four subtasks but
-is only 0.0001 for verification timeline. Because we did not measure error
-overlap among the backbones, we do not attribute this difference to a
-particular mechanism.
+is only 0.0001 for verification timeline. This comparison also changes the
+number of ensemble members from 5 to 15; Section~\ref{sec:ablation} separates
+the two effects.
 
 Evidence quality has the lowest task-level score for the submitted system, the
 tuned ensemble, the RoBERTa-only ensemble, and the RAG baseline. The baseline
@@ -368,13 +384,14 @@ the highest and lowest overall scores is 0.033. The fold-level standard
 deviations of the checkpoint-selection criterion are 0.0165, 0.0149, and
 0.0182 for RoBERTa, MacBERT, and DeBERTa, respectively.
 
-Earlier development experiments with base-size encoders on a single hold-out
-split also showed sensitivity to random seed. The observed ranges were 0.0367
-for Chinese BERT-base and 0.0469 for Chinese RoBERTa-base. These runs used a
-different evaluation setting and the field-weighted selection criterion, so
-they are contextual evidence rather than direct uncertainty estimates for the
-differences in Table~\ref{tab:cv_results}. We retain all five checkpoints from
-each encoder to reduce dependence on one fold or backbone.
+To measure sensitivity to the initialization seed, we reran the RoBERTa
+configuration with seeds 42, 13, and 77 on the same folds. Pooled out-of-fold
+overall Macro-F1 is $0.6451 \pm 0.0092$ (mean $\pm$ standard deviation over
+seeds), while the test overall Macro-F1 of each seed's five-fold ensemble is
+$0.6514 \pm 0.0012$, against 0.6517 for the submitted RoBERTa ensemble.
+Averaging the five fold models therefore removes most of the run-to-run
+variation. MacBERT and DeBERTa were not repeated, so the backbone differences
+in Table~\ref{tab:cv_results} have no seed-level uncertainty estimate.
 
 Sensitivity to random seed has also been reported in prior studies of
 pretrained-encoder fine-tuning~\cite{reimers2017reporting,dodge2020finetuning},
@@ -386,8 +403,6 @@ status, verification timeline, and evidence quality. The consistency across
 the three models suggests that the ordering is not specific to one encoder.
 \subsection{Formulation Comparison}
 \label{sec:formulation}
-% REVISION: numbers below are the original 4-epoch, one-seed runs (scripts 13
-% and 14); to be replaced by the 15-epoch, three-seed runs (REVISION_PLAN 8.2).
 The annotation scheme permits only some combinations of the four labels; for
 example, an instance without a promise has \texttt{N/A} for the other three
 fields. We compare two ways of producing hierarchy-consistent outputs. The
@@ -398,43 +413,63 @@ are then projected onto a permitted combination. When no promise is
 predicted, the downstream fields are set to \texttt{N/A}. Otherwise, a
 predicted \texttt{N/A} evidence status becomes \texttt{Yes}, and a predicted
 \texttt{N/A} timeline, or quality where evidence exists, is replaced by its
-highest-probability non-\texttt{N/A} label. In this comparison the
-shared-encoder model weights its four task losses by the competition field
-weights, unlike the submitted system.
+highest-probability non-\texttt{N/A} label. As in the submitted system, the
+four task losses are summed without weighting.
 The \emph{factorized} model trains a separate encoder for each task, using
 only the instances to which the task applies: evidence status and verification
 timeline on instances with a promise, and evidence quality on instances with
 evidence. At inference it predicts the four fields in hierarchical order,
-conditioning on its own upstream predictions. Both use the same pretrained
-RoBERTa encoder, five-fold cross-validation with the same fold seed, and the
-same optimizer and schedule, and both produce consistent outputs for all test
-instances.
+conditioning on its own upstream predictions.
 
-The shared-encoder model obtains 0.6066 overall Macro-F1 and the factorized
-model 0.6335, a difference of 0.0269. Table~\ref{tab:formulation} shows that the
-difference is not distributed across the four tasks. Promise status, evidence
-status, and evidence quality each change by less than 0.006, under 0.7\% in
-relative terms. Verification timeline increases from 0.5273 to 0.6225, a
-relative change of 18.1\%, and accounts for most of the total.
+Both use the pretrained RoBERTa encoder, five-fold cross-validation with fold
+seed 42, and one common schedule: 15 epochs, a one-cycle learning rate peaking
+at $1\times10^{-5}$, and the final-epoch model of each fold, with no
+checkpoint selection. This schedule differs from the submitted recipe, so the
+absolute scores are not comparable with Table~\ref{tab:test_results}. Each
+formulation is trained with initialization seeds 42, 13, and 77, and test
+predictions average the five fold models.
+
+Table~\ref{tab:formulation} reports the mean and standard deviation over the
+three seeds. The factorized model exceeds the projected shared-encoder model
+by 0.0094 overall Macro-F1. The 95\% paired bootstrap interval of this
+seed-averaged difference, $[+0.0006, +0.0184]$, covers test-set sampling only.
+Per seed, the differences are $+0.0006$, $+0.0144$, and $+0.0134$, so the
+advantage is small and not uniform across seeds. Verification timeline
+contributes the largest per-task change, $+0.0264$, and promise status
+$+0.0111$. Evidence quality decreases by 0.0054.
+
+Projecting the shared-encoder outputs costs 0.0025 overall Macro-F1 relative to
+independent argmax, which is consistent with 93.3\% of the test instances. We also
+trained the shared-encoder model with task losses weighted by the competition
+field weights, for seed 42 only. Compared with unweighted losses, its overall
+Macro-F1 changes by $-0.0014$ ($[-0.0097, +0.0076]$), and verification
+timeline decreases by 0.0118. In a shorter preliminary run of this comparison
+(four epochs, one seed, a different fold seed, and weighted losses for the
+shared encoder), the gap was 0.0269, most of it in
+verification timeline. The 15-epoch schedule raises the shared-encoder model
+more than the factorized one, so the size of the gap depends strongly on the
+training budget.
 
 \begin{table*}[t]
 \centering
-\caption{Shared-encoder model with projected outputs against the factorized
-model, with the same pretrained encoder, fold seed, and schedule, and with
-hierarchy consistency at 100\% on both sides. Overall Macro-F1 is the
-unweighted mean of the four task-level scores. The shaded row gives the
-relative change of the factorized model over the shared-encoder one.}
+\caption{Shared-encoder model against the factorized model, with the same
+pretrained encoder, fold seed, and schedule. Mean $\pm$ standard deviation over
+three initialization seeds. SCR: share of test instances whose four labels form
+a permitted combination. The shaded row gives the relative change of the
+factorized model over the projected shared-encoder model.}
 \label{tab:formulation}
-\small
-\begin{tabular}{lccccc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
 \toprule
-Formulation & Overall Macro-F1 & PS & ES & EQ & VT \\
+Formulation & Overall Macro-F1 & PS & ES & EQ & VT & SCR \\
 \midrule
-Shared encoder, projected & 0.6066 & 0.8078 & 0.6822 & 0.4091 & 0.5273 \\
-Factorized, hierarchical & \textbf{0.6335} & \textbf{0.8134} & \textbf{0.6863} & \textbf{0.4118} & \textbf{0.6225} \\
+Shared encoder, argmax & $0.6438 \pm 0.0011$ & $0.8037 \pm 0.0007$ & $0.6948 \pm 0.0079$ & $\mathbf{0.4507} \pm 0.0032$ & $0.6262 \pm 0.0114$ & 93.3\% \\
+Shared encoder, projected & $0.6414 \pm 0.0018$ & $0.8037 \pm 0.0007$ & $0.6929 \pm 0.0040$ & $0.4449 \pm 0.0056$ & $0.6239 \pm 0.0123$ & 100\% \\
+Factorized & $\mathbf{0.6508} \pm 0.0074$ & $\mathbf{0.8148} \pm 0.0084$ & $\mathbf{0.6987} \pm 0.0036$ & $0.4395 \pm 0.0015$ & $\mathbf{0.6503} \pm 0.0169$ & 100\% \\
 \midrule
 \rowcolor{gainrow}
-\emph{relative change} & \dgain{4.4} & \dgain{0.7} & \dgain{0.6} & \dgain{0.7} & \dgain{\textbf{18.1}} \\
+\emph{factorized vs.\ projected} & \dgain{1.5} & \dgain{1.4} & \dgain{0.8} & \dloss{1.2} & \dgain{\textbf{4.2}} & \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -443,11 +478,109 @@ The two models differ in three respects at once: one shared encoder against
 four separate encoders, training on all instances against training on the
 applicable subset, and, for evidence quality, the label set, since the
 factorized quality model is a two-way \texttt{Clear}/\texttt{Not Clear}
-classifier and never predicts \texttt{Misleading}. The comparison measures their combined effect and does not
-isolate any one of them. It is also a one-seed control rather than the
-submitted system. The submitted ensemble uses
-four independent heads and produces hierarchy-consistent outputs for 94.2\%
-of the test instances.
+classifier and never predicts \texttt{Misleading}. The comparison measures
+their combined effect and does not isolate any one of them. The submitted
+ensemble uses four independent heads and produces hierarchy-consistent outputs
+for 94.2\% of the test instances.
+
+\subsection{Ensemble Composition and Ablation}
+\label{sec:ablation}
+The submitted ensemble changes two things relative to a single RoBERTa
+ensemble: it adds members, and it adds different backbones. To separate them,
+we compare ensembles with the same number of members. A three-seed RoBERTa
+ensemble pools the 15 fold models of the three seed reruns of
+Section~\ref{sec:cv}.
+
+\begin{table*}[t]
+\centering
+\caption{Top: test overall Macro-F1 of ensembles by number and kind of
+members (raw argmax over averaged probabilities). Bottom: complementarity of
+three backbones (seed 42, submitted runs) and of three RoBERTa seeds, computed
+on the pooled out-of-fold labels of the 2{,}000 merged instances. $\phi$: correlation
+of the per-instance error indicators; disagreement: share of instances on
+which two members differ (both averaged over the three pairs); any correct:
+accuracy of the best member and share of instances that at least one member
+classifies correctly. The one-seed row is the mean over the three seeds.}
+\label{tab:ensembles}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Ensemble & Members & Overall Macro-F1 & Micro-F1 & PS & ES & EQ & VT \\
+\midrule
+RoBERTa, one seed & 5 & $0.6514 \pm 0.0012$ & $0.7603$ & $0.8067$ & $0.6982$ & $0.4602$ & $0.6406$ \\
+RoBERTa, three seeds & 15 & 0.6589 & 0.7675 & 0.8120 & 0.7090 & 0.4588 & \textbf{0.6559} \\
+Three backbones (submitted) & 15 & \textbf{0.6600} & \textbf{0.7719} & \textbf{0.8170} & \textbf{0.7136} & \textbf{0.4617} & 0.6476 \\
+\midrule
+& \multicolumn{2}{c}{$\phi$} & \multicolumn{2}{c}{Disagreement} & \multicolumn{2}{c}{Best acc.\ $\to$ any correct} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Task & backbones & seeds & backbones & seeds & backbones & seeds & \\
+\midrule
+PS & 0.59 & 0.69 & 8.3\% & 5.8\% & $0.896 \to 0.943$ & $0.897 \to 0.935$ & \\
+ES & 0.54 & 0.59 & 17.4\% & 15.4\% & $0.782 \to 0.888$ & $0.791 \to 0.877$ & \\
+EQ & 0.51 & 0.60 & 24.9\% & 19.7\% & $0.715 \to 0.850$ & $0.720 \to 0.828$ & \\
+VT & 0.46 & 0.57 & 31.5\% & 24.7\% & $0.629 \to 0.803$ & $0.639 \to 0.771$ & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:ensembles} (top) shows that three seeds of RoBERTa raise test
+overall Macro-F1 over one seed by 0.0075 ($[+0.0029, +0.0123]$; the one-seed
+row averages the three seeds). With 15 members on both sides, the
+three-backbone ensemble is ahead of the three-seed RoBERTa ensemble by 0.0010
+($[-0.0089, +0.0112]$). The 0.0083 gain of the submitted ensemble over the
+RoBERTa-only ensemble in Section~\ref{sec:test_results} is therefore about what
+adding members of the same backbone gives. The two 15-member ensembles differ
+in where they gain: the three-seed ensemble is higher on verification
+timeline, and the three-backbone ensemble on the other three tasks.
+
+The backbones are more complementary than the seeds
+(Table~\ref{tab:ensembles}, bottom). Their errors are less correlated, they
+disagree more often, and at least one of them is correct on more instances.
+This diversity does not translate into a larger gain, because MacBERT and
+DeBERTa are weaker than RoBERTa (Table~\ref{tab:cv_results}). A majority vote
+over the out-of-fold labels raises overall Macro-F1 over its best member by
+0.009 for the three backbones (0.644 to 0.653) and by 0.012 for the three
+seeds (0.651 to 0.663). Rerunning RoBERTa with the same seed on different
+hardware already changes 5.9\%, 13.2\%, 17.6\%, and 22.1\% of the out-of-fold
+labels for promise status, evidence status, evidence quality, and verification
+timeline. These values are close to the disagreement between seeds, so much of
+the seed-level diversity comes from nondeterminism in training. The backbone
+statistics come from the TITAN RTX runs and the seed statistics from the RTX
+4090 runs.
+
+\begin{table}[t]
+\centering
+\caption{Ablation of training data and fold averaging for RoBERTa (test
+overall Macro-F1, mean $\pm$ standard deviation over three seeds).}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Setting & Training rows & Overall Macro-F1 \\
+\midrule
+Official train only, one model & 1{,}000 & $0.6082 \pm 0.0082$ \\
+One cross-validation fold & 1{,}600 & $0.6273 \pm 0.0056$ \\
+All labeled data, one model & 2{,}000 & $0.6378 \pm 0.0038$ \\
+Five-fold average (submitted recipe) & $5\times1{,}600$ & $\mathbf{0.6514} \pm 0.0012$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ablation} isolates the two components of the training
+procedure. The first row trains on the official training partition and
+selects the epoch on the official validation partition. The second is a
+single fold model of the submitted recipe, averaged over the five folds. The
+third trains one model on all 2{,}000 instances for a fixed number of epochs,
+the median best epoch of that seed's folds (10, 7, and 4 for the three seeds),
+without validation. Merging the two labeled partitions helps: a fold model
+trained on 1{,}600 instances exceeds the official-train model by 0.0191
+($[+0.0092, +0.0311]$), and training on all 2{,}000 adds 0.0106
+($[+0.0021, +0.0174]$). Averaging the five fold models adds 0.0242 over a
+single fold model ($[+0.0197, +0.0297]$), and 0.0136 over the single model
+trained on all data ($[+0.0064, +0.0240]$), even though each fold model sees
+fewer instances. The first and third settings select epochs differently from
+the submitted recipe, and the third schedules its learning-rate warmup over
+fewer epochs, so their comparison with the fold models is approximate.
 \subsection{Evidence-Quality Error Analysis}
 \label{sec:eq_analysis}
 Only 0.1\% of VeriPromiseESG4K is labeled \texttt{Misleading}, and evidence
@@ -552,12 +685,12 @@ overall metrics. The submitted system uses probability averaging followed by
 argmax without class-specific adjustment, and the tuned row of
 Table~\ref{tab:test_results} is reported only for comparison.
 \section{Limitations}
-This study has several limitations. First, the single-backbone comparison in
-Table~\ref{tab:cv_results} is cross-validated over the merged labeled
-partitions rather than measured on the test set. The seed ranges reported for
-context use base-size encoders, a single hold-out split, and a different
-selection criterion; they are not direct uncertainty estimates for the 0.033
-backbone difference.
+This study has several limitations. First, only RoBERTa was repeated over
+seeds. MacBERT and DeBERTa were trained once, so the 0.033 backbone difference
+in Table~\ref{tab:cv_results} has no seed-level uncertainty estimate, and the
+complementarity comparison in Section~\ref{sec:ablation} sets three backbones
+from one GPU type against three seeds from another. All repeated runs share
+one fold split.
 
 Second, extremely rare labels remain difficult to learn and evaluate reliably. In particular, the very small number of \texttt{Misleading} examples limits the ability of supervised models to estimate a stable decision boundary.
 
@@ -569,17 +702,16 @@ sophisticated ensemble weighting or multi-label-aware data splitting may
 further improve robustness. However, weighting fitted on out-of-fold
 predictions would require an additional validation-based selection step.
 
-Fifth, the formulation comparison in Section~\ref{sec:formulation} is one
-training run per formulation. The two runs share the pretrained encoder, fold
-seed, and schedule, but they are not repeated. The comparison measures the
-combined effect of separate encoders, conditional training, and the reduced
-quality label set; it does not compare against a classifier over joint label
-combinations.
+Fifth, the formulation comparison in Section~\ref{sec:formulation} uses three
+seeds and a schedule that differs from the submitted recipe, and its result
+varies by seed. It measures the combined effect of separate encoders,
+conditional training, and the reduced quality label set; it does not compare
+against a classifier over joint label combinations.
 
-Finally, the intervals in Table~\ref{tab:tuning_deltas} quantify uncertainty
-arising from the choice of test instances. They do not cover uncertainty from
-the choice of seeds or systems, and the threshold-tuning result rests on two
-systems. That tuning reverses sign between them shows the effect is not stable
+Finally, the bootstrap intervals in this paper quantify uncertainty arising
+from the choice of test instances. They do not cover uncertainty from the
+choice of seeds, of which there are three at most, and the threshold-tuning
+result rests on two systems. That tuning reverses sign between them shows the effect is not stable
 at this scale; it does not establish its size in general.
 \section{Conclusion}
 We presented a supervised multi-task ensemble for Traditional Chinese ESG
@@ -589,10 +721,13 @@ RoBERTa, MacBERT, and DeBERTa. It achieves 0.6600 overall Macro-F1 on the
 official test set, compared with 0.5234 for the retrieval-augmented reference
 baseline, and improves all four subtasks.
 
-In a one-seed comparison, the factorized formulation exceeds the
-shared-encoder model with projected outputs by 0.0269, mainly through
-verification-timeline prediction. Backbone ensembling produces a smaller test-set change, and
-threshold tuning shows no reliable gain: its effect changes direction between
+Over three seeds, the factorized formulation exceeds the shared-encoder model
+with projected outputs by 0.0094, mainly through verification-timeline
+prediction; the gap is smaller than in a shorter preliminary run and varies by
+seed. With the number of members held fixed, combining three backbones is not clearly
+better than combining three seeds of RoBERTa, and averaging the five fold
+models is the largest single contribution in our ablation. Threshold tuning
+shows no reliable gain: its effect changes direction between
 the two systems examined, and no paired bootstrap interval excludes zero. Finally, as a diagnostic upper bound, correcting the
 evidence-status gate of the submitted system with gold labels raises
 evidence-quality Macro-F1 by 0.1094, or by 0.0895 when no quality label is

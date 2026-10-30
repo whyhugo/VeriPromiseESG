@@ -51,6 +51,7 @@ research/
 | 18 | 不同目標函數下的決策規則 | `decision_rule_objectives.md` | — |
 | 20 | 訓練 epoch 數對各任務的影響 | `training_budget_curve.md` | —（修稿關鍵，見 `paper/REVISION_PLAN.md`） |
 | 55 | 修稿用：重算 Table 3、6、7 與 §6.4 oracle（raw 與 tuned 兩版），純 Python | `camera_ready_checks.md` | Table 3、6、7，§6.4 |
+| 56 | 修稿用：三個 seed 的 J／D／Jw／C／A1／A3 結果、同成員數 ensemble、ablation、OOF 互補性與 bootstrap（需 numpy、torch） | `revision_runs.{md,json}` | Table 5、新的 ensemble 與 ablation 表，§5、§6.2 |
 
 ### B 線：ML-Promise 比較
 

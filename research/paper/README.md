@@ -47,3 +47,18 @@ backbone 互補分析）仍未解決，且與委員 C 的意見重疊。
 | §6.4 oracle | 0.4642 → 0.5796，232 列，recall 0.514 | `research/scripts/17_headroom_decomposition.py`，**用的是 `ens_3way_tuned.csv`**。投稿系統（raw）的對應值見腳本 55：0.4617 → 0.5711（+0.1094），247 列（121 + 126），recall 0.534；若預測為 N/A 的列不補 Clear，增益為 +0.0895 |
 | §6.6 | OOF +0.0091 | `scripts/tune_thresholds.py`。這是競賽加權值；修稿版改用不加權的 overall Macro-F1，0.6523 → 0.6624，由 `../experiments/ens_3way_bias.json` 各任務 before/after 的平均算出（in-sample） |
 | Table 7 | bootstrap 區間 | 原始腳本已遺失；`research/scripts/55_camera_ready_checks.py` 重算，點估計相同，區間差距在 0.0004 內 |
+
+## 修稿版新增數字的出處
+
+全部由 `research/scripts/56_revision_runs.py` 產生，輸出 `research/output/revision_runs.{md,json}`。
+輸入是 `experiments/rev_s{42,13,77}/`（RunPod RTX 4090，`research/runpod/run_seed.sh`，
+gitignored）、`../experiments/` 的三個原始 5-fold 目錄（TITAN RTX）與 `submissions/`。
+
+| 論文位置 | 數字 | 出處（`revision_runs.md` 的小節） |
+|---|---|---|
+| §5 硬體段落 | seed 42 重跑 +0.0012 [−0.0074, +0.0102] | §2 |
+| §6.2 seed 段落 | OOF 0.6451 ± 0.0092，test 0.6514 ± 0.0012 | §2 |
+| Table 5 與 §6.3 文字 | J（free、projected）、D 三 seed 平均 ± 標準差；D − J proj +0.0094 [+0.0006, +0.0184]；各 seed 差距；Jw −0.0014 | §1。舊版的 0.6066／0.6335 是 4 epochs、fold seed 20260824 的預跑 |
+| Table（ensembles）上半與 §6.4 文字 | 5／15 成員的 test 分數與差距 | §3 |
+| Table（ensembles）下半與 §6.4 文字 | phi、不一致率、any-correct、投票 Macro-F1、同 seed 重跑的不一致率 | §5 |
+| Table（ablation）與文字 | A1、單一 fold、A3、C 與各步差距 | §4 |
