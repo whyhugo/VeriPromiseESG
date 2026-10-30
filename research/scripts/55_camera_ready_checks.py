@@ -205,6 +205,49 @@ def main():
           % (SYSTEMS[k], fp_na + fp_no, fp_na, fp_no, no_rec))
     A("")
 
+    A("## Error propagation along the label hierarchy (submitted raw system)")
+    A("")
+    A("Each downstream task is substantive only when its parent is Yes "
+      "(ES and VT under PS, EQ under ES). Its errors split into gate errors "
+      "(the task predicts N/A where gold is substantive, or the reverse) and "
+      "content errors (both substantive, wrong class). The oracle applies the "
+      "gold parent: rows whose gold parent is not Yes become N/A; rows the "
+      "gold parent lets in but the task predicted N/A stay N/A, or get the "
+      "task's majority substantive class. PS -> EQ has no fill column: "
+      "a promise alone does not make EQ substantive.")
+    A("")
+    A("| edge | errors | gate: false N/A | gate: false substantive | content | "
+      "Macro-F1 | oracle, leave N/A | gain | oracle, fill majority | gain |")
+    A("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    p = sub["raw"]
+    edges = [("PS -> ES", "promise_status", ES, "Yes"),
+             ("PS -> VT", "promise_status", "verification_timeline", "already"),
+             ("PS -> EQ", "promise_status", EQ, None),
+             ("ES -> EQ", ES, EQ, "Clear")]
+    for name, parent, child, major in edges:
+        err = [i for i in ids if gold[i][child] != p[i][child]]
+        f_na = sum(p[i][child] == "N/A" for i in err)
+        f_sub = sum(gold[i][child] == "N/A" for i in err)
+        base = task_scores(gold, p, ids, child)[0]
+        row = [name, len(err), f_na, f_sub, len(err) - f_na - f_sub, base]
+        for fill in ("N/A", major):
+            if fill is None:  # gold PS=Yes does not make EQ substantive
+                row += [float("nan")] * 2
+                continue
+            o = {}
+            for i in ids:
+                q = p[i][child]
+                if gold[i][parent] != "Yes":
+                    q = "N/A"
+                elif q == "N/A":
+                    q = fill
+                o[i] = {child: q}
+            s = task_scores(gold, o, ids, child)[0]
+            row += [s, s - base]
+        A("| %s | %d | %d | %d | %d | %.4f | %.4f | %+.4f | %.4f | %+.4f |"
+          % tuple(row))
+    A("")
+
     A("## Table 7: paired bootstrap of overall Macro-F1 differences")
     A("")
     A("%d resamples of the 2,000 test rows, seed %d, percentile 95%% interval."

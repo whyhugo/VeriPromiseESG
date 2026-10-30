@@ -62,3 +62,4 @@ gitignored）、`../experiments/` 的三個原始 5-fold 目錄（TITAN RTX）�
 | Table（ensembles）上半與 §6.4 文字 | 5／15 成員的 test 分數與差距 | §3 |
 | Table（ensembles）下半與 §6.4 文字 | phi、不一致率、any-correct、投票 Macro-F1、同 seed 重跑的不一致率 | §5 |
 | Table（ablation）與文字 | A1、單一 fold、A3、C 與各步差距 | §4 |
+| Table（propagation）與 §6.6 文字、摘要、結論 | 各層 gate 錯誤與 content 錯誤的拆分、gold 上游當 gate 的 oracle 增益 | 腳本 55，`camera_ready_checks.md` 的「Error propagation」小節 |

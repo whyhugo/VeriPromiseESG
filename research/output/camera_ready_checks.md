@@ -32,6 +32,17 @@ Gold `evidence_status` replaces the predicted gate; the EQ predictions are other
 - ens_3way_raw.csv: predicts evidence for 247 rows with gold ES not Yes (121 no promise, 126 promise without evidence); recall on ES=No 0.534.
 - ens_3way_tuned.csv: predicts evidence for 232 rows with gold ES not Yes (108 no promise, 124 promise without evidence); recall on ES=No 0.514.
 
+## Error propagation along the label hierarchy (submitted raw system)
+
+Each downstream task is substantive only when its parent is Yes (ES and VT under PS, EQ under ES). Its errors split into gate errors (the task predicts N/A where gold is substantive, or the reverse) and content errors (both substantive, wrong class). The oracle applies the gold parent: rows whose gold parent is not Yes become N/A; rows the gold parent lets in but the task predicted N/A stay N/A, or get the task's majority substantive class. PS -> EQ has no fill column: a promise alone does not make EQ substantive.
+
+| edge | errors | gate: false N/A | gate: false substantive | content | Macro-F1 | oracle, leave N/A | gain | oracle, fill majority | gain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| PS -> ES | 395 | 58 | 147 | 190 | 0.7136 | 0.8161 | +0.1024 | 0.8455 | +0.1318 |
+| PS -> VT | 688 | 58 | 150 | 480 | 0.6476 | 0.7188 | +0.0712 | 0.7377 | +0.0901 |
+| PS -> EQ | 541 | 103 | 252 | 186 | 0.4617 | 0.5042 | +0.0426 | nan | +nan |
+| ES -> EQ | 541 | 103 | 252 | 186 | 0.4617 | 0.5511 | +0.0895 | 0.5711 | +0.1094 |
+
 ## Table 7: paired bootstrap of overall Macro-F1 differences
 
 2000 resamples of the 2,000 test rows, seed 20261030, percentile 95% interval.

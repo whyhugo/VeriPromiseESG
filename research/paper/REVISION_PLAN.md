@@ -243,7 +243,7 @@ Table 5 的結論必須撤回並明白寫出原因：投稿版的比較沒有控
 - [x] 競賽期的 `experiments/` 已下載到 `/Users/whyhugo/Developer/ai-cup/experiments`，但見 §8.1：checkpoint 都不完整
 - [ ] 測試集 gold 標籤：本地沒有（§8.1），需要 clone 官方資料集 repo
 - [x] 算力：之後一律用 RunPod，設定方式見 `research/runpod/SETUP_MAC.md`
-- [ ] 共同作者分工；情境 B 時的措辭
+- [x] 共同作者分工；情境 B 時的措辭：論文由作者主導，不另外確認
 
 ---
 
@@ -358,7 +358,7 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
   - P1 判讀：D − J（投影）三 seed 平均 +0.0094 [+0.0006, +0.0184]，各 seed +0.0006、
     +0.0144、+0.0134；VT +0.0264。差距低於 §4 設的 0.01 門檻，形式上屬情境 B，但區間
     不含 0。論文寫成「factorized 有小幅、依 seed 而異的優勢，舊版的 0.0269 來自較短的
-    預跑」，沒有改標題，也沒有把 factorization 升為主軸。**這個寫法需要共同作者確認。**
+    預跑」，沒有改標題，也沒有把 factorization 升為主軸。作者是唯一決定者，不需要另外確認（2026-10-30）。
   - Jw − J（seed 42）−0.0014，loss 加權不是主因。
   - C 重跑：test 0.6514 ± 0.0012，原始 0.6517；seed 42 重跑 +0.0012。
   - R4：15 成員時三 backbone − RoBERTa 三 seed = +0.0010 [−0.0089, +0.0112]。
@@ -366,3 +366,14 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
   - R7：backbone 之間的錯誤相關較低、不一致較多，但投票增益反而小於同 backbone 三 seed。
   - 論文已更新：摘要、貢獻、§5 硬體段落、§6.1、§6.2、Table 5 與文字、新 §6.4（兩張表）、
     Limitations、結論。尚未在 Overleaf 編譯，頁數需要確認（上限 8 頁）。
+- **逐層 oracle 補上**（P0 原本列了但先前漏做；腳本 55 的「Error propagation」小節）。
+  新小節 Error Propagation Along the Label Hierarchy 與 Table（propagation）：
+  - 下游任務的錯誤拆成 gate 錯誤（該 N/A 卻給了實質標籤，或反過來）與內容錯誤。
+    gate 錯誤占 ES 錯誤的 52%、EQ 的 66%、VT 的 30%。
+  - 用 gold 上游當 gate（不補值）：PS → ES +0.102、PS → VT +0.071、PS → EQ +0.043、
+    ES → EQ +0.090。
+  - 摘要、緒論、貢獻與結論同步改寫。
+- **頁數**：作者在 Overleaf 確認約 7.5 頁（加逐層 oracle 之前），Table 5 維持原本字級。
+- **不做**：R2 的「每個 seed 各做一次 threshold tuning」（選做）。C 的三個 seed 有 test
+  機率，但 threshold tuning 要 OOF 機率，而 train_baseline 只存 OOF 標籤。Limitations
+  已寫明 tuning 的結論只基於兩個系統。

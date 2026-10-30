@@ -85,8 +85,9 @@ three-backbone ensemble and a three-seed RoBERTa ensemble differ by only
 component we ablate. Post-hoc threshold tuning shows no reliable test-set gain.
 As a diagnostic upper bound for the submitted system, replacing the predicted
 evidence status with the gold value at the evidence-quality gate raises
-evidence-quality Macro-F1 from 0.4617 to 0.5711, indicating substantial error
-propagation between the two tasks.
+evidence-quality Macro-F1 from 0.4617 to 0.5711, and applying the gold promise
+status as a gate raises evidence status and verification timeline by 0.102 and
+0.071, indicating substantial error propagation along the label hierarchy.
 \end{abstract}
 \keywords{ESG promise verification, Traditional Chinese, multi-task learning, ensemble learning, cross-validation, class imbalance}
 \maketitle
@@ -108,7 +109,8 @@ To address these issues, we adopt a shared-encoder multi-task Transformer archit
 
 We also compare the shared-encoder model with a factorized task-specific
 formulation, examine post-hoc class-specific tuning, and trace downstream
-evidence-quality errors to the evidence-status decision. The submitted system
+errors through the label hierarchy, from promise status to the three dependent
+tasks and from evidence status to evidence quality. The submitted system
 uses direct probability averaging followed by argmax.
 
 The main contributions are as follows:
@@ -124,9 +126,10 @@ The main contributions are as follows:
     ablation of training data and fold averaging, we show that the ensemble
     gain comes mainly from adding members and averaging folds rather than from
     combining different backbones.
-    \item Through error analysis and a diagnostic oracle, we show that
-    evidence-status errors account for substantial downstream evidence-quality
-    error.
+    \item Through error analysis and diagnostic oracles at each level of the
+    label hierarchy, we show that gate errors account for about half of the
+    evidence-status errors and two thirds of the evidence-quality errors, and
+    that promise-status errors propagate into all three dependent tasks.
 \end{itemize}
 \section{Related Work}
 The ML-ESG shared-task series progressively studied multilingual ESG issue identification, impact-type classification, and impact-duration inference~\cite{chen2023mlesg,chen2023mlesg2,chen2024mlesg3}. In particular, ML-ESG-3 showed that temporal reasoning is substantially more difficult than more clearly defined ESG classification tasks and also reported competitive results from pretrained Transformer models and model ensembles.
@@ -458,8 +461,6 @@ three initialization seeds. SCR: share of test instances whose four labels form
 a permitted combination. The shaded row gives the relative change of the
 factorized model over the projected shared-encoder model.}
 \label{tab:formulation}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \toprule
 Formulation & Overall Macro-F1 & PS & ES & EQ & VT & SCR \\
@@ -611,28 +612,65 @@ N/A ($n=665$) & 181 & 71 & 0 & 413 & 0.621 \\
 \end{tabular}
 \end{table*}
 
-Evidence quality is downstream of evidence status: an instance receives a
-substantive quality label only when evidence is predicted to exist. To measure
-how much evidence-quality error enters through this gate, we run an oracle
-analysis on the submitted system. The predicted evidence status is replaced
-with the gold value when applying the gate, and the quality predictions are
-otherwise unchanged. Instances whose gold evidence status is not \texttt{Yes}
-receive \texttt{N/A}. For the 103 instances whose gold evidence status is
-\texttt{Yes} but for which the system predicted \texttt{N/A}, no quality
-prediction exists; we assign \texttt{Clear}, the majority substantive class in
-the labeled data. Under this rule, evidence-quality Macro-F1 increases from
-0.4617 to 0.5711, a difference of 0.1094. If those 103 instances are left as
-\texttt{N/A}, so that the oracle only removes false-positive gate decisions,
-the difference is 0.0895.
+\subsection{Error Propagation Along the Label Hierarchy}
+\label{sec:propagation}
+The four labels form a hierarchy. Evidence status and verification timeline
+are substantive only when a promise exists, and evidence quality only when
+evidence exists; otherwise the gold label is \texttt{N/A}. The submitted system
+predicts the four tasks independently, so a downstream task can err in two
+ways: at the gate, by predicting \texttt{N/A} where the gold label is
+substantive or the reverse, or in content, by choosing the wrong substantive
+class. Table~\ref{tab:propagation} splits each downstream task's test errors in
+this way and reports an oracle that applies the gold parent label as the gate.
+Instances whose gold parent is not \texttt{Yes} receive \texttt{N/A}; instances
+the gold parent admits but the task predicted as \texttt{N/A} are either left
+as \texttt{N/A}, so that the oracle only removes false substantive
+predictions, or assigned the task's majority substantive class.
 
-The submitted system predicts that evidence exists for 247 test instances
-whose gold label indicates otherwise: 121 have no promise and 126 contain a
-promise without evidence. Recall for the \texttt{No} evidence-status class is
-0.534. Because the oracle uses gold labels, its result is a diagnostic upper
-bound on what correcting the gate alone could contribute, not an improvement
-available to any deployable system. It indicates that evidence-status errors
-are an important source of downstream evidence-quality error.
+\begin{table}[t]
+\centering
+\caption{Gate and content errors of the submitted system on the test set, and
+task Macro-F1 when the gold parent label is applied as the gate. FN: predicted
+\texttt{N/A}, gold substantive. FP: predicted substantive, gold \texttt{N/A}.
+Oracle gains are diagnostic upper bounds.}
+\label{tab:propagation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrccc}
+\toprule
+& \multicolumn{4}{c}{Errors} & & \multicolumn{2}{c}{Oracle gain} \\
+\cmidrule(lr){2-5}\cmidrule(lr){7-8}
+Gate & All & FN & FP & Content & F1 & Leave & Fill \\
+\midrule
+PS $\to$ ES & 395 & 58 & 147 & 190 & 0.714 & $+0.102$ & $+0.132$ \\
+PS $\to$ VT & 688 & 58 & 150 & 480 & 0.648 & $+0.071$ & $+0.090$ \\
+PS $\to$ EQ & 541 & 103 & 252 & 186 & 0.462 & $+0.043$ & -- \\
+ES $\to$ EQ & 541 & 103 & 252 & 186 & 0.462 & $+0.090$ & $+0.109$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gate errors make up about half of the evidence-status errors and two thirds of
+the evidence-quality errors, but under a third of the verification-timeline
+errors, where the \texttt{already}/\texttt{between\ub 2\ub and\ub 5\ub years}
+boundary dominates (Section~\ref{sec:vt_analysis}). For evidence quality, the
+majority-class fill assigns \texttt{Clear} to 103 instances and raises
+Macro-F1 from 0.4617 to 0.5711; leaving them as \texttt{N/A} gives
+0.5511. About half of the leave-as-\texttt{N/A} gain is already obtained from
+the promise gate alone. The submitted system predicts that evidence exists
+for 247 test instances whose gold label indicates otherwise: 121 have no
+promise and 126 contain a promise without evidence. Recall for the \texttt{No}
+evidence-status class is 0.534.
+
+Because the oracle uses gold labels, these gains are diagnostic upper bounds on
+what correcting a gate alone could contribute, not improvements available to
+any deployable system. They show that a large share of downstream error enters
+through the hierarchy, from promise status into all three dependent tasks and
+from evidence status into evidence quality. This is also where the factorized
+model of Section~\ref{sec:formulation} differs: its cascade forces each
+downstream prediction to agree with the predicted parent.
 \subsection{Verification-Timeline Error Analysis}
+\label{sec:vt_analysis}
 Of the 688 verification-timeline errors, 268 occur between \texttt{already}
 and \texttt{between\ub 2\ub and\ub 5\ub years}: 154 in one direction and 114 in the
 other. The rare \texttt{within\ub 2\ub years} class has the lowest per-class F1
@@ -728,11 +766,12 @@ seed. With the number of members held fixed, combining three backbones is not cl
 better than combining three seeds of RoBERTa, and averaging the five fold
 models is the largest single contribution in our ablation. Threshold tuning
 shows no reliable gain: its effect changes direction between
-the two systems examined, and no paired bootstrap interval excludes zero. Finally, as a diagnostic upper bound, correcting the
+the two systems examined, and no paired bootstrap interval excludes zero. Finally, as diagnostic upper bounds, correcting the
 evidence-status gate of the submitted system with gold labels raises
 evidence-quality Macro-F1 by 0.1094, or by 0.0895 when no quality label is
-imputed, indicating that evidence-status errors are an important source of
-downstream error. Based
+imputed, and correcting the promise-status gate raises evidence status by 0.102
+and verification timeline by 0.071. Errors at the upper levels of the label
+hierarchy are an important source of downstream error. Based
 on these results, the submitted system uses the untuned cross-validation
 ensemble.
 \bibliographystyle{ACM-Reference-Format}
