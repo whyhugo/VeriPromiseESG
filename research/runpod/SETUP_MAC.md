@@ -87,23 +87,43 @@ bash research/runpod/watch_pull.sh <IP> <PORT> rev_s42   # 第一批的版面，
 fold 接續。結果都在 `experiments/rev_s<seed>/`。每個 test 機率檔存好後，checkpoint
 就會刪掉，以節省磁碟。
 
-## 6. 第二批（`run_batch2.sh`）
+## 6. 第二批（`run_batch2.sh`）：跑完自己上傳、自己關，Mac 不必開著
 
 五個 pod 各跑一個編號（內容見腳本開頭的註解；REVISION_PLAN.md §9）。fold 一樣固定用 42。
 
-```bash
-pip install -q "transformers>=4.30" scikit-learn pandas
-bash research/runpod/run_batch2.sh 1 --smoke     # 先確認整條流程能跑完
-tmux new -d -s run "bash research/runpod/run_batch2.sh 1 --stop-after 2 2>&1 | tee -a experiments/run_b2_p1.log; echo EXIT \${PIPESTATUS[0]} >> experiments/run_b2_p1.log"
-```
-
-Mac 上的監看改用名稱：
+**HF token（每批 pod 做一次）**：在 HF 的 Settings → Access Tokens 建一個對
+`whyhugo/VeriPromiseESG-ntcir19`（dataset repo）有 write 權限的 token，然後在 Mac 上：
 
 ```bash
-bash research/runpod/watch_pull.sh <IP> <PORT> b2_p1
+bash research/runpod/push_hf_token.sh <IP1>:<PORT1> <IP2>:<PORT2> ...
 ```
 
-結果在 `experiments/b2_p<編號>/`，各 run 的報告在其中的 `reports/`。
+token 只寫進每個 pod 的 container disk（`/root/.cache/huggingface/token`），pod terminate
+就消失；不寫在 Mac，也不寫在可能是 network volume 的 `/workspace`。
+
+**開跑**：
+
+```bash
+bash research/runpod/run_batch2.sh 1 --smoke     # 冒煙測試，含一次上傳與驗證，pod 不會被關
+tmux new -d -s run "bash research/runpod/run_batch2.sh 1 2>&1 | tee -a experiments/run_b2_p1.log; echo EXIT \${PIPESTATUS[0]} >> experiments/run_b2_p1.log"
+```
+
+**結束時**：
+- 成功：`hf_upload.py` 把 `experiments/b2_p<n>/` 和 log 打包成 `runs/b2_p<n>.tar.gz` 上傳，
+  再下載回來比對 SHA-256，一致才 `runpodctl remove pod`。
+- 失敗（訓練或上傳）：0.25 小時後自動 stop（`--stop-after` 可改）。stop 後只收磁碟費，結果
+  還在 `/workspace`；要它不 stop，就建立 `experiments/KEEP_ALIVE`。
+
+**拿回結果**（任何時候，在 Mac 上）：
+
+```bash
+bash research/runpod/pull_from_hf.sh
+```
+
+下載、比對校驗碼、解到 `experiments/b2_p<n>/`。還沒上傳的會顯示「not on the Hub yet」。
+
+**之後要到 console 確認**：沒有殘留的 pod（失敗而 stop 的）；network volume 不會跟著 pod
+刪除，不再需要時要手動刪。
 
 ## 7. 用完
 

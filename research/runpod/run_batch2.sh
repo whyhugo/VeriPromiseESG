@@ -18,12 +18,21 @@
 #
 # Steps write .done markers and scripts 13 and 14 resume from the last
 # finished fold, so rerunning the same command after a crash continues.
-# --stop-after works as in run_seed.sh.
+#
+# When the script ends, nobody needs to be watching:
+#   success  hf_upload.py packs experiments/<name>/ and the log, uploads them
+#            to the Hugging Face dataset repo, downloads them back and checks
+#            the SHA-256; only then does the pod terminate itself.
+#   failure  (of the runs or of the upload) the pod stops itself after
+#            --stop-after hours (default 0.25). Stopped, /workspace is kept and
+#            only disk is billed. experiments/KEEP_ALIVE cancels the stop.
+# With --smoke the upload is tested too, but the pod is neither stopped nor
+# terminated.
 #
 # usage: bash research/runpod/run_batch2.sh <pod 1-5> [--smoke] [--stop-after <hours>]
 set -euo pipefail
 POD=$1; shift
-SMOKE=0; STOP_AFTER=""
+SMOKE=0; STOP_AFTER=0.25
 while [ $# -gt 0 ]; do
   case $1 in
     --smoke) SMOKE=1 ;;
@@ -33,29 +42,47 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-schedule_stop() {
-  [ -n "$STOP_AFTER" ] || return 0
-  echo "== pod stops in ${STOP_AFTER}h unless experiments/KEEP_ALIVE exists"
-  nohup bash -c "sleep \$(( $STOP_AFTER * 3600 ))
+pod_env() {
+  export $(tr '\0' '\n' < /proc/1/environ | grep -E '^RUNPOD_(POD_ID|API_KEY)=' | xargs)
+}
+
+finish() {
+  local rc=$?
+  set +e
+  echo "== script exit code $rc $(date '+%F %T')"
+  if [ "$rc" = 0 ] && $PY research/runpod/hf_upload.py "$NAME"; then
+    if [ "$SMOKE" = 1 ]; then echo "== smoke: upload verified; pod left running"; return; fi
+    echo "== results on the Hub; terminating pod"
+    pod_env; runpodctl remove pod "$RUNPOD_POD_ID"
+    return
+  fi
+  [ "$SMOKE" = 1 ] && { echo "== smoke FAILED; pod left running"; return; }
+  local secs; secs=$(awk "BEGIN{print int($STOP_AFTER * 3600)}")
+  echo "== FAILED (exit $rc or upload); pod stops in ${STOP_AFTER}h unless experiments/KEEP_ALIVE exists"
+  nohup bash -c "sleep $secs
     [ -f '$PWD/experiments/KEEP_ALIVE' ] && exit 0
     export \$(tr '\0' '\n' < /proc/1/environ | grep -E '^RUNPOD_(POD_ID|API_KEY)=' | xargs)
     runpodctl stop pod \$RUNPOD_POD_ID" > /dev/null 2>&1 &
 }
 
 cd "$(dirname "$0")/../.."
-trap schedule_stop EXIT
 export HF_HOME=${HF_HOME:-/workspace/hf}
-PY=${PY:-python3}
+# The write token lives on the container disk, which is deleted with the pod,
+# not under HF_HOME on /workspace, which may be a network volume that outlives it.
+export HF_TOKEN_PATH=${HF_TOKEN_PATH:-/root/.cache/huggingface/token}
+PY=${PY:-/workspace/venv/bin/python}
 ROB=hfl/chinese-roberta-wwm-ext-large
 MAC=hfl/chinese-macbert-large
 DEB=IDEA-CCNL/Erlangshen-DeBERTa-v2-320M-Chinese
 
 if [ "$SMOKE" = 1 ]; then
-  OUT=experiments/smoke_b2_p$POD; EP=1; LIM=(--limit 300)
+  NAME=smoke_b2_p$POD; EP=1; LIM=(--limit 300)
 else
-  OUT=experiments/b2_p$POD; EP=15; LIM=()
+  NAME=b2_p$POD; EP=15; LIM=()
 fi
+OUT=experiments/$NAME
 mkdir -p "$OUT/reports"
+trap finish EXIT
 
 step() {  # step <name> <command...>
   local name=$1; shift
