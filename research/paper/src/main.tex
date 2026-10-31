@@ -616,12 +616,13 @@ Table~\ref{tab:eq_confusion} gives the test-set confusion matrix for the
 submitted system. Recall for \texttt{Not Clear} is 0.323; its 153 errors are
 assigned to \texttt{Clear} (105) or \texttt{N/A} (48). The system does not
 predict \texttt{Misleading} for any test instance.
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \caption{Test-set confusion matrix for \texttt{evidence\ub quality}. Rows are
 gold labels.}
 \label{tab:eq_confusion}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrr}
 \toprule
 & \multicolumn{4}{c}{Predicted} & \\
@@ -634,7 +635,7 @@ Misleading ($n=3$) & 2 & 1 & 0 & 0 & 0.000 \\
 N/A ($n=665$) & 181 & 71 & 0 & 413 & 0.621 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \subsection{Error Propagation Along the Label Hierarchy}
 \label{sec:propagation}
@@ -712,23 +713,24 @@ fitted to, so it is an optimistic in-sample estimate. Table~\ref{tab:tuning_delt
 reports the corresponding test-set differences with paired bootstrap
 intervals.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \caption{Differences in overall Macro-F1 on the official test set. Intervals are
 2{,}000 paired bootstrap resamples of the 2{,}000 test instances; all systems
 predict the same instances, so each comparison is paired.}
 \label{tab:tuning_deltas}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcc}
 \toprule
 Comparison & $\Delta$ Macro-F1 & 95\% CI \\
 \midrule
-Threshold tuning, three-backbone  & $+0.0028$ & $[-0.0051, +0.0117]$ \\
-Threshold tuning, RoBERTa only    & $-0.0115$ & $[-0.0237, +0.0011]$ \\
-Three backbones over RoBERTa only & $+0.0083$ & $[-0.0014, +0.0180]$ \\
+Tuning, three backbones & $+0.0028$ & $[-0.0051, +0.0117]$ \\
+Tuning, RoBERTa only & $-0.0115$ & $[-0.0237, +0.0011]$ \\
+Three backbones vs.\ RoBERTa & $+0.0083$ & $[-0.0014, +0.0180]$ \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 For the three-backbone ensemble, tuning raises overall Macro-F1 from 0.6600
 to 0.6628 but reduces Micro-F1 by 0.0078, weighted F1 by 0.0047, and joint
