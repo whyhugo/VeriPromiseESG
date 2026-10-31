@@ -98,3 +98,41 @@ Per-task test probabilities of the Dsub runs (seed 42) averaged over backbones, 
 | submitted 3-backbone − submitted RoBERTa | +0.0083 | [-0.0017, +0.0176] | +0.0091 | +0.0142 | +0.0097 | +0.0001 |
 | Dsub RoBERTa − submitted RoBERTa | -0.0004 | [-0.0138, +0.0117] | -0.0030 | -0.0087 | -0.0059 | +0.0161 |
 
+## 4. Further checks
+
+### 4a. Submitted recipe's shared encoder, projected
+
+| system | overall | PS | ES | EQ | VT | exact | SCR |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| C | 0.6514 ± 0.0012 | 0.8067 ± 0.0021 | 0.6982 ± 0.0056 | 0.4602 ± 0.0029 | 0.6406 ± 0.0030 | 0.4985 ± 0.0066 | 95.2% |
+| C proj | 0.6492 ± 0.0020 | 0.8067 ± 0.0021 | 0.6986 ± 0.0046 | 0.4516 ± 0.0081 | 0.6400 ± 0.0028 | 0.5135 ± 0.0020 | 100.0% |
+| Dsub roberta | 0.6501 ± 0.0057 | 0.8077 ± 0.0095 | 0.6936 ± 0.0051 | 0.4389 ± 0.0065 | 0.6602 ± 0.0074 | 0.5265 ± 0.0062 | 100.0% |
+
+| comparison | Δ overall | 95% CI | ΔPS | ΔES | ΔEQ | ΔVT |
+|---|---:|---:|---:|---:|---:|---:|
+| C proj − C | -0.0022 | [-0.0042, -0.0000] | +0.0000 | +0.0004 | -0.0086 | -0.0006 |
+| Dsub − C proj | +0.0009 | [-0.0074, +0.0088] | +0.0009 | -0.0050 | -0.0127 | +0.0203 |
+
+### 4b. Gold-parent oracle on the factorized cascade
+
+The cascade decodes downstream fields from the predicted parent, so replacing the parent with its gold label measures propagation directly. PS: gold promise status; ES: gold promise and evidence status. Gains in task Macro-F1, mean over seeds.
+
+| model | seeds | PS gold: ΔES | PS gold: ΔVT | PS gold: ΔEQ | ES gold: ΔEQ |
+|---|---|---:|---:|---:|---:|
+| D (common schedule) | 42 13 77 101 202 | +0.1376 | +0.0970 | +0.0563 | +0.1666 |
+| Dsub RoBERTa (submitted recipe) | 42 13 77 | +0.1402 | +0.0977 | +0.0582 | +0.1687 |
+
+### 4c. Submitted system: do false substantive downstream predictions coincide with a promise-status error?
+
+- ES: 147 false substantive, of which 143 with promise predicted Yes (97%); 58 false N/A, of which 52 with promise predicted No (90%).
+- VT: 150 false substantive, of which 143 with promise predicted Yes (95%); 58 false N/A, of which 51 with promise predicted No (88%).
+- EQ: 252 false substantive, of which 236 with evidence predicted Yes (94%).
+
+### 4d. Threshold tuning (Table 10), same bootstrap as above
+
+| comparison | Δ overall | 95% CI | ΔPS | ΔES | ΔEQ | ΔVT |
+|---|---:|---:|---:|---:|---:|---:|
+| tuning, three backbones | +0.0028 | [-0.0046, +0.0113] | +0.0022 | -0.0004 | +0.0025 | +0.0069 |
+| tuning, RoBERTa only | -0.0115 | [-0.0238, +0.0009] | +0.0011 | -0.0021 | -0.0297 | -0.0154 |
+| three backbones − RoBERTa | +0.0083 | [-0.0017, +0.0176] | +0.0091 | +0.0142 | +0.0097 | +0.0001 |
+

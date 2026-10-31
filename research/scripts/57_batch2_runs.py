@@ -16,6 +16,14 @@ writes research/output/batch2_runs.md and batch2_runs.json:
      MacBERT and DeBERTa, seed 42, then the cascade) against the submitted
      three-backbone ensemble.
 
+  4  Further checks for the paper: the submitted recipe's shared encoder C
+     projected onto permitted combinations; the gold-parent oracle on the
+     factorized cascade, where upstream predictions really decide downstream
+     ones; how often the submitted system's false substantive downstream
+     predictions coincide with a promise-status error; and the Table 10
+     threshold-tuning comparisons, so every interval in the paper comes from
+     one bootstrap implementation.
+
 Scoring, bootstrap and decoding are those of script 56, imported from it.
 
     uv run --no-project --with numpy --with torch python research/scripts/57_batch2_runs.py
@@ -74,6 +82,48 @@ def cascade_decode(ids, p):
                    "evidence_quality": (lab["evidence_quality"]
                                         if lab["evidence_status"] == "Yes" else "N/A")}
         out[rid] = row
+    return out
+
+
+def project(ids, labels, avg):
+    """Script 14's projection, for probabilities with any label order."""
+    out = {}
+    for n, rid in enumerate(ids):
+        p = {f: avg[f][n] for f in FIELDS}
+        row = {f: labels[f][int(p[f].argmax())] for f in FIELDS}
+
+        def best_non_na(f):
+            return next(labels[f][o] for o in np.argsort(-p[f]) if labels[f][o] != "N/A")
+        if row["promise_status"] == "No":
+            row.update({f: "N/A" for f in FIELDS[1:]})
+        else:
+            if row["verification_timeline"] == "N/A":
+                row["verification_timeline"] = best_non_na("verification_timeline")
+            if row["evidence_status"] == "N/A":
+                row["evidence_status"] = "Yes"
+        if row["evidence_status"] != "Yes":
+            row["evidence_quality"] = "N/A"
+        elif row["evidence_quality"] == "N/A":
+            row["evidence_quality"] = best_non_na("evidence_quality")
+        out[rid] = row
+    return out
+
+
+def cascade_oracle(ids, p, gold, level):
+    """The cascade with gold upstream labels: level "PS" replaces the promise
+    decision, level "ES" replaces promise and evidence decisions."""
+    out = {}
+    for n, rid in enumerate(ids):
+        lab = {f: CASCADE[f][int(p[f][n].argmax())] for f in FIELDS}
+        ps = gold[rid]["promise_status"]
+        if ps == "No":
+            out[rid] = {"promise_status": "No", "evidence_status": "N/A",
+                        "evidence_quality": "N/A", "verification_timeline": "N/A"}
+            continue
+        es = gold[rid]["evidence_status"] if level == "ES" else lab["evidence_status"]
+        out[rid] = {"promise_status": "Yes", "evidence_status": es,
+                    "verification_timeline": lab["verification_timeline"],
+                    "evidence_quality": lab["evidence_quality"] if es == "Yes" else "N/A"}
     return out
 
 
@@ -260,6 +310,90 @@ def main():
          "submitted RoBERTa", [0], None),
         ("Dsub RoBERTa − submitted RoBERTa", "Dsub roberta", "submitted RoBERTa",
          [42], [0]),
+    ])
+
+    # ------------------------------------------------ 4 further checks
+    A("## 4. Further checks")
+    A("")
+    A("### 4a. Submitted recipe's shared encoder, projected")
+    A("")
+    for s in SEEDS3:
+        _, _, members = rev.ckpt_probs(os.path.join(EXP, "rev_s%d" % s, "C_test_probs.pt"))
+        avg_c = {f: np.mean([m[f] for m in members], axis=0) for f in FIELDS}
+        sys_[("C proj", s)] = project(te_ids, labels, avg_c)
+        enc[("C proj", s)] = S.enc(sys_[("C proj", s)])
+        sc[("C proj", s)] = S.scores(enc[("C proj", s)])
+        bt[("C proj", s)] = S.boot(enc[("C proj", s)])
+    table(["C", "C proj", "Dsub roberta"], SEEDS3)
+    R["c_proj"] = delta_table([
+        ("C proj − C", "C proj", "C", SEEDS3, None),
+        ("Dsub − C proj", "Dsub roberta", "C proj", SEEDS3, None),
+    ])
+
+    A("### 4b. Gold-parent oracle on the factorized cascade")
+    A("")
+    A("The cascade decodes downstream fields from the predicted parent, so "
+      "replacing the parent with its gold label measures propagation directly. "
+      "PS: gold promise status; ES: gold promise and evidence status. Gains in "
+      "task Macro-F1, mean over seeds.")
+    A("")
+    A(rev.row("model", ["seeds", "PS gold: ΔES", "PS gold: ΔVT", "PS gold: ΔEQ",
+                        "ES gold: ΔEQ"]))
+    A("|---|---|---:|---:|---:|---:|")
+    R["cascade_oracle"] = {}
+    for name, keyf, seeds in [("D (common schedule)", lambda s: "D_s%d" % s, SEEDS5),
+                              ("Dsub RoBERTa (submitted recipe)",
+                               lambda s: "Dsub_roberta_s%d" % s, SEEDS3)]:
+        g = {"ES": [], "VT": [], "EQ": [], "EQ2": []}
+        for s in seeds:
+            te, p, _ = cascade_probs(find("dedicated_heads_probs_%s.npz" % keyf(s)))
+            base = S.scores(S.enc(cascade_decode(te, p)))
+            o1 = S.scores(S.enc(cascade_oracle(te, p, gold, "PS")))
+            o2 = S.scores(S.enc(cascade_oracle(te, p, gold, "ES")))
+            g["ES"].append(o1["ES"] - base["ES"])
+            g["VT"].append(o1["VT"] - base["VT"])
+            g["EQ"].append(o1["EQ"] - base["EQ"])
+            g["EQ2"].append(o2["EQ"] - base["EQ"])
+        A(rev.row(name, [" ".join(map(str, seeds))]
+                  + ["%+.4f" % np.mean(g[k]) for k in ["ES", "VT", "EQ", "EQ2"]]))
+        R["cascade_oracle"][name] = {k: float(np.mean(v)) for k, v in g.items()}
+    A("")
+
+    A("### 4c. Submitted system: do false substantive downstream predictions "
+      "coincide with a promise-status error?")
+    A("")
+    sub = sys_[("submitted 3-backbone", 0)]
+    R["coincide"] = {}
+    for f in ["evidence_status", "verification_timeline"]:
+        fs = [i for i in ids if gold[i][f] == "N/A" and sub[i][f] != "N/A"]
+        both = sum(sub[i]["promise_status"] == "Yes" for i in fs)
+        fn = [i for i in ids if gold[i][f] != "N/A" and sub[i][f] == "N/A"]
+        both_n = sum(sub[i]["promise_status"] == "No" for i in fn)
+        A("- %s: %d false substantive, of which %d with promise predicted Yes "
+          "(%.0f%%); %d false N/A, of which %d with promise predicted No (%.0f%%)."
+          % (SHORT[f], len(fs), both, 100 * both / len(fs), len(fn), both_n,
+             100 * both_n / max(1, len(fn))))
+        R["coincide"][SHORT[f]] = [len(fs), both, len(fn), both_n]
+    f = "evidence_quality"
+    fs = [i for i in ids if gold[i][f] == "N/A" and sub[i][f] != "N/A"]
+    both = sum(sub[i]["evidence_status"] == "Yes" for i in fs)
+    A("- EQ: %d false substantive, of which %d with evidence predicted Yes (%.0f%%)."
+      % (len(fs), both, 100 * both / len(fs)))
+    R["coincide"]["EQ"] = [len(fs), both]
+    A("")
+
+    A("### 4d. Threshold tuning (Table 10), same bootstrap as above")
+    A("")
+    for k, fn_ in [("submitted 3-backbone tuned", "ens_3way_tuned.csv"),
+                   ("submitted RoBERTa tuned", "roberta_large_cv5_ensemble_tuned.csv")]:
+        sys_[(k, 0)] = rev.load_csv(os.path.join(SUBS, fn_))
+        enc[(k, 0)] = S.enc(sys_[(k, 0)])
+        sc[(k, 0)] = S.scores(enc[(k, 0)])
+        bt[(k, 0)] = S.boot(enc[(k, 0)])
+    R["tuning"] = delta_table([
+        ("tuning, three backbones", "submitted 3-backbone tuned", "submitted 3-backbone", [0], None),
+        ("tuning, RoBERTa only", "submitted RoBERTa tuned", "submitted RoBERTa", [0], None),
+        ("three backbones − RoBERTa", "submitted 3-backbone", "submitted RoBERTa", [0], None),
     ])
 
     os.makedirs(OUT, exist_ok=True)
