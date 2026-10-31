@@ -52,6 +52,7 @@ research/
 | 20 | 訓練 epoch 數對各任務的影響 | `training_budget_curve.md` | —（修稿關鍵，見 `paper/REVISION_PLAN.md`） |
 | 55 | 修稿用：重算 Table 3、6、7 與 §6.4 oracle（raw 與 tuned 兩版），純 Python | `camera_ready_checks.md` | Table 3、6、7，§6.4 |
 | 56 | 修稿用：三個 seed 的 J／D／Jw／C／A1／A3 結果、同成員數 ensemble、ablation、OOF 互補性與 bootstrap（需 numpy、torch） | `revision_runs.{md,json}` | Table 5、新的 ensemble 與 ablation 表，§5、§6.2 |
+| 57 | 修稿第二批：五個 seed 的 J／F3／D、投稿配方下 Dsub 對 C、三 backbone Dsub（需 numpy、torch；匯入腳本 56 的計分） | `batch2_runs.{md,json}` | Table 5、§6.3 |
 
 ### B 線：ML-Promise 比較
 

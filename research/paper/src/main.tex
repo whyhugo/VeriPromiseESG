@@ -74,12 +74,15 @@ DeBERTa-v2, then average the probabilities from the resulting 15 checkpoints.
 
 The submitted ensemble achieves an overall Macro-F1, the unweighted mean of
 the four task-level Macro-F1 scores, of 0.6600 on the official test set,
-compared with 0.5234 for the retrieval-augmented LLM reference baseline. Over
-three initialization seeds with a common training schedule, a factorized
-formulation with separate task-specific encoders and hierarchical conditioning
-exceeds a shared-encoder model whose outputs are projected onto the permitted
-label combinations by 0.0094 overall Macro-F1, mostly through
-verification-timeline prediction. With 15 checkpoints on each side, the
+compared with 0.5234 for the retrieval-augmented LLM reference baseline. Under a
+common low-learning-rate schedule, a factorized formulation with separate
+task-specific encoders and hierarchical conditioning exceeds a shared-encoder
+model whose outputs are projected onto the permitted label combinations by
+0.0099 overall Macro-F1 over five seeds, mostly through verification-timeline
+prediction; the separate encoders account for all of this gain. Under the
+submitted training recipe the advantage disappears ($-0.0013$), although the
+factorized model remains fully hierarchy-consistent and raises joint exact
+match. With 15 checkpoints on each side, the
 three-backbone ensemble and a three-seed RoBERTa ensemble differ by only
 0.0010, and averaging the five fold models contributes more than any other
 component we ablate. Post-hoc threshold tuning shows no reliable test-set gain.
@@ -118,10 +121,11 @@ The main contributions are as follows:
     \item We develop a supervised multi-task ensemble that combines 15
     cross-validation checkpoints from three Chinese pretrained encoders and
     achieves 0.6600 overall Macro-F1 on the official test set.
-    \item Over three seeds, we compare a factorized task-specific formulation
-    against the shared-encoder model under a common schedule. The factorized
-    model is ahead by 0.0094 overall Macro-F1, mostly in
-    verification-timeline prediction.
+    \item We decompose the gain of a factorized task-specific formulation over
+    the shared-encoder model into separate encoders and conditional training,
+    and show that it depends on the training recipe: 0.0099 overall Macro-F1
+    over five seeds under a common schedule, all from the separate encoders,
+    and none under the submitted recipe.
     \item With the number of ensemble members held fixed, and with an
     ablation of training data and fold averaging, we show that the ensemble
     gain comes mainly from adding members and averaging folds rather than from
@@ -174,6 +178,7 @@ Verification timeline & already \\
 \end{tabular}
 \end{table}
 \section{Method}
+\label{sec:method}
 Figure~\ref{fig:architecture} shows the system at its two levels: a single
 multi-task model, and the cross-validated ensemble built around it.
 
@@ -408,7 +413,7 @@ the three models suggests that the ordering is not specific to one encoder.
 \label{sec:formulation}
 The annotation scheme permits only some combinations of the four labels; for
 example, an instance without a promise has \texttt{N/A} for the other three
-fields. We compare two ways of producing hierarchy-consistent outputs. The
+fields. We compare three ways of producing hierarchy-consistent outputs. The
 \emph{shared-encoder} model is the architecture of
 Figure~\ref{fig:architecture}(a): one encoder with four heads, each predicting
 its full label set including \texttt{N/A}. Its four independent predictions
@@ -418,71 +423,90 @@ predicted \texttt{N/A} evidence status becomes \texttt{Yes}, and a predicted
 \texttt{N/A} timeline, or quality where evidence exists, is replaced by its
 highest-probability non-\texttt{N/A} label. As in the submitted system, the
 four task losses are summed without weighting.
-The \emph{factorized} model trains a separate encoder for each task, using
-only the instances to which the task applies: evidence status and verification
+The \emph{separate-encoder} model trains one encoder per task on all instances
+over the same full label sets, and is projected in the same way.
+The \emph{factorized} model also trains one encoder per task, but each on only
+the instances to which the task applies: evidence status and verification
 timeline on instances with a promise, and evidence quality on instances with
 evidence. At inference it predicts the four fields in hierarchical order,
-conditioning on its own upstream predictions.
+conditioning on its own upstream predictions. Moving from the shared to the
+separate encoders isolates the encoders; moving from the separate encoders to
+the factorized model isolates conditional training with cascaded decoding.
 
-Both use the pretrained RoBERTa encoder, five-fold cross-validation with fold
-seed 42, and one common schedule: 15 epochs, a one-cycle learning rate peaking
-at $1\times10^{-5}$, and the final-epoch model of each fold, with no
-checkpoint selection. This schedule differs from the submitted recipe, so the
-absolute scores are not comparable with Table~\ref{tab:test_results}. Each
-formulation is trained with initialization seeds 42, 13, and 77, and test
-predictions average the five fold models.
-
-Table~\ref{tab:formulation} reports the mean and standard deviation over the
-three seeds. The factorized model exceeds the projected shared-encoder model
-by 0.0094 overall Macro-F1. The 95\% paired bootstrap interval of this
-seed-averaged difference, $[+0.0006, +0.0183]$, covers test-set sampling only.
-Per seed, the differences are $+0.0006$, $+0.0144$, and $+0.0134$, so the
-advantage is small and not uniform across seeds. Verification timeline
-contributes the largest per-task change, $+0.0264$, and promise status
-$+0.0111$. Evidence quality decreases by 0.0054.
-
-Projecting the shared-encoder outputs costs 0.0025 overall Macro-F1 relative to
-independent argmax, which is consistent with 93.3\% of the test instances. We also
-trained the shared-encoder model with task losses weighted by the competition
-field weights, for seed 42 only. Compared with unweighted losses, its overall
-Macro-F1 changes by $-0.0014$ ($[-0.0097, +0.0076]$), and verification
-timeline decreases by 0.0118. In a shorter preliminary run of this comparison
-(four epochs, one seed, a different fold seed, and weighted losses for the
-shared encoder), the gap was 0.0269, most of it in
-verification timeline. The 15-epoch schedule raises the shared-encoder model
-more than the factorized one, so the size of the gap depends strongly on the
-training budget.
+All three use the pretrained RoBERTa encoder, five-fold cross-validation with
+fold seed 42, and test predictions averaged over the five fold models. We
+train them first under one common schedule: 15 epochs, a one-cycle learning
+rate peaking at $1\times10^{-5}$, and the final-epoch model of each fold, with
+initialization seeds 42, 13, 77, 101, and 202. We then train the factorized
+model under the submitted recipe of Section~\ref{sec:method}: the same pooled
+classification head, learning rate $4\times10^{-5}$ with linear warmup,
+gradient clipping, FP16, and, for each task and fold, the epoch with the best
+held-out Macro-F1. It is compared with the submitted recipe's shared-encoder
+model, retrained with seeds 42, 13, and 77 (Section~\ref{sec:cv}).
 
 \begin{table*}[t]
 \centering
-\caption{Shared-encoder model against the factorized model, with the same
-pretrained encoder, fold seed, and schedule. Mean $\pm$ standard deviation over
-three initialization seeds. SCR: share of test instances whose four labels form
-a permitted combination. The shaded row gives the relative change of the
-factorized model over the projected shared-encoder model.}
+\caption{Shared-encoder, separate-encoder, and factorized models with the same
+pretrained encoder and fold seed. Overall Macro-F1 is the mean $\pm$ standard
+deviation over initialization seeds; the other columns are means. Exact: joint
+exact match. SCR: share of test instances whose four labels form a permitted
+combination.}
 \label{tab:formulation}
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccccc}
 \toprule
-Formulation & Overall Macro-F1 & PS & ES & EQ & VT & SCR \\
+Formulation & Overall Macro-F1 & PS & ES & EQ & VT & Exact & SCR \\
 \midrule
-Shared encoder, argmax & $0.6438 \pm 0.0011$ & $0.8037 \pm 0.0007$ & $0.6948 \pm 0.0079$ & $\mathbf{0.4507} \pm 0.0032$ & $0.6262 \pm 0.0114$ & 93.3\% \\
-Shared encoder, projected & $0.6414 \pm 0.0018$ & $0.8037 \pm 0.0007$ & $0.6929 \pm 0.0040$ & $0.4449 \pm 0.0056$ & $0.6239 \pm 0.0123$ & 100\% \\
-Factorized & $\mathbf{0.6508} \pm 0.0074$ & $\mathbf{0.8148} \pm 0.0084$ & $\mathbf{0.6987} \pm 0.0036$ & $0.4395 \pm 0.0015$ & $\mathbf{0.6503} \pm 0.0169$ & 100\% \\
+\multicolumn{8}{l}{\emph{Common schedule, five seeds}} \\
+Shared encoder, argmax & $0.6424 \pm 0.0022$ & 0.8030 & 0.6953 & \textbf{0.4503} & 0.6209 & 0.4808 & 93.7\% \\
+Shared encoder, projected & $0.6402 \pm 0.0021$ & 0.8030 & 0.6931 & 0.4460 & 0.6187 & 0.5001 & 100\% \\
+Separate encoders, argmax & $0.6496 \pm 0.0025$ & 0.8114 & 0.6903 & 0.4430 & \textbf{0.6535} & 0.4660 & 84.9\% \\
+Separate encoders, projected & $\mathbf{0.6503} \pm 0.0045$ & 0.8114 & \textbf{0.6976} & 0.4417 & 0.6506 & 0.5202 & 100\% \\
+Factorized & $0.6502 \pm 0.0054$ & \textbf{0.8124} & 0.6968 & 0.4422 & 0.6493 & \textbf{0.5261} & 100\% \\
 \midrule
-\rowcolor{gainrow}
-\emph{factorized vs.\ projected} & \dgain{1.5} & \dgain{1.4} & \dgain{0.8} & \dloss{1.2} & \dgain{\textbf{4.2}} & \\
+\multicolumn{8}{l}{\emph{Submitted recipe, three seeds}} \\
+Shared encoder, argmax & $\mathbf{0.6514} \pm 0.0012$ & 0.8067 & \textbf{0.6982} & \textbf{0.4602} & 0.6406 & 0.4985 & 95.2\% \\
+Factorized & $0.6501 \pm 0.0057$ & \textbf{0.8077} & 0.6936 & 0.4389 & \textbf{0.6602} & \textbf{0.5265} & 100\% \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The two models differ in three respects at once: one shared encoder against
-four separate encoders, training on all instances against training on the
-applicable subset, and, for evidence quality, the label set, since the
-factorized quality model is a two-way \texttt{Clear}/\texttt{Not Clear}
-classifier and never predicts \texttt{Misleading}. The comparison measures
-their combined effect and does not isolate any one of them. The submitted
-ensemble uses four independent heads and produces hierarchy-consistent outputs
-for 94.2\% of the test instances.
+Table~\ref{tab:formulation} gives the results. Under the common schedule, the
+factorized model exceeds the projected shared-encoder model by 0.0099 overall
+Macro-F1 (95\% paired bootstrap interval $[+0.0019, +0.0183]$, covering
+test-set sampling only). The difference is positive for all five seeds,
+ranging from $+0.0006$ to $+0.0144$, and comes mostly from verification
+timeline ($+0.0306$) and promise status ($+0.0094$). Separate encoders account
+for all of it: they exceed the shared encoder by 0.0101 ($[+0.0021, +0.0183]$),
+and conditional training with cascaded decoding changes the score by $-0.0002$
+($[-0.0052, +0.0050]$).
+
+Under the submitted recipe the advantage disappears. The factorized model
+trails the shared-encoder model by 0.0013 ($[-0.0094, +0.0067]$), with
+per-seed differences of $-0.0015$, $+0.0040$, and $-0.0065$. The recipe raises
+the shared-encoder model by 0.0101 over its projected common-schedule
+counterpart, mostly in evidence quality and verification timeline, but leaves
+the factorized model unchanged ($-0.0007$). The factorized model still predicts
+verification timeline better ($+0.0196$) and evidence quality worse
+($-0.0213$), and its outputs are consistent by construction, which raises joint
+exact match from 0.4985 to 0.5265. Averaging the per-task probabilities of
+factorized models trained with RoBERTa, MacBERT, and DeBERTa (seed 42) gives
+0.6555, against 0.6600 for the submitted ensemble ($-0.0045$,
+$[-0.0161, +0.0073]$).
+
+Projecting the shared-encoder outputs costs 0.0022 overall Macro-F1 relative
+to independent argmax. We also trained the shared-encoder model with task
+losses weighted by the competition field weights, for seed 42 only; its
+overall Macro-F1 changes by $-0.0014$ ($[-0.0097, +0.0076]$). In a shorter
+preliminary run of this comparison (four epochs, one seed, a different fold
+seed, and weighted losses for the shared encoder), the gap was 0.0269. The
+advantage of the factorized formulation therefore depends on the training
+recipe: it is largest after four epochs, smaller under the common schedule,
+and absent under the submitted recipe, which differs in learning rate,
+classification head, and checkpoint selection. Where it exists, it comes from
+the separate encoders rather than from conditioning on the hierarchy. The factorized evidence-quality model is a
+two-way \texttt{Clear}/\texttt{Not Clear} classifier and never predicts
+\texttt{Misleading}. The submitted ensemble produces hierarchy-consistent
+outputs for 96.0\% of the test instances.
 
 \subsection{Ensemble Composition and Ablation}
 \label{sec:ablation}
@@ -740,15 +764,17 @@ sophisticated ensemble weighting or multi-label-aware data splitting may
 further improve robustness. However, weighting fitted on out-of-fold
 predictions would require an additional validation-based selection step.
 
-Fifth, the formulation comparison in Section~\ref{sec:formulation} uses three
-seeds and a schedule that differs from the submitted recipe, and its result
-varies by seed. It measures the combined effect of separate encoders,
-conditional training, and the reduced quality label set; it does not compare
-against a classifier over joint label combinations.
+Fifth, the formulation comparison in Section~\ref{sec:formulation} uses five
+seeds under the common schedule but three under the submitted recipe, and
+only seed 42 for the factorized MacBERT and DeBERTa models. Under the
+submitted recipe the factorized model selects an epoch per task, whereas the
+shared encoder selects one epoch for all four tasks. The factorized quality
+model also uses a reduced label set, and we do not compare against a
+classifier over joint label combinations.
 
 Finally, the bootstrap intervals in this paper quantify uncertainty arising
 from the choice of test instances. They do not cover uncertainty from the
-choice of seeds, of which there are three at most, and the threshold-tuning
+choice of seeds, of which there are five at most, and the threshold-tuning
 result rests on two systems. That tuning reverses sign between them shows the effect is not stable
 at this scale; it does not establish its size in general.
 \section{Conclusion}
@@ -759,10 +785,13 @@ RoBERTa, MacBERT, and DeBERTa. It achieves 0.6600 overall Macro-F1 on the
 official test set, compared with 0.5234 for the retrieval-augmented reference
 baseline, and improves all four subtasks.
 
-Over three seeds, the factorized formulation exceeds the shared-encoder model
-with projected outputs by 0.0094, mainly through verification-timeline
-prediction; the gap is smaller than in a shorter preliminary run and varies by
-seed. With the number of members held fixed, combining three backbones is not clearly
+Under a common low-learning-rate schedule, the factorized formulation exceeds
+the shared-encoder model with projected outputs by 0.0099 over five seeds,
+mainly through verification-timeline prediction, and the separate encoders
+account for all of the gain. Under the submitted recipe the two formulations
+reach the same overall Macro-F1, and a three-backbone factorized ensemble does
+not improve on the submitted system; the factorized model's remaining benefits
+are hierarchy consistency and joint exact match. With the number of members held fixed, combining three backbones is not clearly
 better than combining three seeds of RoBERTa, and averaging the five fold
 models is the largest single contribution in our ablation. Threshold tuning
 shows no reliable gain: its effect changes direction between

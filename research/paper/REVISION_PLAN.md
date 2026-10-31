@@ -399,3 +399,18 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
 限制：Dsub 每個任務各自挑 epoch，C 是四個任務一起用 selection criterion 挑；cascade 的 fold 是各任務的條件子集各自分層，跟 C 不同。
 
 分配：5 台 RTX 4090，`research/runpod/run_batch2.sh <1-5>`，估計總共約 20 GPU 小時、5–6 小時跑完（DeBERTa 那台最久）。
+
+### 9.1 結果（2026-10-31，腳本 57，`research/output/batch2_runs.md`）
+
+五台都成功，自動上傳 HF、驗證、terminate。
+
+- 統一設定、五個 seed：D − J proj = +0.0099 [+0.0019, +0.0183]，五個 seed 全為正
+  （+0.0006 到 +0.0144），主要在 VT（+0.031）。拆解：F3 − J proj = +0.0101，
+  D − F3 proj = −0.0002。**優勢全部來自每個任務一個 encoder，條件式訓練與 cascade 沒有貢獻。**
+- 投稿配方：Dsub − C = −0.0013 [−0.0094, +0.0067]（各 seed −0.0015、+0.0040、−0.0065）。
+  配方讓 shared encoder 提升 +0.0101，對 cascade 沒有影響（−0.0007）。Dsub 的 VT +0.020、
+  EQ −0.021；exact match 0.5265 對 0.4985，SCR 100% 對 95.2%。
+- 三 backbone Dsub（seed 42）0.6555，提交系統 0.6600（−0.0045 [−0.0161, +0.0073]）。
+- 論文已更新：Table 5 改為兩段（統一設定五 seed；投稿配方三 seed），新增 separate-encoder
+  列與 exact 欄；摘要、貢獻、Limitations 第五點與結論改寫。另修正「提交系統 SCR 94.2%」
+  為 96.0%（94.2% 是 tuned 版本）。

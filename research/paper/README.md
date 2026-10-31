@@ -63,4 +63,5 @@ gitignored）、`../experiments/` 的三個原始 5-fold 目錄（TITAN RTX）�
 | Table（ensembles）下半與 §6.4 文字 | phi、不一致率、any-correct、投票 Macro-F1、同 seed 重跑的不一致率 | §5 |
 | Table（ablation）與文字 | A1、單一 fold、A3、C 與各步差距 | §4 |
 | §6.2 fold 標準差 | 0.0205、0.0225、0.0234（四題平均，樣本標準差；舊版是競賽加權的 0.0165 等） | `../experiments/*/cv_summary.json` 的 per_field per_fold |
+| Table 5、§6.3 文字、摘要、貢獻、Limitations 第五點、結論 | 五 seed 的 J／F3／D、投稿配方下的 C 對 Dsub、三 backbone Dsub、各差距與區間；提交系統 SCR 96.0% | 腳本 57，`research/output/batch2_runs.md` §1–3（輸入 `experiments/b2_p*/`，由 `research/runpod/pull_from_hf.sh` 從 HF 取回） |
 | Table（propagation）與 §6.6 文字、摘要、結論 | 各層 gate 錯誤與 content 錯誤的拆分、gold 上游當 gate 的 oracle 增益 | 腳本 55，`camera_ready_checks.md` 的「Error propagation」小節 |
