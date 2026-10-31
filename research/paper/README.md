@@ -64,4 +64,9 @@ gitignored）、`../experiments/` 的三個原始 5-fold 目錄（TITAN RTX）�
 | Table（ablation）與文字 | A1、單一 fold、A3、C 與各步差距 | §4 |
 | §6.2 fold 標準差 | 0.0205、0.0225、0.0234（四題平均，樣本標準差；舊版是競賽加權的 0.0165 等） | `../experiments/*/cv_summary.json` 的 per_field per_fold |
 | Table 5、§6.3 文字、摘要、貢獻、Limitations 第五點、結論 | 五 seed 的 J／F3／D、投稿配方下的 C 對 Dsub、三 backbone Dsub、各差距與區間；提交系統 SCR 96.0% | 腳本 57，`research/output/batch2_runs.md` §1–3（輸入 `experiments/b2_p*/`，由 `research/runpod/pull_from_hf.sh` 從 HF 取回） |
+| Table 4（CV，單欄、四位小數） | 各 backbone 各任務的 fold 平均 | `../experiments/*/cv_summary.json` 的 per_field macro_f1_mean |
+| §5 截斷比例 | 4.9%／5.0%（RoBERTa、MacBERT），5.7%／6.1%（DeBERTa） | 各 tokenizer 對 train+val 與 test 的實際 token 數（含特殊符號）> 384 |
+| Table 5 投稿配方段的「Shared encoder, projected」、§6.3 的 0.6414→0.6492 | C 投影後 0.6492 ± 0.0020；Dsub − C proj +0.0009 | 腳本 57 §4a；0.6414、0.6508 是前三個 seed 的 J proj、D（腳本 56 §1） |
+| §6.4 cascade oracle、錯誤重疊（143/147 等） | 0.1376／0.0970／0.0563／0.1666；投稿配方 0.1402 等 | 腳本 57 §4b、§4c |
+| Table 10 區間 | [−0.0046, +0.0113]、[−0.0238, +0.0009]、[−0.0017, +0.0176] | 腳本 57 §4d（與其他表同一個 bootstrap 實作） |
 | Table（propagation）與 §6.6 文字、摘要、結論 | 各層 gate 錯誤與 content 錯誤的拆分、gold 上游當 gate 的 oracle 增益 | 腳本 55，`camera_ready_checks.md` 的「Error propagation」小節 |

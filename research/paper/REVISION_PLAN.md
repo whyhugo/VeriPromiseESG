@@ -414,3 +414,16 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
 - 論文已更新：Table 5 改為兩段（統一設定五 seed；投稿配方三 seed），新增 separate-encoder
   列與 exact 欄；摘要、貢獻、Limitations 第五點與結論改寫。另修正「提交系統 SCR 94.2%」
   為 96.0%（94.2% 是 tuned 版本）。
+
+### 9.2 數字核對與 review 後的修改（2026-10-31）
+
+- 數字核對修正三處：截斷比例原本是「字元數 > 384」，改為實際 token 數；Table 4 MacBERT PS 0.799；
+  GPU 容量不寫（第二批有一台 48 GB）。
+- 依 review agent 的意見全部修改：標題與緒論改以標籤階層為主軸；Results 重排為測試、CV、
+  formulation、上下層錯誤（合併 EQ／VT 分析並加上 cascade oracle 與錯誤重疊）、ensemble／ablation、
+  調門檻；「錯誤傳遞」只用在 cascade；oracle 改稱 diagnostic estimate，摘要統一用不補值版本；
+  投稿配方段加入投影後的 C；交代 4 倍參數、60 對 15 個 encoder、跨 GPU；Table 2 改為一句話；
+  CV 表與互補性表改單欄；Table 3 不再加粗 tuned 列並補上競賽加權分數 0.6362；Table 10 區間改由
+  腳本 57 產生；Limitations 與結論改寫。
+- 沒採用的一點：review 建議用 F3 與 D 的 PS 差距（0.0010）當作雜訊下限，但兩者的 fold 切法不同
+  （F3 用 J 的 fold、D 依各任務標籤分層），不是相同設定，所以不寫。
