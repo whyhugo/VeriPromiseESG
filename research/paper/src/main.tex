@@ -149,8 +149,9 @@ The task contains four prediction targets: \texttt{promise\ub status}, \texttt{e
 Paragraphs in the training partition average 208 characters and 25.6\% exceed
 256 characters; the longest in the merged 2{,}000 runs to 1{,}131 characters
 and the longest in the test set to 1{,}753. We set the tokenizer limit to 384
-word pieces, which truncates 6.9\% of the merged instances and 7.5\% of the
-test set. No external labeled data are used in our experiments.
+word pieces, which truncates 4.9\% of the merged instances and 5.0\% of the
+test set with the RoBERTa and MacBERT tokenizers, and 5.7\% and 6.1\% with
+the DeBERTa tokenizer. No external labeled data are used in our experiments.
 \subsection{Example Instance}
 Table~\ref{tab:example_instance} shows one instance with all four gold
 labels, to make the annotation scheme concrete.
@@ -261,8 +262,8 @@ retained for each fold.
 
 The multi-seed, formulation, and ablation runs of
 Sections~\ref{sec:formulation} and~\ref{sec:ablation} were trained later on
-NVIDIA RTX 4090 GPUs (24\,GB), and every comparison among them uses this one
-GPU type. Rerunning the submitted RoBERTa configuration with seed 42 on this
+NVIDIA RTX 4090 GPUs, and every comparison among them uses this one GPU
+type. Rerunning the submitted RoBERTa configuration with seed 42 on this
 hardware changes its test overall Macro-F1 by $+0.0012$ (95\% paired bootstrap
 interval $[-0.0074, +0.0102]$).
 
@@ -381,7 +382,7 @@ labeled instances.}
 Backbone & Overall & Promise & Timeline & Evid. Status & Evid. Quality \\
 \midrule
 RoBERTa & \textbf{0.642} & \textbf{0.809} & \textbf{0.599} & \textbf{0.697} & \textbf{0.462} \\
-MacBERT & 0.630 & 0.800 & 0.592 & 0.683 & 0.445 \\
+MacBERT & 0.630 & 0.799 & 0.592 & 0.683 & 0.445 \\
 DeBERTa & 0.609 & 0.785 & 0.532 & 0.680 & 0.440 \\
 \bottomrule
 \end{tabular}
