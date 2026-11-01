@@ -79,14 +79,15 @@ factorized formulation with one encoder per task and cascaded decoding scores
 the same as the shared-encoder model, and so do separate encoders without
 conditional training; a 0.0099 advantage of the factorized model under a
 weaker common schedule does not carry over. Factorization still guarantees
-hierarchy-consistent outputs and raises joint exact match. Most downstream
-errors of our system are gate errors that coincide with an error one level
-up. As diagnostic oracle estimates, applying gold parent labels as gates
+hierarchy-consistent outputs without projection. Most evidence-status and
+evidence-quality errors of our system are gate errors, wrongly predicting or
+missing \texttt{N/A}, and nearly all false substantive predictions coincide
+with an error one level up. As diagnostic oracle estimates, applying gold parent labels as gates
 raises evidence status, verification timeline, and evidence quality by 0.105,
 0.071, and 0.093, and by more in the factorized cascade, whose downstream
-predictions depend on its upstream ones. Training one configuration twice with
-the same seed on the same hardware changes its test score by 0.0069, twice
-the standard deviation across seeds. With 15 checkpoints on each side, three
+predictions depend on its upstream ones. Three trainings of the RoBERTa
+configuration with one seed vary at least as much as five different seeds
+(standard deviation 0.0044 against 0.0032). With 15 checkpoints on each side, three
 backbones do not outperform three RoBERTa seeds, and threshold tuning fitted
 on out-of-fold predictions lowers the test score of 13 of 16 systems.
 \end{abstract}
@@ -120,9 +121,9 @@ average the probabilities of the resulting checkpoints, followed by argmax.
 We then compared this system with a factorized formulation
 and separated the effect of separate encoders from that of conditional
 training, measured how errors at one level of the hierarchy relate to errors
-below it, and tested which parts of the ensemble account for its gain. Every
-model in these comparisons is trained with the same recipe, folds, and GPU
-type, and repeated over seeds.
+below it, and tested which parts of the ensemble account for its gain. Unless
+noted, every model in these comparisons is trained with the same recipe,
+folds, and GPU type, and repeated over seeds.
 
 The main contributions are as follows:
 \begin{itemize}
@@ -137,13 +138,14 @@ The main contributions are as follows:
     encoders, depends on that schedule.
     \item We show that gate errors at the label hierarchy make up about half of
     the evidence-status errors and two thirds of the evidence-quality errors,
-    and that over 90\% of them coincide with an error one level up. Diagnostic
+    and that over 90\% of the false substantive ones coincide with an error
+    one level up. Diagnostic
     oracles estimate how much a correct parent would remove, both for
     independent heads and for the factorized cascade.
     \item We find that run-to-run variation with a fixed seed is about as large
     as variation across seeds; with the number of ensemble members held
     fixed, three backbones do not outperform seeds of one backbone; averaging
-    the five fold models is the largest step in an ablation of training data;
+    the five fold models adds nearly as much as doubling the training data;
     and threshold tuning does not transfer to the test set.
 \end{itemize}
 \section{Related Work}
@@ -267,8 +269,8 @@ No additional class-specific threshold adjustment is applied to the raw ensemble
 \section{Experimental Setup}
 \label{sec:setup}
 All experiments were implemented using PyTorch 2.8 and HuggingFace
-Transformers 4.57, and every model reported below was trained on NVIDIA RTX
-4090 GPUs, one model per GPU. Every model is trained for 15 epochs with a maximum sequence length of
+Transformers 4.57, and unless noted, every model reported below was trained
+on NVIDIA RTX 4090 GPUs, one model per GPU. Every model is trained for 15 epochs with a maximum sequence length of
 384, using AdamW with a weight decay of 0.01, a linear learning-rate warmup
 over 10\% of the steps, and gradient clipping at 1.0. The batch size is 16
 for RoBERTa and MacBERT and 8 for DeBERTa, with learning rates of
@@ -353,9 +355,10 @@ reference baseline, an absolute difference of 0.1292, and improves each of
 the four task-level Macro-F1 scores. Its official field-weighted score is
 $0.6285 \pm 0.0032$; this number is not comparable with
 Table~\ref{tab:test_results}. An earlier training of the same configuration
-with seed 42 on an NVIDIA TITAN RTX GPU scored 0.6600, above all three seeds
-here; Section~\ref{sec:cv} shows that differences of this size also arise
-between two trainings with the same seed on the same GPU.
+with seed 42 on an NVIDIA TITAN RTX GPU, with other library versions, scored
+0.6600, above all three seeds here; the difference is comparable in size to
+that between two trainings of RoBERTa with one seed on the same GPU
+(Section~\ref{sec:cv}).
 
 Adding MacBERT and DeBERTa to the RoBERTa-only ensemble raises overall
 Macro-F1 from 0.6507 to 0.6526, by $+0.0002$, $+0.0079$, and $-0.0023$ for the
@@ -400,11 +403,12 @@ DeBERTa by 0.0257 ($[+0.0128, +0.0381]$, three seeds), but for one seed
 RoBERTa's out-of-fold score is below MacBERT's, so a single run per backbone
 could have reversed the order of the two.
 
-Part of this variation does not come from the seed. We trained the RoBERTa
-configuration with seed 42 twice with the same command on the same machine.
-The two five-fold ensembles differ by $-0.0069$ in test overall Macro-F1
-($[-0.0165, +0.0023]$), twice the standard deviation across seeds, and their
-out-of-fold labels differ on 4.2\%, 10.9\%, 15.4\%, and 22.4\% of the
+Part of this variation does not come from the seed. The RoBERTa
+configuration with seed 42 was trained three times with the same command on
+RTX 4090 GPUs, twice on the same machine. The three five-fold ensembles score
+0.6515, 0.6446, and 0.6528 (standard deviation 0.0044, against 0.0032 across
+the five seeds). The two trainings on the same machine differ by $-0.0069$
+($[-0.0165, +0.0023]$), and their out-of-fold labels differ on 4.2\%, 10.9\%, 15.4\%, and 22.4\% of the
 instances for promise status, evidence status, evidence quality, and
 verification timeline, against 5.6\%, 14.0\%, 19.0\%, and 27.6\% between
 different seeds. Nondeterministic GPU computation thus produces most of the
@@ -464,13 +468,13 @@ Shared encoder, argmax & $0.6489 \pm 0.0032$ & 0.8040 & \textbf{0.6978} & \textb
 Shared encoder, projected & $0.6467 \pm 0.0039$ & 0.8040 & 0.6966 & 0.4462 & 0.6399 & 0.5130 & 100\% \\
 Separate encoders, argmax & $0.6455 \pm 0.0032$ & 0.8066 & 0.6906 & 0.4379 & 0.6468 & 0.4681 & 84.6\% \\
 Separate encoders, projected & $0.6448 \pm 0.0029$ & 0.8066 & 0.6920 & 0.4367 & 0.6441 & 0.5217 & 100\% \\
-Factorized & $\mathbf{0.6491} \pm 0.0095$ & \textbf{0.8075} & 0.6943 & 0.4408 & \textbf{0.6536} & \textbf{0.5238} & 100\% \\
+Factorized & $0.6491 \pm 0.0095$ & \textbf{0.8075} & 0.6943 & 0.4408 & \textbf{0.6536} & \textbf{0.5238} & 100\% \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:formulation} gives the results. The three formulations reach
-the same overall Macro-F1. The factorized model exceeds the shared-encoder
+Table~\ref{tab:formulation} gives the results. The overall Macro-F1 of the three
+formulations cannot be told apart. The factorized model exceeds the shared-encoder
 model by 0.0002 with argmax decoding ($[-0.0072, +0.0075]$; per seed from
 $-0.0100$ to $+0.0093$) and by 0.0024 with projection ($[-0.0051, +0.0098]$).
 Neither step of the decomposition helps: separate encoders change the
@@ -498,9 +502,10 @@ factorized ensemble trails the shared-encoder one by 0.0013
 An earlier comparison under a weaker common schedule (a one-cycle learning
 rate peaking at $1\times10^{-5}$ and the final-epoch model of each fold, five
 seeds, folds stratified differently) favored the factorized model by 0.0099
-($[+0.0019, +0.0183]$), all of it from the separate encoders ($+0.0101$), and
-a shorter preliminary run by 0.0269. Under the main recipe the projected
-shared encoder rises from 0.6402 to 0.6467 and the advantage disappears. A
+($[+0.0019, +0.0183]$), all of it from the separate encoders ($+0.0101$).
+Under the main recipe the projected shared encoder rises from 0.6402 to
+0.6467 while the projected separate encoders fall from 0.6503 to 0.6448, and
+the advantage disappears. A
 gain of the factorized formulation therefore depends on the training recipe,
 and a comparison under one weak schedule can overstate it. Weighting the
 shared-encoder task losses by the official field weights changed the score by
@@ -526,9 +531,11 @@ predictions, or assigned the task's majority substantive class.
 \caption{Gate and content errors of our system on the test set, and
 the change in task Macro-F1 when the gold parent label is applied as the gate
 (diagnostic oracle); means over the three-backbone ensembles of seeds 42, 13,
-and 77, counts rounded. FN: predicted \texttt{N/A}, gold substantive. FP:
-predicted substantive, gold \texttt{N/A}. Leave: admitted \texttt{N/A}
-predictions kept; Fill: replaced by the majority substantive class.}
+and 77, counts rounded. FN (false \texttt{N/A}): predicted \texttt{N/A}, gold
+substantive. FP (false substantive): predicted substantive, gold
+\texttt{N/A}. F1: task Macro-F1. Leave: admitted \texttt{N/A} predictions
+kept; Fill: replaced by the majority substantive class. A promise alone does
+not make quality substantive, so PS $\to$ EQ has only the leave oracle.}
 \label{tab:propagation}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -557,8 +564,8 @@ their mistakes. For evidence quality, leaving the admitted \texttt{N/A}
 predictions in place raises Macro-F1 from 0.4539 to 0.5469; assigning them
 \texttt{Clear} gives 0.5678. About half of the first gain is already obtained
 from the promise gate alone. Our system predicts that evidence exists
-for about 259 test instances whose gold label indicates otherwise: 126 have no
-promise and 132 contain a promise without evidence. Recall for the \texttt{No}
+for about 259 test instances whose gold label indicates otherwise: about 126
+have no promise and about 132 contain a promise without evidence. Recall for the \texttt{No}
 evidence-status class is 0.502.
 
 Because the oracle uses gold labels, these gains are diagnostic estimates of
@@ -606,8 +613,8 @@ In Table~\ref{tab:eq_confusion}, recall for \texttt{Not Clear} is 0.292
 seed 42 occur between \texttt{already} and
 \texttt{between\ub 2\ub and\ub 5\ub years}, 157 in one direction and 115 in
 the other. The rare \texttt{within\ub 2\ub years} class has the lowest
-per-class F1 for every seed (0.571 to 0.610), but most errors arise from this
-more frequent boundary,
+per-class F1 for every seed (0.571 to 0.610), but the largest share of errors
+arises at this more frequent boundary,
 consistent with prior work showing that ESG temporal inference often requires
 an implicit planning horizon rather than an explicit date~\cite{chen2024mlesg3}.
 \subsection{Ensemble Composition and Ablation}
@@ -669,9 +676,9 @@ members on both sides, the three-backbone ensemble trails the three-seed
 RoBERTa ensemble by 0.0044 ($[-0.0125, +0.0035]$), and with all seeds pooled,
 45 three-backbone members trail 25 RoBERTa members by 0.0033
 ($[-0.0128, +0.0062]$). Adding MacBERT and DeBERTa therefore helps no more
-than adding RoBERTa seeds, and the small gain of the three-backbone ensemble
-over one RoBERTa seed in Section~\ref{sec:test_results} is about what more
-members of the same backbone give.
+than adding RoBERTa seeds: the 0.0019 gain of the three-backbone ensemble
+over one RoBERTa seed in Section~\ref{sec:test_results} is smaller than the
+0.0063 that two more RoBERTa seeds give.
 
 The backbones are more complementary than the seeds
 (Table~\ref{tab:complementarity}). Their errors are less correlated, they
@@ -691,7 +698,7 @@ diversity arises from nondeterministic computation alone.
 overall Macro-F1, mean $\pm$ standard deviation over seeds 42, 13, and 77).
 The four settings were trained together in an earlier batch; the last row is
 the main recipe, the configuration of the first row of
-Table~\ref{tab:ensembles}.}
+Table~\ref{tab:ensembles} in a separate training ($0.6507 \pm 0.0021$ there).}
 \label{tab:ablation}
 \small
 \begin{tabular}{@{}lcc@{}}
@@ -718,9 +725,9 @@ trained on 1{,}600 instances exceeds the official-train model by 0.0191
 ($[+0.0041, +0.0175]$). Averaging the five fold models adds 0.0242 over a
 single fold model ($[+0.0196, +0.0291]$), and 0.0136 over the single model
 trained on all data ($[+0.0064, +0.0211]$), even though each fold model sees
-fewer instances. Fold averaging is the largest single step in this
-decomposition; taken in one step, moving from the official training partition
-to all labeled data adds 0.0296. The first and third settings select epochs differently from
+fewer instances. Fold averaging is the largest of these steps, and nearly as
+large as moving from the official training partition to all labeled data in
+one step (0.0296). The first and third settings select epochs differently from
 the main recipe, and the third schedules its learning-rate warmup over
 fewer epochs, so their comparison with the fold models is approximate.
 \subsection{Post-hoc Threshold Tuning}
@@ -792,8 +799,7 @@ ablated.
 
 Fifth, in the formulation comparison of Section~\ref{sec:formulation}, the
 separate-encoder and factorized models select an epoch per task, whereas the
-shared encoder selects one epoch for all four tasks, and separate encoders
-quadruple the encoder parameters. The factorized quality model also uses a
+shared encoder selects one epoch for all four tasks. The factorized quality model also uses a
 reduced label set, and we do not compare against a classifier over joint
 label combinations. We have not isolated which difference between the common
 schedule and the main recipe removes the advantage seen under the former.
@@ -808,15 +814,16 @@ $0.6526 \pm 0.0033$ overall Macro-F1 on the official test set over three
 seeds, against 0.5234 for the retrieval-augmented reference baseline, and
 improves all four subtasks. With one recipe and five seeds, factorizing the
 task does not change overall Macro-F1, and neither separate encoders nor
-conditional training does; its lasting benefits are hierarchy consistency
-and joint exact match. The label hierarchy matters more for errors than for
-scores: most downstream errors are gate errors that coincide with an error
-one level up, and a correct parent would remove a large share of them, by
-0.0708 to 0.1047 task Macro-F1 for our system and more in the cascade.
-Training the same configuration twice with the same seed changes the score as
-much as changing the seed. With the number of members fixed, three backbones
-are not better than seeds of one backbone, fold averaging is the largest step
-in our ablation, and threshold tuning does not transfer to the test set, so
+conditional training does; it guarantees consistent outputs without
+projection. The label hierarchy matters more for errors than for scores:
+about half of the downstream errors are gate errors, nearly all false
+substantive predictions coincide with an error one level up, and a correct
+parent would remove a large share of them, by 0.0708 to 0.1047 task
+Macro-F1 for our system and more in the cascade. Training one configuration
+repeatedly with the same seed varies the score as much as changing the seed.
+With the number of members fixed, three backbones are not better than seeds
+of one backbone, fold averaging adds nearly as much as doubling the training
+data, and threshold tuning does not transfer to the test set, so
 we keep the untuned ensemble as our system.
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{ntcirsample}
