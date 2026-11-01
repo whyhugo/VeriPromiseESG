@@ -80,10 +80,9 @@ evidence-status and evidence-quality errors of our system are gate errors,
 wrongly predicting or missing \texttt{N/A}, and nearly all false substantive
 predictions coincide with an error one level up; as a diagnostic oracle, gold
 parent labels would raise the downstream tasks by 0.07 to 0.11 Macro-F1.
-Training one configuration repeatedly with the same seed varies the score as
-much as changing the seed, at equal ensemble size three backbones do not
-outperform seeds of one backbone, and threshold tuning does not transfer to
-the test set.
+Repeated training with the same seed varies the score about as much as
+changing the seed. At equal ensemble size, three backbones do not outperform
+seeds of one backbone, and threshold tuning does not transfer to the test set.
 \end{abstract}
 \keywords{ESG promise verification, Traditional Chinese, multi-task learning, label hierarchy, error analysis, ensemble learning}
 \maketitle
@@ -362,8 +361,8 @@ gain, while evidence quality and verification timeline do not change. This
 comparison also changes the number of ensemble members from 5 to 15;
 Section~\ref{sec:ablation} separates the two effects and shows that, at equal
 ensemble size, seeds of RoBERTa score higher than the three backbones; we
-keep the three-backbone ensemble, designed in advance, as our system and
-report the alternatives there. Evidence quality has the lowest task-level score for every
+keep the three-backbone ensemble as our primary system and report the
+alternatives there. Evidence quality has the lowest task-level score for every
 system except the LLM baseline without retrieval, whose verification-timeline
 score is lower still, so its difficulty is not specific to our supervised
 models.
@@ -412,8 +411,8 @@ verification timeline, against 5.6\%, 14.0\%, 19.0\%, and 27.6\% between
 different seeds. Fixing the random seed alone therefore does not make a
 training run reproducible in our setup, and the run-to-run variation is
 comparable to that across seeds, which suggests that uncontrolled sources of
-nondeterminism, such as nondeterministic GPU kernels, account for much of
-what is usually attributed to the seed. Prior studies of pretrained-encoder fine-tuning
+nondeterminism, possibly including nondeterministic GPU operations,
+contribute substantially to what is usually attributed to the seed. Prior studies of pretrained-encoder fine-tuning
 also report substantial run-to-run
 variation~\cite{reimers2017reporting,dodge2020finetuning}, and rankings
 obtained on one data split may not reproduce on
@@ -690,8 +689,8 @@ Averaging the out-of-fold probabilities raises overall Macro-F1 over the best
 member by 0.0093 for the three backbones (0.6412 to 0.6505) and by 0.0059 for
 the three RoBERTa seeds (0.6480 to 0.6539), which still end higher. As
 Section~\ref{sec:cv} showed, two trainings with the same seed already
-disagree almost as often as two seeds do, so much of the seed-level
-diversity does not depend on the seed.
+disagree almost as often as two seeds do, so the diversity among seeds
+cannot be attributed to the seed alone.
 
 \begin{table}[t]
 \centering
@@ -716,8 +715,9 @@ Five-fold average & $5\times1{,}600$ & $\mathbf{0.6514} \pm 0.0012$ \\
 
 Table~\ref{tab:ablation} isolates the two components of the training
 procedure. The first row trains on the official training partition and
-selects the epoch on the official validation partition. The second is a
-single fold model of the main recipe, averaged over the five folds. The
+selects the epoch on the official validation partition. The second
+evaluates each of the five fold models of the main recipe separately and
+averages their scores. The
 third trains one model on all 2{,}000 instances for a fixed number of epochs,
 the median best epoch of that seed's folds (10, 7, and 4 for the three seeds),
 without validation. Merging the two labeled partitions helps: a fold model
@@ -817,12 +817,12 @@ improves all four subtasks. Modeling the label hierarchy explicitly makes
 the outputs consistent but brings no reliable gain in overall Macro-F1; the
 hierarchy matters more for where errors occur, since many downstream errors
 are wrong \texttt{N/A} decisions associated with errors one level up.
-Recognizing when a downstream label applies is therefore a more promising
-target than a more complex architecture. The variation between repeated
-trainings, the lack of an advantage for heterogeneous backbones at equal
-ensemble size, and the failure of threshold tuning to transfer all point to
-the same lesson for small, imbalanced data: comparisons need repeated runs
-and held-out evaluation, and we keep the untuned ensemble as our system.
+These findings suggest that improving the recognition of when a downstream
+label applies may be more useful than a more complex architecture. The
+variation between repeated trainings, the lack of an advantage for
+heterogeneous backbones at equal ensemble size, and the failure of threshold
+tuning to transfer all point to the same lesson for small, imbalanced data:
+comparisons need repeated runs and held-out evaluation.
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{ntcirsample}
 
