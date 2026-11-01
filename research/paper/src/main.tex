@@ -73,8 +73,9 @@ Over three training seeds it reaches an overall Macro-F1, the unweighted mean
 of the four task-level Macro-F1 scores, of $0.6526 \pm 0.0033$ on the
 official test set, against 0.5234 for the retrieval-augmented LLM reference
 baseline. With one training recipe and five seeds, a factorized formulation
-with one encoder per task and cascaded decoding scores the same as the
-shared-encoder model; its benefit is hierarchy-consistent output. Most
+with one encoder per task and cascaded decoding reaches overall Macro-F1
+comparable to the shared-encoder model while guaranteeing
+hierarchy-consistent output. Most
 evidence-status and evidence-quality errors of our system are gate errors,
 wrongly predicting or missing \texttt{N/A}, and nearly all false substantive
 predictions coincide with an error one level up; as a diagnostic oracle, gold
@@ -126,7 +127,8 @@ The main contributions are as follows:
     over three training seeds.
     \item We decompose the difference between a factorized formulation and
     the shared-encoder model into separate encoders and conditional training.
-    With one recipe and five seeds, neither step changes overall Macro-F1;
+    With one recipe and five seeds, neither step yields a consistent
+    improvement in overall Macro-F1;
     an earlier gain of 0.0099 under a common schedule, all from the separate
     encoders, depends on that schedule.
     \item We show that gate errors at the label hierarchy make up about half of
@@ -358,7 +360,10 @@ Macro-F1 from 0.6507 to 0.6526, by $+0.0002$, $+0.0079$, and $-0.0023$ for the
 three seeds ($+0.0019$, $[-0.0047, +0.0089]$). Promise and evidence status
 gain, while evidence quality and verification timeline do not change. This
 comparison also changes the number of ensemble members from 5 to 15;
-Section~\ref{sec:ablation} separates the two effects. Evidence quality has the lowest task-level score for every
+Section~\ref{sec:ablation} separates the two effects and shows that, at equal
+ensemble size, seeds of RoBERTa score higher than the three backbones; we
+keep the three-backbone ensemble, designed in advance, as our system and
+report the alternatives there. Evidence quality has the lowest task-level score for every
 system except the LLM baseline without retrieval, whose verification-timeline
 score is lower still, so its difficulty is not specific to our supervised
 models.
@@ -404,9 +409,11 @@ the five seeds). The two trainings on the same machine differ by $-0.0069$
 ($[-0.0165, +0.0023]$), and their out-of-fold labels differ on 4.2\%, 10.9\%, 15.4\%, and 22.4\% of the
 instances for promise status, evidence status, evidence quality, and
 verification timeline, against 5.6\%, 14.0\%, 19.0\%, and 27.6\% between
-different seeds. Nondeterministic GPU computation thus produces most of the
-variation that is usually attributed to the seed, and fixing the seed does
-not make a run reproducible. Prior studies of pretrained-encoder fine-tuning
+different seeds. Fixing the random seed alone therefore does not make a
+training run reproducible in our setup, and the run-to-run variation is
+comparable to that across seeds, which suggests that uncontrolled sources of
+nondeterminism, such as nondeterministic GPU kernels, account for much of
+what is usually attributed to the seed. Prior studies of pretrained-encoder fine-tuning
 also report substantial run-to-run
 variation~\cite{reimers2017reporting,dodge2020finetuning}, and rankings
 obtained on one data split may not reproduce on
@@ -432,9 +439,9 @@ timeline on instances with a promise, and evidence quality on instances with
 evidence. It then decodes the four fields in hierarchical order, each
 conditioned on its own upstream predictions. We call these two differences
 \emph{conditional training and cascaded decoding}. Moving from the shared to
-the separate encoders changes only the encoders; moving from the separate
-encoders to the factorized model changes only conditional training and
-cascaded decoding.
+the separate encoders changes the encoders and, as described below, the
+checkpoint selection; moving from the separate encoders to the factorized
+model changes only conditional training and cascaded decoding.
 
 All three use the pretrained RoBERTa encoder, the main recipe of
 Section~\ref{sec:setup} with its pooled classification head, the five folds
@@ -466,11 +473,12 @@ Factorized & $0.6491 \pm 0.0095$ & \textbf{0.8075} & 0.6943 & 0.4408 & \textbf{0
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:formulation} gives the results. The overall Macro-F1 of the three
-formulations cannot be told apart. The factorized model exceeds the shared-encoder
+Table~\ref{tab:formulation} gives the results. The three formulations reach
+comparable overall Macro-F1, and no difference is distinguishable from
+test-set sampling. The factorized model exceeds the shared-encoder
 model by 0.0002 with argmax decoding ($[-0.0072, +0.0075]$; per seed from
 $-0.0100$ to $+0.0093$) and by 0.0024 with projection ($[-0.0051, +0.0098]$).
-Neither step of the decomposition helps: separate encoders change the
+Neither step yields a consistent improvement: separate encoders change the
 projected score by $-0.0018$ ($[-0.0090, +0.0056]$), and conditional training
 and cascaded decoding by $+0.0042$ ($[-0.0018, +0.0106]$). The formulations
 differ by task instead. Relative to the shared encoder with argmax, the
@@ -551,9 +559,9 @@ the evidence-quality errors, but under a third of the verification-timeline
 errors. They coincide with errors one level up: over the three seeds, 451 of
 the 452 false substantive evidence-status predictions, and 437 of the 449 for
 verification timeline, come with a predicted promise, and 749 of the 795 false
-substantive quality predictions come with predicted evidence. The independent
-heads thus largely agree with the promise and evidence heads, including on
-their mistakes. For evidence quality, leaving the admitted \texttt{N/A}
+substantive quality predictions come with predicted evidence. Although the
+heads predict independently, downstream predictions are strongly associated
+with upstream ones, even when the latter are incorrect. For evidence quality, leaving the admitted \texttt{N/A}
 predictions in place raises Macro-F1 from 0.4539 to 0.5469; assigning them
 \texttt{Clear} gives 0.5678. About half of the first gain is already obtained
 from the promise gate alone. Our system predicts that evidence exists
@@ -668,14 +676,14 @@ overall Macro-F1 over one seed by 0.0063 ($[+0.0017, +0.0115]$). With 15
 members on both sides, the three-backbone ensemble trails the three-seed
 RoBERTa ensemble by 0.0044 ($[-0.0125, +0.0035]$), and with all seeds pooled,
 45 three-backbone members trail 25 RoBERTa members by 0.0033
-($[-0.0128, +0.0062]$). Adding MacBERT and DeBERTa therefore helps no more
-than adding RoBERTa seeds: the 0.0019 gain of the three-backbone ensemble
+($[-0.0128, +0.0062]$). In our setting, adding MacBERT and DeBERTa shows no
+advantage over adding RoBERTa seeds: the 0.0019 gain of the three-backbone ensemble
 over one RoBERTa seed in Section~\ref{sec:test_results} is smaller than the
 0.0063 that two more RoBERTa seeds give.
 
-The backbones are more complementary than the seeds
-(Table~\ref{tab:complementarity}). Their errors are less correlated, they
-disagree more often, and at least one of them is correct on more instances.
+Different backbones produce less correlated errors than different RoBERTa
+seeds (Table~\ref{tab:complementarity}): they disagree more often, and at
+least one of them is correct on more instances.
 This diversity does not translate into a better ensemble, plausibly because
 MacBERT and DeBERTa are weaker than RoBERTa (Table~\ref{tab:cv_results}).
 Averaging the out-of-fold probabilities raises overall Macro-F1 over the best
@@ -683,7 +691,7 @@ member by 0.0093 for the three backbones (0.6412 to 0.6505) and by 0.0059 for
 the three RoBERTa seeds (0.6480 to 0.6539), which still end higher. As
 Section~\ref{sec:cv} showed, two trainings with the same seed already
 disagree almost as often as two seeds do, so much of the seed-level
-diversity arises from nondeterministic computation alone.
+diversity does not depend on the seed.
 
 \begin{table}[t]
 \centering
@@ -805,19 +813,16 @@ Our system, a class-weighted multi-task ensemble of RoBERTa,
 MacBERT, and DeBERTa trained with five-fold cross-validation, reaches
 $0.6526 \pm 0.0033$ overall Macro-F1 on the official test set over three
 seeds, against 0.5234 for the retrieval-augmented reference baseline, and
-improves all four subtasks. With one recipe and five seeds, factorizing the
-task does not change overall Macro-F1, and neither separate encoders nor
-conditional training does; it guarantees consistent outputs without
-projection. The label hierarchy matters more for errors than for scores:
-about half of the downstream errors are gate errors, nearly all false
-substantive predictions coincide with an error one level up, and a correct
-parent would remove a large share of them, by 0.0708 to 0.1047 task
-Macro-F1 for our system and more in the cascade. Training one configuration
-repeatedly with the same seed varies the score as much as changing the seed.
-With the number of members fixed, three backbones are not better than seeds
-of one backbone, fold averaging adds nearly as much as doubling the training
-data, and threshold tuning does not transfer to the test set, so
-we keep the untuned ensemble as our system.
+improves all four subtasks. Modeling the label hierarchy explicitly makes
+the outputs consistent but brings no reliable gain in overall Macro-F1; the
+hierarchy matters more for where errors occur, since many downstream errors
+are wrong \texttt{N/A} decisions associated with errors one level up.
+Recognizing when a downstream label applies is therefore a more promising
+target than a more complex architecture. The variation between repeated
+trainings, the lack of an advantage for heterogeneous backbones at equal
+ensemble size, and the failure of threshold tuning to transfer all point to
+the same lesson for small, imbalanced data: comparisons need repeated runs
+and held-out evaluation, and we keep the untuned ensemble as our system.
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{ntcirsample}
 
