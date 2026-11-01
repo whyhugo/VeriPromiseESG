@@ -37,7 +37,7 @@
 # On one pod with six GPUs, run_batch3_all.sh runs the six parts side by side
 # with --no-finish, then uploads and terminates once for all of them.
 #
-# usage: bash research/runpod/run_batch3.sh <part 1-6> [--smoke] [--no-finish] [--stop-after <hours>]
+# usage: bash research/runpod/run_batch3.sh <part 1-9> [--smoke] [--no-finish] [--stop-after <hours>]
 set -euo pipefail
 POD=$1; shift
 SMOKE=0; STOP_AFTER=0.25; FINISH=1
@@ -145,7 +145,10 @@ case $POD in
      Dm macbert $MAC 4e-5 16 fp16 42 ;;
   6) Dm roberta $ROB 4e-5 16 fp16 101; Dm roberta $ROB 4e-5 16 fp16 202
      C deberta $DEB 2e-5 8 "" 77 ;;
-  *) echo "pod must be 1-6"; exit 1 ;;
+  # Added on the same pod after the first six ended (run_batch3_extra.sh).
+  8) Dm macbert $MAC 4e-5 16 fp16 13 ;;
+  9) Dm macbert $MAC 4e-5 16 fp16 77 ;;
+  *) echo "pod must be 1-9"; exit 1 ;;
 esac
 
 echo "== all done $(date '+%F %T')"
