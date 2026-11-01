@@ -462,3 +462,22 @@ TITAN RTX 上的原系統（0.6600）保留為論文報告的系統，它的測�
 - `run_batch3_finish.sh` 接手收尾：暫停 `run_batch3_all.sh`（SIGSTOP，六份照跑），把 part 7
   的三個 seed 排到最先空出的 GPU，七份都結束後上傳 b3_p1…b3_p7 再刪除 pod；它若中途結束，
   就讓原本的收尾程式繼續，pod 不會一直開著。
+- 收尾時又加了 part 8、9（因式分解串接 MacBERT seed 13、77，`run_batch3_extra.sh`）和
+  part 10–12（共用編碼器 MacBERT seed 101、202，以及 RoBERTa seed 42 同指令重跑一次，
+  `run_batch3_more.sh`），都用其他份跑完後閒置的 GPU。12 份全部成功，已上傳並刪除 pod。
+
+### 10.2 結果與論文修改（2026-11-01，腳本 58，`research/output/batch3_runs.md`）
+
+- 主系統（4090、三 backbone、15 個 checkpoint）：0.6526 ± 0.0033（seed 42、13、77）；
+  TITAN 上的 0.6600 只留一句。比 RoBERTa 單一 seed 高 +0.0019 [−0.0047, +0.0089]。
+- 同 seed、同指令、同一台機器跑兩次：測試差 −0.0069，OOF 標籤不一致率約為不同 seed 之間的
+  75–80%。GPU 非決定性運算造成的差異和換 seed 差不多大。
+- 架構比較（main recipe、五 seed、同 fold）：Dm − C 不投影 +0.0002 [−0.0072, +0.0075]；
+  分開 encoder −0.0018，條件式訓練加 cascade +0.0042，都不顯著。common schedule 的 +0.0099
+  不成立於 main recipe，論文改寫為一段說明。
+- 同成員數：三 backbone（15）比 RoBERTa 三 seed（15）低 0.0044；RoBERTa 五 seed（25）0.6590 最高。
+- 調門檻（用存下的 OOF 機率）：13 個單一 backbone 系統中 12 個變差（平均約 −0.009，區間不含 0），
+  三 backbone +0.0024 不顯著，且 micro、exact match、一致率下降。
+- 論文：摘要、貢獻、Setup（全部 4090）、Table 1、4（改為多 seed OOF）、5（只留 main recipe 五 seed）、
+  6、7、8、10、錯誤分析（三 seed 平均）、Limitations、結論全部依腳本 58 更新。字數多約 180 字，
+  需在 Overleaf 確認仍為 8 頁。
