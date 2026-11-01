@@ -427,3 +427,27 @@ A1 與 A3 各約 15 分鐘，每個 pod 約 4.5–5 小時；Jw 加在 seed 42 �
   腳本 57 產生；Limitations 與結論改寫。
 - 沒採用的一點：review 建議用 F3 與 D 的 PS 差距（0.0010）當作雜訊下限，但兩者的 fold 切法不同
   （F3 用 J 的 fold、D 依各任務標籤分層），不是相同設定，所以不寫。
+
+## 10. 第三批：架構比較全部改用 main recipe、五個 seed（2026-11-01）
+
+起因：Table 5 上半（common schedule，五 seed）與下半（main recipe，三 seed）用不同訓練設定，
+而且 separate-encoder 只在 common schedule 下跑過。三種模型的 fold 也不同：C 依 evidence_status
+分層，F3 依 evidence_quality 分層，D 依各任務自己的標籤分層。
+
+做法：腳本 13 新增 `--fold-stratify evidence_status`，F3 與 D 都用 train_baseline.py 的 fold
+（cascade 的每一列留在它在 train_baseline 中的那一折），已驗證三者 held-out 的列完全相同。
+`research/runpod/run_batch3.sh <1-6>`：
+
+| 代號 | 內容 | seed |
+|---|---|---|
+| C | shared encoder，main recipe（train_baseline.py） | RoBERTa 101、202（42、13、77 已有）；MacBERT、DeBERTa 42、13、77 |
+| Fm | 每個任務一個 encoder、完整標籤，main recipe | RoBERTa 42、13、77、101、202 |
+| Dm | factorized cascade，main recipe，新 fold | RoBERTa 五個 seed；MacBERT、DeBERTa 42 |
+
+MacBERT、DeBERTa 的 C 在 RTX 4090 重跑，讓「三 backbone 對三 seed」、互補性、factorized
+三 backbone ensemble 的比較都在同一種 GPU 上，也補上 backbone 的 seed 不確定性。
+TITAN RTX 上的原系統（0.6600）保留為論文報告的系統，它的測試結果、錯誤分析、調門檻都描述
+這個系統本身，不需要重跑。
+
+完成後論文：Table 5 只留 main recipe 五 seed（shared／separate／factorized）；common schedule
+縮成一段，只說明初版 0.0269 與 0.0099 的來源；cascade oracle 改用新 Dm。

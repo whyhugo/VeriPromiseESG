@@ -30,7 +30,9 @@ comparison:
   --formulation full   one model per subtask, each trained on all rows over
                        its full label set including N/A (F3 of the revision
                        plan). Folds are those of script 14 (stratified by
-                       evidence_quality with --split-seed), and the saved
+                       evidence_quality with --split-seed), or with
+                       --fold-stratify evidence_status those of
+                       train_baseline.py, and the saved
                        probabilities use script 14's label order, so the same
                        free and projected decoding applies to both.
   --recipe submitted   the training recipe of scripts/train_baseline.py:
@@ -299,6 +301,11 @@ def main():
                          "train_baseline recipe with best-epoch selection")
     ap.add_argument("--amp", choices=["fp16", "none"], default="fp16",
                     help="--recipe submitted only; none trains in fp32 (DeBERTa)")
+    ap.add_argument("--fold-stratify", choices=["evidence_quality", "evidence_status"],
+                    default="evidence_quality",
+                    help="evidence_quality: script 14's folds (full) and per-task "
+                         "folds (cascade); evidence_status: train_baseline.py's folds "
+                         "for both")
     args = ap.parse_args()
     tasks = TASKS if args.formulation == "cascade" else FULL_TASKS
     amp = torch.float16 if args.amp == "fp16" else None
@@ -317,19 +324,28 @@ def main():
     oof_prob = {}
     oof_report = {}
 
-    # --formulation full trains on every row, so it uses script 14's folds.
-    strat = np.array([FULL_TASKS["evidence_quality"]["labels"].index(
-        na(r["evidence_quality"])) if na(r["evidence_quality"]) in
-        FULL_TASKS["evidence_quality"]["labels"] else 0 for r in trv])
+    # --formulation full trains on every row, so it uses script 14's folds,
+    # or with --fold-stratify evidence_status those of train_baseline.py. With
+    # evidence_status the cascade keeps each row in its train_baseline fold, so
+    # all three formulations hold out the same rows.
+    if args.fold_stratify == "evidence_status":
+        strat = np.array([na(r["evidence_status"]) for r in trv])
+    else:
+        strat = np.array([FULL_TASKS["evidence_quality"]["labels"].index(
+            na(r["evidence_quality"])) if na(r["evidence_quality"]) in
+            FULL_TASKS["evidence_quality"]["labels"] else 0 for r in trv])
     shared_folds = list(StratifiedKFold(
         n_splits=args.folds, shuffle=True, random_state=args.split_seed
     ).split(np.zeros(len(trv)), strat))
+    fold_of = np.zeros(len(trv), dtype=int)
+    for k, (_, ib) in enumerate(shared_folds):
+        fold_of[ib] = k
     best_epochs = {}
 
     for t_idx, (task, spec) in enumerate(tasks.items()):
         labels = spec["labels"]
-        pool = []
-        for r in trv:
+        pool, pool_idx = [], []
+        for j, r in enumerate(trv):
             if spec["cond"]:
                 cf, cv = spec["cond"]
                 if na(r[cf]) != cv:
@@ -337,6 +353,7 @@ def main():
             v = na(r[task])
             if v in labels:
                 pool.append(r)
+                pool_idx.append(j)
         txt = [r["data"] or "" for r in pool]
         y = np.array([labels.index(na(r[task])) for r in pool])
         print("[%s] pool %d  dist %s" % (task, len(pool),
@@ -348,6 +365,10 @@ def main():
         if args.formulation == "full":
             assert len(pool) == len(trv)
             folds = shared_folds
+        elif args.fold_stratify == "evidence_status":
+            pf = fold_of[pool_idx]
+            folds = [(np.where(pf != k)[0], np.where(pf == k)[0])
+                     for k in range(args.folds)]
         else:
             folds = StratifiedKFold(n_splits=args.folds, shuffle=True,
                                     random_state=args.split_seed).split(

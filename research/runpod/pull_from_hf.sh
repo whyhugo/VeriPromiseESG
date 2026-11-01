@@ -4,10 +4,10 @@
 # into experiments/. A private repo needs a token with read access: HF_TOKEN,
 # a token saved by `hf auth login`, or the prompt below (not echoed or saved).
 #
-# usage: bash research/runpod/pull_from_hf.sh [name ...]   default: b2_p1 ... b2_p5
+# usage: bash research/runpod/pull_from_hf.sh [name ...]   default: b3_p1 ... b3_p6
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-[ $# -gt 0 ] || set -- b2_p1 b2_p2 b2_p3 b2_p4 b2_p5
+[ $# -gt 0 ] || set -- b3_p1 b3_p2 b3_p3 b3_p4 b3_p5 b3_p6
 if [ -z "${HF_TOKEN:-}" ] && [ ! -f ~/.cache/huggingface/token ]; then
   read -rsp "HF read token: " HF_TOKEN; echo
   export HF_TOKEN

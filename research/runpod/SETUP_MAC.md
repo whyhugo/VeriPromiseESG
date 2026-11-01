@@ -125,6 +125,17 @@ bash research/runpod/pull_from_hf.sh
 **之後要到 console 確認**：沒有殘留的 pod（失敗而 stop 的）；network volume 不會跟著 pod
 刪除，不再需要時要手動刪。
 
+### 第三批（`run_batch3.sh`）
+
+流程與第二批相同，只是六台、編號 1–6（內容見腳本開頭；REVISION_PLAN.md §10）：
+
+```bash
+bash research/runpod/run_batch3.sh 1 --smoke
+tmux new -d -s run "bash research/runpod/run_batch3.sh 1 2>&1 | tee -a experiments/run_b3_p1.log; echo EXIT \${PIPESTATUS[0]} >> experiments/run_b3_p1.log"
+```
+
+`pull_from_hf.sh` 不帶參數時拉 `b3_p1` … `b3_p6`。
+
 ## 7. 用完
 
 - 實驗跑完、結果拉回來之後，就 **Terminate pod**。pod 開著就持續計費。
