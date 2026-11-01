@@ -131,6 +131,7 @@ def main() -> None:
     # Accumulated softmax probabilities per field, averaged over checkpoints.
     prob_sum = {field: torch.zeros(num_samples, num_labels[field]) for field in EVAL_FIELDS}
     per_ckpt: dict[str, dict[str, torch.Tensor]] = {}
+    oof_ckpt: dict[str, dict[str, Any]] = {}
 
     for ckpt_path in args.checkpoint:
         print(f"Loading {ckpt_path}")
@@ -164,6 +165,30 @@ def main() -> None:
         for field in EVAL_FIELDS:
             prob_sum[field] += probs_ckpt[field]
         per_ckpt[str(ckpt_path)] = probs_ckpt
+        if args.save_probs:
+            # A CV fold checkpoint sits next to its held-out predictions; save the
+            # same checkpoint's probabilities on those rows too (out-of-fold), so
+            # threshold tuning needs no checkpoint later. Never fatal.
+            try:
+                val_path = Path(ckpt_path).parent / "predictions_val.json"
+                if val_path.exists():
+                    with val_path.open(encoding="utf-8") as f:
+                        val_rows = json.load(f)
+                    vloader = DataLoader(TestDataset(val_rows, tokenizer, max_len),
+                                         batch_size=args.batch_size, shuffle=False)
+                    vprobs = {field: [] for field in EVAL_FIELDS}
+                    with torch.no_grad():
+                        for batch in vloader:
+                            logits = model(input_ids=batch["input_ids"].to(device),
+                                           attention_mask=batch["attention_mask"].to(device))
+                            for field in EVAL_FIELDS:
+                                vprobs[field].append(torch.softmax(logits[field].float(), dim=-1).cpu())
+                    oof_ckpt[str(ckpt_path)] = {
+                        "ids": [row.get("id") for row in val_rows],
+                        "probs": {field: torch.cat(v) for field, v in vprobs.items()},
+                    }
+            except Exception as e:  # noqa: BLE001
+                print(f"WARNING: out-of-fold probabilities not saved for {ckpt_path}: {e}")
         del model
         if device.type == "cuda":
             torch.cuda.empty_cache()
@@ -196,7 +221,8 @@ def main() -> None:
 
     if args.save_probs:
         args.save_probs.parent.mkdir(parents=True, exist_ok=True)
-        torch.save({"ids": ids, "labels": EVAL_FIELDS, "probs": per_ckpt}, args.save_probs)
+        torch.save({"ids": ids, "labels": EVAL_FIELDS, "probs": per_ckpt, "oof": oof_ckpt},
+                   args.save_probs)
         print(f"Saved per-checkpoint probabilities -> {args.save_probs}")
 
 
