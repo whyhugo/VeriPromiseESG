@@ -451,3 +451,14 @@ TITAN RTX 上的原系統（0.6600）保留為論文報告的系統，它的測�
 
 完成後論文：Table 5 只留 main recipe 五 seed（shared／separate／factorized）；common schedule
 縮成一段，只說明初版 0.0269 與 0.0099 的來源；cascade oracle 改用新 Dm。
+
+### 10.1 實際執行（2026-11-01）
+
+- 一台 6 × RTX 4090 的 pod，`run_batch3_all.sh` 每張 GPU 跑一份。六份同時向 HF 下載模型會被
+  限流（429），所以先下載三個模型，訓練時 `HF_HUB_OFFLINE=1`。
+- 主系統改用 4090 上三個 seed 的三 backbone 集成，0.6600 只留一句交代。為了在 4090 上重做
+  調門檻，`predict_test.py` 另存每個 fold checkpoint 的 out-of-fold 機率；第一批的 RoBERTa C
+  s42/13/77 沒有存，所以作為 part 7 重跑（`run_batch3_rerun.sh`）。
+- `run_batch3_finish.sh` 接手收尾：暫停 `run_batch3_all.sh`（SIGSTOP，六份照跑），把 part 7
+  的三個 seed 排到最先空出的 GPU，七份都結束後上傳 b3_p1…b3_p7 再刪除 pod；它若中途結束，
+  就讓原本的收尾程式繼續，pod 不會一直開著。
