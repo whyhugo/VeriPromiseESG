@@ -61,35 +61,28 @@
 \email{baboom003@gmail.com}
 
 \begin{abstract}
-Traditional Chinese ESG promise verification requires four related predictions:
-promise status, evidence status, evidence quality, and verification timeline.
-Their labels form a hierarchy: the last three apply only when a promise
-exists, and evidence quality only when evidence exists. Labeled data are
-limited, and several classes are highly imbalanced. Our system is a
-supervised multi-task Transformer with a shared encoder, four task-specific
-heads, and class-weighted losses, trained with five-fold cross-validation over
-the merged training and validation partitions; it averages the probabilities
-of 15 RoBERTa, MacBERT, and Chinese DeBERTa-v2 checkpoints. Over three
-training seeds it achieves an overall Macro-F1, the unweighted mean of the
-four task-level Macro-F1 scores, of $0.6526 \pm 0.0033$ on the official test
-set, against 0.5234 for the retrieval-augmented LLM reference baseline.
-
-We then study the label hierarchy. With one training recipe and five seeds, a
-factorized formulation with one encoder per task and cascaded decoding scores
-the same as the shared-encoder model, and so do separate encoders without
-conditional training; a 0.0099 advantage of the factorized model under a
-weaker common schedule does not carry over. Factorization still guarantees
-hierarchy-consistent outputs without projection. Most evidence-status and
-evidence-quality errors of our system are gate errors, wrongly predicting or
-missing \texttt{N/A}, and nearly all false substantive predictions coincide
-with an error one level up. As diagnostic oracle estimates, applying gold parent labels as gates
-raises evidence status, verification timeline, and evidence quality by 0.105,
-0.071, and 0.093, and by more in the factorized cascade, whose downstream
-predictions depend on its upstream ones. Three trainings of the RoBERTa
-configuration with one seed vary at least as much as five different seeds
-(standard deviation 0.0044 against 0.0032). With 15 checkpoints on each side, three
-backbones do not outperform three RoBERTa seeds, and threshold tuning fitted
-on out-of-fold predictions lowers the test score of 13 of 16 systems.
+Traditional Chinese ESG promise verification requires four related
+predictions, promise status, evidence status, evidence quality, and
+verification timeline, whose labels form a hierarchy: the last three apply
+only when a promise exists, and evidence quality only when evidence exists.
+Our system is a multi-task Transformer with a shared encoder, four
+task-specific heads, and class-weighted losses, trained with five-fold
+cross-validation over the merged labeled partitions; it averages the
+probabilities of 15 RoBERTa, MacBERT, and Chinese DeBERTa-v2 checkpoints.
+Over three training seeds it reaches an overall Macro-F1, the unweighted mean
+of the four task-level Macro-F1 scores, of $0.6526 \pm 0.0033$ on the
+official test set, against 0.5234 for the retrieval-augmented LLM reference
+baseline. With one training recipe and five seeds, a factorized formulation
+with one encoder per task and cascaded decoding scores the same as the
+shared-encoder model; its benefit is hierarchy-consistent output. Most
+evidence-status and evidence-quality errors of our system are gate errors,
+wrongly predicting or missing \texttt{N/A}, and nearly all false substantive
+predictions coincide with an error one level up; as a diagnostic oracle, gold
+parent labels would raise the downstream tasks by 0.07 to 0.11 Macro-F1.
+Training one configuration repeatedly with the same seed varies the score as
+much as changing the seed, at equal ensemble size three backbones do not
+outperform seeds of one backbone, and threshold tuning does not transfer to
+the test set.
 \end{abstract}
 \keywords{ESG promise verification, Traditional Chinese, multi-task learning, label hierarchy, error analysis, ensemble learning}
 \maketitle
