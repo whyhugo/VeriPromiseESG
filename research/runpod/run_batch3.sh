@@ -34,13 +34,17 @@
 # With --smoke the upload is tested too, but the pod is neither stopped nor
 # terminated.
 #
-# usage: bash research/runpod/run_batch3.sh <pod 1-6> [--smoke] [--stop-after <hours>]
+# On one pod with six GPUs, run_batch3_all.sh runs the six parts side by side
+# with --no-finish, then uploads and terminates once for all of them.
+#
+# usage: bash research/runpod/run_batch3.sh <part 1-6> [--smoke] [--no-finish] [--stop-after <hours>]
 set -euo pipefail
 POD=$1; shift
-SMOKE=0; STOP_AFTER=0.25
+SMOKE=0; STOP_AFTER=0.25; FINISH=1
 while [ $# -gt 0 ]; do
   case $1 in
     --smoke) SMOKE=1 ;;
+    --no-finish) FINISH=0 ;;
     --stop-after) STOP_AFTER=$2; shift ;;
     *) echo "unknown option $1"; exit 1 ;;
   esac
@@ -88,7 +92,7 @@ else
 fi
 OUT=experiments/$NAME
 mkdir -p "$OUT/reports"
-trap finish EXIT
+[ "$FINISH" = 1 ] && trap finish EXIT
 
 step() {  # step <name> <command...>
   local name=$1; shift
