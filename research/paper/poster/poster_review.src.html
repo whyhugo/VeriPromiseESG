@@ -1,0 +1,164 @@
+<title>海報修改建議</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, poster teal as the only accent; each item is a numbered section because the items are ranked by priority. */
+:root {
+  --bg: #fbfcfc;
+  --surface: #f1f5f4;
+  --fg: #1d2b2a;
+  --muted: #56625f;
+  --rule: #d5dedc;
+  --accent: #1c6b66;
+  --figure-bg: #ffffff;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121918; --surface: #1a2423; --fg: #e3ebe9; --muted: #9aaaa6;
+    --rule: #2c3a38; --accent: #6cc0b8; --figure-bg: #ffffff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121918; --surface: #1a2423; --fg: #e3ebe9; --muted: #9aaaa6;
+  --rule: #2c3a38; --accent: #6cc0b8; --figure-bg: #ffffff; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+main { max-width: 46rem; margin: 0 auto; display: grid; gap: 3rem; }
+header { display: grid; gap: .5rem; border-bottom: 2px solid var(--accent); padding-bottom: 1.25rem; }
+.eyebrow { font-size: .8rem; letter-spacing: .08em; color: var(--accent); font-weight: 500; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.35; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; display: flex; gap: .75rem; align-items: baseline; }
+h3 { font-size: 1rem; font-family: var(--font-body); font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+.tag { font-family: var(--font-data); font-size: .8rem; color: var(--bg); background: var(--accent); padding: .1rem .5rem; border-radius: 3px; flex: none; position: relative; top: -.15rem; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.3rem; display: grid; gap: .35rem; }
+.lede { color: var(--muted); }
+section { display: grid; gap: 1.1rem; min-width: 0; }
+.block { display: grid; gap: .5rem; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: .92em; }
+figure { margin: 0; display: grid; gap: .5rem; }
+figure .frame { background: var(--figure-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem; }
+figure img { display: block; width: 100%; max-width: 100%; height: auto; }
+figcaption { font-size: .85rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { padding: .45rem .7rem; border-bottom: 1px solid var(--rule); text-align: left; }
+td.r, th.r { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+th { font-weight: 500; color: var(--muted); font-size: .82rem; }
+.option { background: var(--surface); border-radius: 4px; padding: 1rem 1.1rem; display: grid; gap: .5rem; }
+.option strong { color: var(--accent); }
+q { quotes: "「" "」"; }
+code { font-family: var(--font-data); font-size: .88em; }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+@media print {
+  body { padding-block: 0; font-size: 11pt; background: #ffffff; }
+  figure img { max-height: 62mm; width: auto; margin: 0 auto; }
+  main { gap: 2rem; }
+  section { break-inside: auto; }
+  figure, .option, table { break-inside: avoid; }
+}
+</style>
+
+<main>
+  <header>
+    <span class="eyebrow">TEAM_10671 · NTCIR-19 AI CUP-VeriPromiseESG 海報</span>
+    <h1>海報修改建議</h1>
+    <p class="lede">以下三項都在第 5 區「Analyses」，依優先順序排列。每項包含問題、修改方式，以及可以直接放進海報的圖。數字都和論文一致。</p>
+  </header>
+
+  <section>
+    <h2><span class="tag">P1-1</span>分析 b：大字數字是理想上限，核心的錯誤分析沒有出現</h2>
+    <div class="block">
+      <h3>問題</h3>
+      <ul>
+        <li>大字 <span class="num">+0.0930</span> 是<strong>用正確答案</strong>（gold evidence status）當閘門時，evidence quality 能提升的量。這是診斷用的理想上限（oracle），不是系統做得到的提升。遠處只看大字的人，會以為方法讓分數提升了 <span class="num">0.093</span>。</li>
+        <li>海報標題寫的是 Label-Hierarchy Error Analysis，但最核心的錯誤分析沒有放上去：下層任務的錯誤裡，有多少是「該不該填 N/A」判斷錯（閘門錯誤），有多少是選錯類別。</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h3>修改方式</h3>
+      <ol>
+        <li>大字改成 <span class="num">68%</span>，下方寫 <q>of evidence-quality errors are N/A decisions (gate errors)</q>。</li>
+        <li>放入下面的堆疊長條圖。</li>
+        <li><span class="num">0.0930</span> 降成小字，並寫明是理想上限，例如 <q>Oracle with gold evidence status: 0.4539 → 0.5469 (+0.0930); upper bound, not achievable.</q></li>
+        <li>「About 259 false "evidence exists"…」和「Misleading is never predicted」這兩句可以保留。空間不夠時，優先保留圖。</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="{{panel_b}}" alt="三個下層任務的測試集錯誤數堆疊長條圖。Evidence status：錯判 N/A 62、錯判有內容 151、選錯類別 187，閘門錯誤 53%。Evidence quality：107、265、174，閘門錯誤 68%。Verification timeline：59、150、493，閘門錯誤 30%。"></div>
+      <figcaption>圖 1　下層任務的測試集錯誤組成，三個 seed 平均。右側百分比為閘門錯誤（前兩段）占全部錯誤的比例。</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>任務</th><th class="r">錯判 N/A</th><th class="r">錯判有內容</th><th class="r">選錯類別</th><th class="r">總錯誤</th><th class="r">閘門錯誤</th></tr></thead>
+        <tbody>
+          <tr><td>Evidence status</td><td class="r">62</td><td class="r">151</td><td class="r">187</td><td class="r">400</td><td class="r">53%</td></tr>
+          <tr><td>Evidence quality</td><td class="r">107</td><td class="r">265</td><td class="r">174</td><td class="r">546</td><td class="r">68%</td></tr>
+          <tr><td>Verification timeline</td><td class="r">59</td><td class="r">150</td><td class="r">493</td><td class="r">702</td><td class="r">30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="tag">P1-2</span>分析 c：標題和內容不一致，重跑變異的發現沒有出現</h2>
+    <div class="block">
+      <h3>問題</h3>
+      <ul>
+        <li>標題是 <q>Tuning does not transfer</q>，但第三行 <q>3 backbones vs RoBERTa (3 seeds) +0.0019</q> 比的是集成裡放哪些模型，和調門檻無關。讀者會以為它也是調門檻的結果。</li>
+        <li>論文的主要發現之一「同一個 seed 重跑，分數差異和換 seed 一樣大」沒有出現在海報上。第 1 區寫的挑戰 <q>split sensitivity</q>，也需要這項結果當證據。</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h3>修改方式（二選一）</h3>
+      <div class="option">
+        <p><strong>做法 A（建議）</strong>　標題改成 <q>Small differences do not hold up</q>，改放下面的圖：</p>
+        <ul>
+          <li>上半：RoBERTa seed 42 訓練三次，分別是 <span class="num">0.6446</span>、<span class="num">0.6515</span>、<span class="num">0.6528</span>，範圍 <span class="num">0.0082</span>；五個不同 seed 的範圍是 <span class="num">0.0080</span>。</li>
+          <li>下半：調門檻在測試集上的變化與 95% 信賴區間。</li>
+          <li><q>3 backbones vs RoBERTa</q> 這行移到第 4 區結果下方的小字。</li>
+        </ul>
+      </div>
+      <div class="option">
+        <p><strong>做法 B（改動最小）</strong>　保留標題，刪掉第三行，並在說明文字最後補一句：<q>Adding MacBERT and DeBERTa to RoBERTa: +0.0019, 95% interval includes zero.</q></p>
+      </div>
+    </div>
+    <figure>
+      <div class="frame"><img src="{{panel_c}}" alt="上半：RoBERTa seed 42 三次訓練的測試分數範圍 0.0082，五個不同 seed 範圍 0.0080。下半：調門檻的變化與 95% 信賴區間，三模型集成 +0.0024 區間跨過 0，RoBERTa −0.0098、MacBERT −0.0088、DeBERTa −0.0090 區間都在 0 以下。"></div>
+      <figcaption>圖 2　上：同一個 seed 重跑與換 seed 的分數範圍。下：調門檻的變化，灰色表示區間跨過 0，青綠色表示顯著變差。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><span class="tag">P1-3</span>分析 c：區間圖太小，遠處看不清楚</h2>
+    <div class="block">
+      <h3>問題</h3>
+      <p>刻度數字（<span class="num">−0.02</span>、<span class="num">0</span>、<span class="num">+0.02</span>）和區間線都很細小。海報通常在一到兩公尺外閱讀，現在只看得到右側的數字，看不出區間有沒有跨過 0，而這正是這張圖要傳達的重點。</p>
+    </div>
+    <div class="block">
+      <h3>修改方式</h3>
+      <ul>
+        <li>刻度文字至少放大到和說明文字一樣大，區間線加粗、點加大。</li>
+        <li>在 0 的位置畫一條垂直虛線，貫穿所有行。</li>
+        <li>用顏色區分結果：區間跨過 0 用灰色，完全在 0 以下用青綠色。</li>
+        <li>直接採用圖 2 下半部即可，它已經是這個畫法。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    圖 1、圖 2 的印刷用向量檔：<code>research/paper/poster/poster_panel_b.pdf</code>、<code>poster_panel_c.pdf</code>（背景透明）。
+  </footer>
+</main>
