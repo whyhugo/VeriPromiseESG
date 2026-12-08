@@ -92,7 +92,7 @@ alpha): ① 0.977, ② 0.962, ③ 0.940, ④ 0.955.
 | **The current paper draft (Chinese)** | `research/diagnosis/paper_draft_zh_2026-08-30.tex` |
 | A structural checker for that draft | `research/diagnosis/check_tex.py` |
 
-**The references, all in `research/refs/`:**
+**The references (listed with links in `research/refs/README.md`; the PDFs are not in the public repo):**
 
 | file | what it is | why you want it |
 |---|---|---|
@@ -117,7 +117,7 @@ reproducible detail — hardware, hyperparameters, what was trained — and noth
 else.
 
 Also absent: nothing of consequence. Anything cited in the current draft that is
-not in `research/refs/` is cited from general knowledge and should be checked
+not in `research/refs/README.md` is cited from general knowledge and should be checked
 before it goes into a submission.
 
 ---

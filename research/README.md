@@ -3,11 +3,11 @@
 這個資料夾放的是競賽之後為 NTCIR-19 論文做的研究。競賽系統本身（訓練、推論、
 threshold tuning）在上一層的 `scripts/`，競賽提交檔在 `submissions/`。
 
-研究過程中分出三條線，**只有 A 是已投稿、正在修稿的論文**：
+研究過程中分出三條線，**A 是已定稿的 NTCIR-19 論文**：
 
 | 線 | 主題 | 狀態 | 主要位置 |
 |---|---|---|---|
-| A | 多任務 ensemble、joint 對 factorized、階層錯誤傳遞 | 已投稿（paper 80），依審稿意見修稿中 | `paper/` |
+| A | 多任務集成、標籤階層的建模與錯誤分析、重跑變異 | 已定稿（paper 80，最終稿 8 頁） | `paper/` |
 | B | VeriPromiseESG4K 與 ML-Promise 的分布比較 | 早期方向，已停 | 腳本 01–04 |
 | C | `evidence_quality` 為何特別難、子句層級跨度標註、棄權 | 另一篇草稿，未投稿 | `diagnosis/` |
 
@@ -15,14 +15,14 @@ threshold tuning）在上一層的 `scripts/`，競賽提交檔在 `submissions/
 
 ```
 research/
-  paper/        A 線：投稿 PDF、Overleaf 原始檔、審稿意見、修稿計畫（先讀 paper/README.md）
+  paper/        A 線：最終稿、投稿版、LaTeX 原始檔、海報用圖、修稿紀錄（先讀 paper/README.md）
   diagnosis/    C 線：中文草稿、進度報告、內部審閱、給新讀者的 context_for_reviewers.md
   scripts/      全部實驗腳本，編號依時間先後，三條線混在一起（對照見下表）
   output/       每支腳本產生的報告，檔名見下表
   artifacts/    LLM API 回應快取（s26、s35、s36、s40、s43、s44 對應腳本編號）
   data/         TWSE 公司資料、ML-Promise 參考數字與原始資料
-  refs/         引用的論文 PDF
-  runpod/       RunPod GPU 環境的設定腳本
+  refs/         參考文獻清單與取得連結（PDF 不放在 repo）
+  runpod/       RunPod GPU 環境的設定與批次實驗腳本
 ```
 
 `scripts/` 與 `output/` 沒有依線拆開，因為每支腳本用相對於自己的路徑讀寫資料，搬動
@@ -37,7 +37,7 @@ research/
 
 ## 腳本與報告對照
 
-### A 線：投稿論文會用到的
+### A 線：論文用到的（05–20 的「論文位置」指 6 頁投稿版）
 
 | 腳本 | 問題 | 報告 | 論文位置 |
 |---|---|---|---|
@@ -50,9 +50,11 @@ research/
 | 17 | `evidence_quality` 的 oracle 拆解 | `headroom_decomposition.md` | §6.4 oracle |
 | 18 | 不同目標函數下的決策規則 | `decision_rule_objectives.md` | — |
 | 20 | 訓練 epoch 數對各任務的影響 | `training_budget_curve.md` | —（修稿關鍵，見 `paper/REVISION_PLAN.md`） |
-| 55 | 修稿用：重算 Table 3、6、7 與 §6.4 oracle（raw 與 tuned 兩版），純 Python | `camera_ready_checks.md` | Table 3、6、7，§6.4 |
-| 56 | 修稿用：三個 seed 的 J／D／Jw／C／A1／A3 結果、同成員數 ensemble、ablation、OOF 互補性與 bootstrap（需 numpy、torch） | `revision_runs.{md,json}` | Table 5、新的 ensemble 與 ablation 表，§5、§6.2 |
-| 57 | 修稿第二批：五個 seed 的 J／F3／D、投稿配方下 Dsub 對 C、三 backbone Dsub（需 numpy、torch；匯入腳本 56 的計分） | `batch2_runs.{md,json}` | Table 5、§6.3 |
+| 55 | 修稿用：重算投稿版的表格與 oracle（raw 與 tuned 兩版），純 Python | `camera_ready_checks.md` | 投稿版 |
+| 56 | 修稿第一批：三個 seed 的各架構、同成員數集成、消融、OOF 互補性與 bootstrap（需 numpy、torch） | `revision_runs.{md,json}` | 最終稿表 9 |
+| 57 | 修稿第二批：五個 seed 的各架構、不同訓練配方的比較（需 numpy、torch；匯入腳本 56 的計分） | `batch2_runs.{md,json}` | 最終稿 §6.3 提到的「earlier gain 0.0099」 |
+| 58 | 修稿第三批（RTX 4090）：最終稿主要結果的全部數字（需 numpy、torch；匯入腳本 56、57） | `batch3_runs.{md,json}` | 最終稿表 2–8、10，§6 |
+| 59 | 海報第 5 區的三張小圖（需 matplotlib） | `paper/poster/poster_panel_{a,b,c}.{pdf,png}` | 海報 |
 
 ### B 線：ML-Promise 比較
 
