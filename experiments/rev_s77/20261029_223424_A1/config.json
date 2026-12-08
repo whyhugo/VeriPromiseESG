@@ -1,0 +1,88 @@
+{
+  "data_path": "data/vpesg_4k_train_1000.json",
+  "merge_val": false,
+  "val_data_path": "data/vpesg4k_val_1000.json",
+  "cv_folds": 0,
+  "cv_stratify_field": "evidence_status",
+  "full_train": false,
+  "output_dir": "experiments/rev_s77",
+  "experiment_name": "A1",
+  "model_name": "hfl/chinese-roberta-wwm-ext-large",
+  "max_len": 384,
+  "batch_size": 16,
+  "epochs": 15,
+  "lr": 4e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "dropout": 0.1,
+  "val_size": 0.2,
+  "limit_data": 0,
+  "seed": 77,
+  "split_seed": 42,
+  "holdout_val": true,
+  "num_workers": 0,
+  "max_train_batches": 0,
+  "grad_clip": 1.0,
+  "stratify_field": "",
+  "class_weight": "balanced",
+  "tensorboard": false,
+  "fp16": true,
+  "skip_plots": true,
+  "dry_run": false,
+  "run_dir": "experiments/rev_s77/20261029_223424_A1",
+  "eval_fields": {
+    "promise_status": [
+      "Yes",
+      "No"
+    ],
+    "verification_timeline": [
+      "already",
+      "within_2_years",
+      "between_2_and_5_years",
+      "more_than_5_years",
+      "N/A"
+    ],
+    "evidence_status": [
+      "Yes",
+      "No",
+      "N/A"
+    ],
+    "evidence_quality": [
+      "Clear",
+      "Not Clear",
+      "Misleading",
+      "N/A"
+    ]
+  },
+  "field_weights": {
+    "promise_status": 0.2,
+    "verification_timeline": 0.15,
+    "evidence_status": 0.3,
+    "evidence_quality": 0.35
+  },
+  "data_size": 1000,
+  "label_distribution": {
+    "promise_status": {
+      "Yes": 814,
+      "No": 186
+    },
+    "verification_timeline": {
+      "already": 366,
+      "within_2_years": 13,
+      "between_2_and_5_years": 238,
+      "more_than_5_years": 197,
+      "N/A": 186
+    },
+    "evidence_status": {
+      "Yes": 677,
+      "No": 137,
+      "N/A": 186
+    },
+    "evidence_quality": {
+      "Clear": 552,
+      "Not Clear": 124,
+      "Misleading": 1,
+      "N/A": 323
+    }
+  }
+}

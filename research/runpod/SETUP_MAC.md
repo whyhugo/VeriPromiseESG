@@ -58,7 +58,7 @@ rsync -avz -e "ssh -p <PORT> -i ~/.ssh/id_ed25519" root@<IP>:/workspace/VeriProm
 ## 5. 跑修稿實驗
 
 `research/runpod/run_seed.sh` 是一個 pod 要跑的全部內容（J、D、C、A1、A3，見
-`research/paper/REVISION_PLAN.md` §8.2）。三個 pod 各給一個初始化 seed，fold 切分都固定用 42。
+`research/paper/EXPERIMENT_LOG.md` 第一批）。三個 pod 各給一個初始化 seed，fold 切分都固定用 42。
 rsync 會把 `data/veripromiseesgdataset/`（test gold）一起送上去。
 
 ```bash
@@ -89,7 +89,7 @@ fold 接續。結果都在 `experiments/rev_s<seed>/`。每個 test 機率檔存
 
 ## 6. 第二批（`run_batch2.sh`）：跑完自己上傳、自己關，Mac 不必開著
 
-五個 pod 各跑一個編號（內容見腳本開頭的註解；REVISION_PLAN.md §9）。fold 一樣固定用 42。
+五個 pod 各跑一個編號（內容見腳本開頭的註解；research/paper/EXPERIMENT_LOG.md 第二批）。fold 一樣固定用 42。
 
 **HF token（每批 pod 做一次）**：在 HF 的 Settings → Access Tokens 建一個對
 `whyhugo/VeriPromiseESG-ntcir19`（dataset repo）有 write 權限的 token，然後在 Mac 上：
@@ -127,7 +127,7 @@ bash research/runpod/pull_from_hf.sh
 
 ### 第三批（`run_batch3.sh`）
 
-流程與第二批相同，只是六台、編號 1–6（內容見腳本開頭；REVISION_PLAN.md §10）：
+流程與第二批相同，只是六台、編號 1–6（內容見腳本開頭；research/paper/EXPERIMENT_LOG.md 第三批）：
 
 ```bash
 bash research/runpod/run_batch3.sh 1 --smoke

@@ -14,17 +14,14 @@ Verification〉，8 頁。
 | `submitted/TEAM_10671_ESG永續承諾驗證競賽_技術文件.pdf` | 競賽繳交的技術文件（中文，15 頁） |
 | `template/NTCIR-19_template.tex` | 主辦方的 NTCIR-19 範本 |
 | `poster/poster_panel_{a,b,c}.{pdf,png}` | 海報第 5 區的三張小圖，由 `research/scripts/59_poster_panels.py` 產生 |
-| `REVISION_PLAN.md` | 從投稿版到最終稿的修稿紀錄（各批實驗的設計與結果） |
-| `reviews/internal/codex_review_2026-08-31.md` | 投稿前的內部審閱 |
-
-審稿委員的評語不放在公開 repo。`REVISION_PLAN.md` 只記錄依評語做了哪些修改。
+| `EXPERIMENT_LOG.md` | 競賽後三批 RunPod 實驗的內容、指令、原始紀錄位置與主要結果 |
 
 ## 最終稿數字的出處
 
 除表 9 外，最終稿的結果都來自 RTX 4090 上的第三批實驗，由
 `research/scripts/58_batch3_runs.py` 產生 `research/output/batch3_runs.{md,json}`。
-輸入是 `experiments/b3_p*/`（gitignored，由 `research/runpod/pull_from_hf.sh`
-從 Hugging Face 取回）。
+輸入是 `experiments/b3_p*/` 的原始紀錄，已收進 repo。各批實驗的內容見
+[`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md)。
 
 | 論文位置 | 出處 |
 |---|---|

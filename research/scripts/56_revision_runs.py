@@ -1,4 +1,4 @@
-"""Analysis of the camera-ready revision runs (REVISION_PLAN section 8.2).
+"""Analysis of the camera-ready revision runs (batch 1 of research/paper/EXPERIMENT_LOG.md).
 
 Reads experiments/rev_s{42,13,77}/ (pulled from RunPod) and the original
 competition runs in ../experiments/, scores everything against the public gold

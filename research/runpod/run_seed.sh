@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One pod, one initialisation seed: the runs of research/paper/REVISION_PLAN.md
-# section 8.2. Folds are fixed with split seed 42 on every pod; only the
+# One pod, one initialisation seed: the runs of batch 1 in research/paper/EXPERIMENT_LOG.md.
+# Folds are fixed with split seed 42 on every pod; only the
 # initialisation seed differs between pods.
 #
 # Order puts the runs that decide the paper's story first:

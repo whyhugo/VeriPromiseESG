@@ -37,7 +37,7 @@ AI CUP 2026「ESG 永續承諾驗證競賽」本隊（TEAM_10671，國立臺灣�
 |---|---|
 | `scripts/` | 競賽系統：訓練、推論、threshold tuning、產生報告圖 |
 | `submissions/` | 競賽提交檔（最終提交為 `ens_3way_raw.csv`） |
-| `reports/`、`EXPERIMENT_SUMMARY.md` | 競賽報告與實驗紀錄 |
+| `reports/` | 競賽繳交的技術報告與圖 |
 | `data/` | 官方資料集與欄位定義（`DATA.md`） |
 | `notebooks/` | 主辦方提供的 baseline notebook |
 | `research/paper/` | NTCIR-19 論文：最終稿、投稿版、LaTeX 原始檔、海報用圖 |

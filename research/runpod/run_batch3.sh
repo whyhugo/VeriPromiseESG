@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Third batch of revision runs: the formulation comparison under the main
 # recipe with five seeds, and the shared-encoder MacBERT and DeBERTa runs
-# repeated on the RTX 4090 (REVISION_PLAN.md section 10). One pod per call:
+# repeated on the RTX 4090 (research/paper/EXPERIMENT_LOG.md, batch 3). One pod per call:
 #
 #   C      shared encoder, main recipe              (train_baseline.py)
 #   Fm     one encoder per subtask, all rows, N/A as a class, projected

@@ -1,0 +1,6 @@
+{
+  "weighted_score": null,
+  "best_epoch": 10,
+  "best_model_path": "experiments/rev_s42/20261029_223827_A3/best_model.pt",
+  "note": "full-train mode: trained on all labeled data, no validation."
+}

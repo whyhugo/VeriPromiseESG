@@ -25,7 +25,13 @@ Thumbs.db
 *.log
 checkpoints/
 models/
-experiments/
+experiments/*
+# Raw records of the three RunPod batches behind the paper (no model weights)
+!experiments/rev_s*/
+!experiments/b2_p*/
+!experiments/b3_p*/
+experiments/**/*.done
+!experiments/**/*.log
 
 # Data Files (Uncomment if you want to ignore all csv/json files in data/)
 # data/*.csv

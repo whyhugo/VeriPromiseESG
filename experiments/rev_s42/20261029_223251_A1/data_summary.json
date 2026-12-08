@@ -1,0 +1,33 @@
+{
+  "size": 1000,
+  "label_distribution": {
+    "promise_status": {
+      "Yes": 814,
+      "No": 186
+    },
+    "verification_timeline": {
+      "already": 366,
+      "within_2_years": 13,
+      "between_2_and_5_years": 238,
+      "more_than_5_years": 197,
+      "N/A": 186
+    },
+    "evidence_status": {
+      "Yes": 677,
+      "No": 137,
+      "N/A": 186
+    },
+    "evidence_quality": {
+      "Clear": 552,
+      "Not Clear": 124,
+      "Misleading": 1,
+      "N/A": 323
+    }
+  },
+  "text_length": {
+    "min": 35,
+    "max": 816,
+    "avg": 208.434,
+    "over_256": 256
+  }
+}

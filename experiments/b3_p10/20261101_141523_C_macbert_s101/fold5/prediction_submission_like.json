@@ -1,0 +1,2802 @@
+[
+  {
+    "id": "10005",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10006",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10011",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10016",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10026",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10032",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10036",
+    "promise_status": "Yes",
+    "verification_timeline": "N/A",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10037",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10038",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10044",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10045",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10046",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10049",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10050",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10066",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10067",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10069",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10080",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10083",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10084",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10088",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10090",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10091",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10097",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10103",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10104",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10112",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10114",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10115",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10116",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10117",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10118",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10123",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10124",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10125",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10127",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10131",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10132",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10137",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10138",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10143",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10149",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10162",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10169",
+    "promise_status": "No",
+    "verification_timeline": "already",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10170",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10172",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10180",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10181",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10189",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10193",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10194",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10202",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10206",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10213",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10214",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10215",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10217",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10219",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10231",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10243",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10251",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10255",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10260",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10269",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10270",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10290",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10291",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10293",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10298",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10305",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10307",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10315",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10323",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10349",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10352",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10359",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10376",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10382",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10384",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10385",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10387",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10388",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10389",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10395",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10401",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10402",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10408",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10416",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10441",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10442",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10444",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10447",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10449",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10457",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10467",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10495",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10500",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10505",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10508",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10510",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10511",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10514",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10516",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10527",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10529",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10534",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10543",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10544",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10547",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10548",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10553",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10561",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10568",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10576",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10577",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10582",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10583",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10594",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10596",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10609",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10620",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10623",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10627",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10629",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10634",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10637",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10645",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10652",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10659",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10666",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10667",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10669",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10673",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10674",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10680",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10685",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10689",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10695",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10702",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10705",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10708",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10709",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10710",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10714",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10716",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10720",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10721",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10724",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10732",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10736",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10746",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10754",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10757",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10767",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10769",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10776",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10779",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10785",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10788",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10789",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10793",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10799",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10805",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10808",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10810",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10813",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10817",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10819",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10822",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10824",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10825",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10826",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10827",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10828",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10832",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10837",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10839",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10842",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10861",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10864",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10865",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10874",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10879",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10880",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10883",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10896",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10897",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10911",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10918",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10921",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10925",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10927",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10930",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10938",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10948",
+    "promise_status": "Yes",
+    "verification_timeline": "within_2_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10957",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10961",
+    "promise_status": "No",
+    "verification_timeline": "already",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "10965",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10977",
+    "promise_status": "Yes",
+    "verification_timeline": "within_2_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "10978",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "10997",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11002",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11003",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11004",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11005",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11028",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11037",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11043",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11053",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11062",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11066",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11069",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11071",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11086",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11089",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11093",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11094",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11100",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11107",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11110",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11111",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11117",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11119",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11124",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11128",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11133",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11137",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11141",
+    "promise_status": "Yes",
+    "verification_timeline": "within_2_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11143",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11150",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11151",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11152",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11161",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11167",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11170",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11193",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11207",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11208",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11210",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11211",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11213",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11218",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11221",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11233",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11234",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11247",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11248",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11252",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11253",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11262",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11265",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11269",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11270",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11272",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11281",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11286",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11289",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11298",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11304",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11309",
+    "promise_status": "Yes",
+    "verification_timeline": "within_2_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11326",
+    "promise_status": "Yes",
+    "verification_timeline": "within_2_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11328",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11334",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11336",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11340",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11343",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11351",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11354",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11355",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11360",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11363",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11364",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11367",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11371",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11383",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11386",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11390",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11395",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11405",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11410",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11412",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11416",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11419",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11420",
+    "promise_status": "No",
+    "verification_timeline": "already",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11421",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11427",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11428",
+    "promise_status": "Yes",
+    "verification_timeline": "within_2_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11434",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11437",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11441",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11442",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11449",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11458",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11461",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11463",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11464",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11468",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11474",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11475",
+    "promise_status": "No",
+    "verification_timeline": "already",
+    "evidence_status": "N/A",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11477",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11483",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11485",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11500",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11502",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11516",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11517",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11524",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11530",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11531",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11532",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11543",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11560",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11566",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11571",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11572",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11585",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11586",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11603",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11605",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11607",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11609",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11614",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11619",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11620",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11639",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11641",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11648",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11651",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11652",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11655",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11657",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11664",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11674",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11681",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11684",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11687",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11694",
+    "promise_status": "Yes",
+    "verification_timeline": "within_2_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11703",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11711",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11726",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11727",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11733",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11744",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11749",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11751",
+    "promise_status": "No",
+    "verification_timeline": "already",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11754",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11757",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11770",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11773",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11777",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11780",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11784",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11787",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11791",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11793",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11794",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11799",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11801",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11809",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11811",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11813",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11816",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11818",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11821",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11824",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11828",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11829",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11833",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11835",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11836",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11837",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11840",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11845",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11852",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11853",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11854",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11856",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11872",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11884",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11886",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11888",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11900",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11901",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11905",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11908",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11915",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11917",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11933",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Not Clear"
+  },
+  {
+    "id": "11934",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11937",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11941",
+    "promise_status": "Yes",
+    "verification_timeline": "already",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11954",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11957",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11974",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11980",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11985",
+    "promise_status": "Yes",
+    "verification_timeline": "between_2_and_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11987",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  },
+  {
+    "id": "11990",
+    "promise_status": "No",
+    "verification_timeline": "N/A",
+    "evidence_status": "N/A",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11993",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "No",
+    "evidence_quality": "N/A"
+  },
+  {
+    "id": "11998",
+    "promise_status": "Yes",
+    "verification_timeline": "more_than_5_years",
+    "evidence_status": "Yes",
+    "evidence_quality": "Clear"
+  }
+]

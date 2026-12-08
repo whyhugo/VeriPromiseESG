@@ -9,14 +9,13 @@ threshold tuning）在上一層的 `scripts/`，競賽提交檔在 `submissions/
 |---|---|---|---|
 | A | 多任務集成、標籤階層的建模與錯誤分析、重跑變異 | 已定稿（paper 80，最終稿 8 頁） | `paper/` |
 | B | VeriPromiseESG4K 與 ML-Promise 的分布比較 | 早期方向，已停 | 腳本 01–04 |
-| C | `evidence_quality` 為何特別難、子句層級跨度標註、棄權 | 另一篇草稿，未投稿 | `diagnosis/` |
+| C | `evidence_quality` 為何特別難、子句層級跨度標註、棄權 | 探索性研究，未投稿 | 腳本與 `output/` |
 
 ## 目錄
 
 ```
 research/
-  paper/        A 線：最終稿、投稿版、LaTeX 原始檔、海報用圖、修稿紀錄（先讀 paper/README.md）
-  diagnosis/    C 線：中文草稿、進度報告、內部審閱、給新讀者的 context_for_reviewers.md
+  paper/        A 線：最終稿、投稿版、LaTeX 原始檔、海報用圖、實驗紀錄（先讀 paper/README.md）
   scripts/      全部實驗腳本，編號依時間先後，三條線混在一起（對照見下表）
   output/       每支腳本產生的報告，檔名見下表
   artifacts/    LLM API 回應快取（s26、s35、s36、s40、s43、s44 對應腳本編號）
@@ -49,7 +48,7 @@ research/
 | 16 | 不依賴競賽權重的評估方式 | `independent_evaluation.{md,json}` | Table 3 |
 | 17 | `evidence_quality` 的 oracle 拆解 | `headroom_decomposition.md` | §6.4 oracle |
 | 18 | 不同目標函數下的決策規則 | `decision_rule_objectives.md` | — |
-| 20 | 訓練 epoch 數對各任務的影響 | `training_budget_curve.md` | —（修稿關鍵，見 `paper/REVISION_PLAN.md`） |
+| 20 | 訓練 epoch 數對各任務的影響 | `training_budget_curve.md` | — |
 | 55 | 修稿用：重算投稿版的表格與 oracle（raw 與 tuned 兩版），純 Python | `camera_ready_checks.md` | 投稿版 |
 | 56 | 修稿第一批：三個 seed 的各架構、同成員數集成、消融、OOF 互補性與 bootstrap（需 numpy、torch） | `revision_runs.{md,json}` | 最終稿表 9 |
 | 57 | 修稿第二批：五個 seed 的各架構、不同訓練配方的比較（需 numpy、torch；匯入腳本 56 的計分） | `batch2_runs.{md,json}` | 最終稿 §6.3 提到的「earlier gain 0.0099」 |
@@ -76,9 +75,9 @@ research/
 | 10 | `s4_feature_fusion.md` |
 | 11 | `misleading_zeroshot.md` |
 | 19 | `llm_augmentation.md` |
-| 21 | （沒有獨立報告，結果寫在 `diagnosis/progress_report_2026-08-27.*`） |
+| 21 | （沒有獨立報告） |
 | 22 | `llm_vote_weights.md` |
-| 23–25 | （沒有獨立報告，結果寫在 `diagnosis/progress_report_2026-08-27.*`） |
+| 23–25 | （沒有獨立報告） |
 | 26 | `frontier_api_ceiling.md` |
 | 27 | `span_clean_redo.md` |
 | 28 | `span_extraction_feasibility.md` |

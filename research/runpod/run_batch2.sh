@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Second batch of revision runs, one pod per call (REVISION_PLAN.md section 9):
+# Second batch of revision runs, one pod per call (research/paper/EXPERIMENT_LOG.md, batch 2):
 #
 #   F3     one model per subtask on all rows, N/A as a class, projected  (script 13 --formulation full)
 #   J, D   two more initialisation seeds of the formulation comparison (scripts 14, 13)

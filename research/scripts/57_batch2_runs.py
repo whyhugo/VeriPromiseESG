@@ -1,4 +1,4 @@
-"""Analysis of the second batch of revision runs (REVISION_PLAN section 9).
+"""Analysis of the second batch of revision runs (batch 2 of research/paper/EXPERIMENT_LOG.md).
 
 Reads experiments/rev_s{42,13,77}/ (first batch) and experiments/b2_p{1..5}/
 (second batch, pulled from the Hub with research/runpod/pull_from_hf.sh), and

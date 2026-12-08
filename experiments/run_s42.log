@@ -1,0 +1,13 @@
+== J already done
+== D already done
+== C_train already done
+== C_predict already done
+== A1_train already done
+== A1_predict already done
+A3 epochs = median best epoch of C = 10
+== A3_train already done
+== A3_predict already done
+== Jw already done
+== all done 2026-10-30 05:24:07
+== pod stops in 2h unless experiments/KEEP_ALIVE exists
+EXIT 0

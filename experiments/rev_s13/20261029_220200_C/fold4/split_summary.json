@@ -1,0 +1,52 @@
+{
+  "train_size": 1600,
+  "val_size": 400,
+  "train_distribution": {
+    "promise_status": {
+      "Yes": 1302,
+      "No": 298
+    },
+    "verification_timeline": {
+      "already": 565,
+      "within_2_years": 25,
+      "between_2_and_5_years": 414,
+      "more_than_5_years": 298,
+      "N/A": 298
+    },
+    "evidence_status": {
+      "Yes": 1076,
+      "No": 226,
+      "N/A": 298
+    },
+    "evidence_quality": {
+      "Clear": 899,
+      "Not Clear": 175,
+      "Misleading": 2,
+      "N/A": 524
+    }
+  },
+  "val_distribution": {
+    "promise_status": {
+      "Yes": 325,
+      "No": 75
+    },
+    "verification_timeline": {
+      "already": 153,
+      "within_2_years": 9,
+      "between_2_and_5_years": 84,
+      "more_than_5_years": 79,
+      "N/A": 75
+    },
+    "evidence_status": {
+      "Yes": 269,
+      "No": 56,
+      "N/A": 75
+    },
+    "evidence_quality": {
+      "Clear": 219,
+      "Not Clear": 50,
+      "Misleading": 0,
+      "N/A": 131
+    }
+  }
+}

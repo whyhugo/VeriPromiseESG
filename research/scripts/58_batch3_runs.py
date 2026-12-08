@@ -1,4 +1,4 @@
-"""Analysis of the third batch of revision runs (REVISION_PLAN section 10).
+"""Analysis of the third batch of revision runs (batch 3 of research/paper/EXPERIMENT_LOG.md).
 
 Every run here was trained on RTX 4090 GPUs (RunPod) under the main recipe,
 with train_baseline.py's folds (stratified by evidence_status, split seed 42).
