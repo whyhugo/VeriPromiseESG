@@ -101,6 +101,19 @@ def parse_args() -> argparse.Namespace:
         help="Use only the first N samples. Intended for smoke tests.",
     )
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--split-seed",
+        type=int,
+        default=None,
+        help="Seed for the CV folds / hold-out split. Defaults to --seed; set it "
+        "to keep the folds fixed while --seed varies model initialization.",
+    )
+    parser.add_argument(
+        "--holdout-val",
+        action="store_true",
+        help="Train on --data-path only and select the epoch on --val-data-path "
+        "(the official train/val split).",
+    )
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument(
         "--max-train-batches",
@@ -710,7 +723,7 @@ def run_cross_validation(
     from sklearn.model_selection import StratifiedKFold
 
     strat = [item[args.cv_stratify_field] for item in data]
-    skf = StratifiedKFold(n_splits=args.cv_folds, shuffle=True, random_state=args.seed)
+    skf = StratifiedKFold(n_splits=args.cv_folds, shuffle=True, random_state=args.split_seed)
 
     fold_metrics: list[dict[str, Any]] = []
     for fold, (train_idx, val_idx) in enumerate(skf.split(data, strat), start=1):
@@ -754,6 +767,10 @@ def run_cross_validation(
 
 def main() -> None:
     args = parse_args()
+    if args.split_seed is None:
+        args.split_seed = args.seed
+    if args.holdout_val and (args.merge_val or args.full_train or args.cv_folds > 1):
+        raise SystemExit("--holdout-val cannot be combined with --merge-val, --full-train or --cv-folds")
     data = load_data(args.data_path)
     if args.merge_val:
         val_extra = load_data(args.val_data_path)
@@ -785,10 +802,17 @@ def main() -> None:
         run_training(args, run_dir, data, [], all_data=data)
         return
 
+    if args.holdout_val:
+        val_data = load_data(args.val_data_path)
+        if args.limit_data > 0:
+            val_data = val_data[:args.limit_data]
+        run_training(args, run_dir, data, val_data, all_data=data + val_data)
+        return
+
     from sklearn.model_selection import train_test_split
     stratify = [item[args.stratify_field] for item in data] if args.stratify_field else None
     train_data, val_data = train_test_split(
-        data, test_size=args.val_size, random_state=args.seed, stratify=stratify,
+        data, test_size=args.val_size, random_state=args.split_seed, stratify=stratify,
     )
     run_training(args, run_dir, train_data, val_data, all_data=data)
 

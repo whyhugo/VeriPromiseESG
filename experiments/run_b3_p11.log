@@ -1,0 +1,595 @@
+== C_macbert_s202 start 2026-11-01 14:15:43
+/usr/local/lib/python3.12/dist-packages/torch/optim/lr_scheduler.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+Merged validation set: +1000 -> 2000 labeled samples.
+
+########################################################################
+# Fold 1/5  train=1600 val=400
+########################################################################
+Epoch 1 step 50/100 loss=4.2936
+Epoch 1 step 100/100 loss=4.7280
+Epoch 1: loss=4.3428 weighted_score=0.51545
+  promise_status: macro_f1=0.7700 micro_f1=0.8725
+  verification_timeline: macro_f1=0.2959 micro_f1=0.2700
+  evidence_status: macro_f1=0.6565 micro_f1=0.7475
+  evidence_quality: macro_f1=0.3431 micro_f1=0.6375
+Epoch 2 step 50/100 loss=3.6245
+Epoch 2 step 100/100 loss=2.7458
+Epoch 2: loss=3.3888 weighted_score=0.55094
+  promise_status: macro_f1=0.7445 micro_f1=0.8225
+  verification_timeline: macro_f1=0.4738 micro_f1=0.5375
+  evidence_status: macro_f1=0.6294 micro_f1=0.6975
+  evidence_quality: macro_f1=0.4061 micro_f1=0.6225
+Epoch 3 step 50/100 loss=2.0883
+Epoch 3 step 100/100 loss=2.3368
+Epoch 3: loss=2.5731 weighted_score=0.56694
+  promise_status: macro_f1=0.7728 micro_f1=0.8725
+  verification_timeline: macro_f1=0.4642 micro_f1=0.5350
+  evidence_status: macro_f1=0.6409 micro_f1=0.7300
+  evidence_quality: macro_f1=0.4299 micro_f1=0.6875
+Epoch 4 step 50/100 loss=2.0270
+Epoch 4 step 100/100 loss=3.5302
+Epoch 4: loss=1.8520 weighted_score=0.54945
+  promise_status: macro_f1=0.7550 micro_f1=0.8725
+  verification_timeline: macro_f1=0.4867 micro_f1=0.5525
+  evidence_status: macro_f1=0.6378 micro_f1=0.7325
+  evidence_quality: macro_f1=0.3832 micro_f1=0.5450
+Epoch 5 step 50/100 loss=0.9561
+Epoch 5 step 100/100 loss=1.1241
+Epoch 5: loss=1.2325 weighted_score=0.58841
+  promise_status: macro_f1=0.7967 micro_f1=0.8800
+  verification_timeline: macro_f1=0.4923 micro_f1=0.5950
+  evidence_status: macro_f1=0.6755 micro_f1=0.7650
+  evidence_quality: macro_f1=0.4359 micro_f1=0.6675
+Epoch 6 step 50/100 loss=1.2328
+Epoch 6 step 100/100 loss=0.6560
+Epoch 6: loss=1.0117 weighted_score=0.55129
+  promise_status: macro_f1=0.7389 micro_f1=0.8650
+  verification_timeline: macro_f1=0.5226 micro_f1=0.5825
+  evidence_status: macro_f1=0.6185 micro_f1=0.7275
+  evidence_quality: macro_f1=0.3988 micro_f1=0.5925
+Epoch 7 step 50/100 loss=0.4721
+Epoch 7 step 100/100 loss=0.3942
+Epoch 7: loss=0.6306 weighted_score=0.54237
+  promise_status: macro_f1=0.7301 micro_f1=0.8700
+  verification_timeline: macro_f1=0.4624 micro_f1=0.5700
+  evidence_status: macro_f1=0.6176 micro_f1=0.7375
+  evidence_quality: macro_f1=0.4049 micro_f1=0.6125
+Epoch 8 step 50/100 loss=0.2340
+Epoch 8 step 100/100 loss=0.4106
+Epoch 8: loss=0.4040 weighted_score=0.57778
+  promise_status: macro_f1=0.7861 micro_f1=0.8850
+  verification_timeline: macro_f1=0.4779 micro_f1=0.5825
+  evidence_status: macro_f1=0.6576 micro_f1=0.7650
+  evidence_quality: macro_f1=0.4331 micro_f1=0.6450
+Epoch 9 step 50/100 loss=0.4441
+Epoch 9 step 100/100 loss=0.0580
+Epoch 9: loss=0.2288 weighted_score=0.58335
+  promise_status: macro_f1=0.7776 micro_f1=0.8850
+  verification_timeline: macro_f1=0.5416 micro_f1=0.5950
+  evidence_status: macro_f1=0.6496 micro_f1=0.7500
+  evidence_quality: macro_f1=0.4335 micro_f1=0.6750
+Epoch 10 step 50/100 loss=0.0689
+Epoch 10 step 100/100 loss=0.2670
+Epoch 10: loss=0.1182 weighted_score=0.56380
+  promise_status: macro_f1=0.7396 micro_f1=0.8600
+  verification_timeline: macro_f1=0.5367 micro_f1=0.5975
+  evidence_status: macro_f1=0.6274 micro_f1=0.7525
+  evidence_quality: macro_f1=0.4204 micro_f1=0.6775
+Epoch 11 step 50/100 loss=0.0782
+Epoch 11 step 100/100 loss=0.0235
+Epoch 11: loss=0.0629 weighted_score=0.57972
+  promise_status: macro_f1=0.7732 micro_f1=0.8750
+  verification_timeline: macro_f1=0.4863 micro_f1=0.5975
+  evidence_status: macro_f1=0.6613 micro_f1=0.7600
+  evidence_quality: macro_f1=0.4392 micro_f1=0.6825
+Epoch 12 step 50/100 loss=0.0086
+Epoch 12 step 100/100 loss=0.0094
+Epoch 12: loss=0.0289 weighted_score=0.56469
+  promise_status: macro_f1=0.7384 micro_f1=0.8675
+  verification_timeline: macro_f1=0.5216 micro_f1=0.5850
+  evidence_status: macro_f1=0.6270 micro_f1=0.7550
+  evidence_quality: macro_f1=0.4304 micro_f1=0.6650
+Epoch 13 step 50/100 loss=0.0063
+Epoch 13 step 100/100 loss=0.0077
+Epoch 13: loss=0.0233 weighted_score=0.57953
+  promise_status: macro_f1=0.7800 micro_f1=0.8825
+  verification_timeline: macro_f1=0.4940 micro_f1=0.6075
+  evidence_status: macro_f1=0.6482 micro_f1=0.7650
+  evidence_quality: macro_f1=0.4427 micro_f1=0.6900
+Epoch 14 step 50/100 loss=0.0060
+Epoch 14 step 100/100 loss=0.0166
+Epoch 14: loss=0.0072 weighted_score=0.57919
+  promise_status: macro_f1=0.7582 micro_f1=0.8725
+  verification_timeline: macro_f1=0.5390 micro_f1=0.6050
+  evidence_status: macro_f1=0.6423 micro_f1=0.7600
+  evidence_quality: macro_f1=0.4400 micro_f1=0.6875
+Epoch 15 step 50/100 loss=0.0069
+Epoch 15 step 100/100 loss=0.0047
+Epoch 15: loss=0.0057 weighted_score=0.57690
+  promise_status: macro_f1=0.7517 micro_f1=0.8725
+  verification_timeline: macro_f1=0.5388 micro_f1=0.6100
+  evidence_status: macro_f1=0.6382 micro_f1=0.7600
+  evidence_quality: macro_f1=0.4408 micro_f1=0.6875
+========================================================================
+Run directory: experiments/b3_p11/20261101_141543_C_macbert_s202/fold1
+Best epoch: 5
+Final weighted score: 0.58841
+========================================================================
+
+########################################################################
+# Fold 2/5  train=1600 val=400
+########################################################################
+Epoch 1 step 50/100 loss=4.4317
+Epoch 1 step 100/100 loss=4.3697
+Epoch 1: loss=4.3566 weighted_score=0.45806
+  promise_status: macro_f1=0.6170 micro_f1=0.6550
+  verification_timeline: macro_f1=0.3391 micro_f1=0.4275
+  evidence_status: macro_f1=0.5202 micro_f1=0.5300
+  evidence_quality: macro_f1=0.3650 micro_f1=0.5650
+Epoch 2 step 50/100 loss=3.0155
+Epoch 2 step 100/100 loss=4.6132
+Epoch 2: loss=3.6587 weighted_score=0.48797
+  promise_status: macro_f1=0.7136 micro_f1=0.8600
+  verification_timeline: macro_f1=0.3640 micro_f1=0.4225
+  evidence_status: macro_f1=0.6132 micro_f1=0.7350
+  evidence_quality: macro_f1=0.3048 micro_f1=0.5875
+Epoch 3 step 50/100 loss=5.0036
+Epoch 3 step 100/100 loss=3.1407
+Epoch 3: loss=3.3310 weighted_score=0.57653
+  promise_status: macro_f1=0.7818 micro_f1=0.8425
+  verification_timeline: macro_f1=0.4660 micro_f1=0.5500
+  evidence_status: macro_f1=0.6566 micro_f1=0.7050
+  evidence_quality: macro_f1=0.4380 micro_f1=0.6675
+Epoch 4 step 50/100 loss=1.4397
+Epoch 4 step 100/100 loss=1.9638
+Epoch 4: loss=2.5423 weighted_score=0.56987
+  promise_status: macro_f1=0.7697 micro_f1=0.8700
+  verification_timeline: macro_f1=0.4819 micro_f1=0.5475
+  evidence_status: macro_f1=0.6608 micro_f1=0.7425
+  evidence_quality: macro_f1=0.4154 micro_f1=0.6300
+Epoch 5 step 50/100 loss=2.7522
+Epoch 5 step 100/100 loss=1.4041
+Epoch 5: loss=1.9080 weighted_score=0.59075
+  promise_status: macro_f1=0.8151 micro_f1=0.9025
+  verification_timeline: macro_f1=0.5035 micro_f1=0.5800
+  evidence_status: macro_f1=0.6730 micro_f1=0.7250
+  evidence_quality: macro_f1=0.4295 micro_f1=0.6350
+Epoch 6 step 50/100 loss=1.1981
+Epoch 6 step 100/100 loss=5.1597
+Epoch 6: loss=1.5354 weighted_score=0.57853
+  promise_status: macro_f1=0.7999 micro_f1=0.8825
+  verification_timeline: macro_f1=0.5264 micro_f1=0.6025
+  evidence_status: macro_f1=0.6603 micro_f1=0.7125
+  evidence_quality: macro_f1=0.4043 micro_f1=0.5550
+Epoch 7 step 50/100 loss=0.9273
+Epoch 7 step 100/100 loss=0.6565
+Epoch 7: loss=1.0402 weighted_score=0.62592
+  promise_status: macro_f1=0.8249 micro_f1=0.9000
+  verification_timeline: macro_f1=0.6005 micro_f1=0.6325
+  evidence_status: macro_f1=0.7206 micro_f1=0.8150
+  evidence_quality: macro_f1=0.4420 micro_f1=0.6950
+Epoch 8 step 50/100 loss=0.2646
+Epoch 8 step 100/100 loss=1.3279
+Epoch 8: loss=0.6730 weighted_score=0.61615
+  promise_status: macro_f1=0.8222 micro_f1=0.8950
+  verification_timeline: macro_f1=0.5958 micro_f1=0.6325
+  evidence_status: macro_f1=0.7173 micro_f1=0.7950
+  evidence_quality: macro_f1=0.4204 micro_f1=0.7100
+Epoch 9 step 50/100 loss=0.1527
+Epoch 9 step 100/100 loss=0.3935
+Epoch 9: loss=0.4212 weighted_score=0.61011
+  promise_status: macro_f1=0.8047 micro_f1=0.8950
+  verification_timeline: macro_f1=0.5750 micro_f1=0.6325/usr/local/lib/python3.12/dist-packages/torch/optim/lr_scheduler.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+
+  evidence_status: macro_f1=0.6778 micro_f1=0.7950
+  evidence_quality: macro_f1=0.4560 micro_f1=0.6875
+Epoch 10 step 50/100 loss=0.1401
+Epoch 10 step 100/100 loss=0.2097
+Epoch 10: loss=0.2620 weighted_score=0.60887
+  promise_status: macro_f1=0.7906 micro_f1=0.8925
+  verification_timeline: macro_f1=0.5804 micro_f1=0.6175
+  evidence_status: macro_f1=0.7035 micro_f1=0.8075
+  evidence_quality: macro_f1=0.4361 micro_f1=0.6575
+Epoch 11 step 50/100 loss=0.0809
+Epoch 11 step 100/100 loss=0.0929
+Epoch 11: loss=0.1447 weighted_score=0.61004
+  promise_status: macro_f1=0.7996 micro_f1=0.8950
+  verification_timeline: macro_f1=0.5708 micro_f1=0.6425
+  evidence_status: macro_f1=0.7036 micro_f1=0.8100
+  evidence_quality: macro_f1=0.4384 micro_f1=0.6700
+Epoch 12 step 50/100 loss=0.0498
+Epoch 12 step 100/100 loss=0.0496
+Epoch 12: loss=0.0772 weighted_score=0.61548
+  promise_status: macro_f1=0.8111 micro_f1=0.9050
+  verification_timeline: macro_f1=0.5854 micro_f1=0.6350
+  evidence_status: macro_f1=0.7046 micro_f1=0.8000
+  evidence_quality: macro_f1=0.4402 micro_f1=0.6950
+Epoch 13 step 50/100 loss=0.0107
+Epoch 13 step 100/100 loss=0.0182
+Epoch 13: loss=0.0352 weighted_score=0.61152
+  promise_status: macro_f1=0.8056 micro_f1=0.8975
+  verification_timeline: macro_f1=0.5628 micro_f1=0.6300
+  evidence_status: macro_f1=0.7173 micro_f1=0.8100
+  evidence_quality: macro_f1=0.4309 micro_f1=0.6850
+Epoch 14 step 50/100 loss=0.0169
+Epoch 14 step 100/100 loss=0.0061
+Epoch 14: loss=0.0173 weighted_score=0.61835
+  promise_status: macro_f1=0.8162 micro_f1=0.9050
+  verification_timeline: macro_f1=0.5744 micro_f1=0.6375
+  evidence_status: macro_f1=0.7253 micro_f1=0.8175
+  evidence_quality: macro_f1=0.4324 micro_f1=0.6800
+Epoch 15 step 50/100 loss=0.0114
+Epoch 15 step 100/100 loss=0.0100
+Epoch 15: loss=0.0111 weighted_score=0.62158
+  promise_status: macro_f1=0.8162 micro_f1=0.9050
+  verification_timeline: macro_f1=0.5712 micro_f1=0.6325
+  evidence_status: macro_f1=0.7278 micro_f1=0.8175
+  evidence_quality: macro_f1=0.4409 micro_f1=0.6900
+========================================================================
+Run directory: experiments/b3_p11/20261101_141543_C_macbert_s202/fold2
+Best epoch: 7
+Final weighted score: 0.62592
+========================================================================
+
+########################################################################
+# Fold 3/5  train=1600 val=400
+########################################################################
+Epoch 1 step 50/100 loss=4.8354
+Epoch 1 step 100/100 loss=5.1017
+Epoch 1: loss=4.3894 weighted_score=0.47564
+  promise_status: macro_f1=0.6875 micro_f1=0.7350
+  verification_timeline: macro_f1=0.2946 micro_f1=0.3850
+  evidence_status: macro_f1=0.5509 micro_f1=0.6300
+  evidence_quality: macro_f1=0.3677 micro_f1=0.5425
+Epoch 2 step 50/100 loss=3.6901
+Epoch 2 step 100/100 loss=2.5190
+Epoch 2: loss=3.6210 weighted_score=0.57929
+  promise_status: macro_f1=0.8046 micro_f1=0.8675
+  verification_timeline: macro_f1=0.5234 micro_f1=0.5575
+  evidence_status: macro_f1=0.6391 micro_f1=0.6850
+  evidence_quality: macro_f1=0.4233 micro_f1=0.6500
+Epoch 3 step 50/100 loss=2.2240
+Epoch 3 step 100/100 loss=2.9181
+Epoch 3: loss=2.7835 weighted_score=0.57971
+  promise_status: macro_f1=0.8118 micro_f1=0.8950
+  verification_timeline: macro_f1=0.5448 micro_f1=0.6000
+  evidence_status: macro_f1=0.6354 micro_f1=0.6950
+  evidence_quality: macro_f1=0.4143 micro_f1=0.6175
+Epoch 4 step 50/100 loss=2.3622
+Epoch 4 step 100/100 loss=4.0525
+Epoch 4: loss=2.0063 weighted_score=0.53490
+  promise_status: macro_f1=0.7883 micro_f1=0.8750
+  verification_timeline: macro_f1=0.4834 micro_f1=0.5400
+  evidence_status: macro_f1=0.5870 micro_f1=0.6100
+  evidence_quality: macro_f1=0.3675 micro_f1=0.5925
+Epoch 5 step 50/100 loss=0.8471
+Epoch 5 step 100/100 loss=1.3626
+Epoch 5: loss=1.4207 weighted_score=0.58213
+  promise_status: macro_f1=0.7817 micro_f1=0.8775
+  verification_timeline: macro_f1=0.5978 micro_f1=0.6050
+  evidence_status: macro_f1=0.6291 micro_f1=0.6900
+  evidence_quality: macro_f1=0.4212 micro_f1=0.6450
+Epoch 6 step 50/100 loss=0.5833
+Epoch 6 step 100/100 loss=1.4645
+Epoch 6: loss=0.9870 weighted_score=0.58894
+  promise_status: macro_f1=0.8198 micro_f1=0.9025
+  verification_timeline: macro_f1=0.5517 micro_f1=0.6000
+  evidence_status: macro_f1=0.6523 micro_f1=0.7275
+  evidence_quality: macro_f1=0.4186 micro_f1=0.6725
+Epoch 7 step 50/100 loss=0.6057
+Epoch 7 step 100/100 loss=0.3156
+Epoch 7: loss=0.7982 weighted_score=0.62378
+  promise_status: macro_f1=0.8220 micro_f1=0.9025
+  verification_timeline: macro_f1=0.6449 micro_f1=0.6450
+  evidence_status: macro_f1=0.7007 micro_f1=0.7875
+  evidence_quality: macro_f1=0.4355 micro_f1=0.6825
+Epoch 8 step 50/100 loss=0.4098
+Epoch 8 step 100/100 loss=0.7141
+Epoch 8: loss=0.4918 weighted_score=0.57922
+  promise_status: macro_f1=0.7817 micro_f1=0.8775
+  verification_timeline: macro_f1=0.5754 micro_f1=0.6075
+  evidence_status: macro_f1=0.6382 micro_f1=0.7400
+  evidence_quality: macro_f1=0.4146 micro_f1=0.6500
+Epoch 9 step 50/100 loss=1.3718
+Epoch 9 step 100/100 loss=0.6594
+Epoch 9: loss=0.2697 weighted_score=0.58636
+  promise_status: macro_f1=0.7979 micro_f1=0.8900
+  verification_timeline: macro_f1=0.6264 micro_f1=0.5900
+  evidence_status: macro_f1=0.6333 micro_f1=0.7325
+  evidence_quality: macro_f1=0.4081 micro_f1=0.6650
+Epoch 10 step 50/100 loss=0.0600
+Epoch 10 step 100/100 loss=0.2710
+Epoch 10: loss=0.1545 weighted_score=0.58207
+  promise_status: macro_f1=0.7945 micro_f1=0.8800
+  verification_timeline: macro_f1=0.6211 micro_f1=0.6150
+  evidence_status: macro_f1=0.6241 micro_f1=0.7475
+  evidence_quality: macro_f1=0.4079 micro_f1=0.6600
+Epoch 11 step 50/100 loss=0.0175
+Epoch 11 step 100/100 loss=0.0304
+Epoch 11: loss=0.0836 weighted_score=0.59393
+  promise_status: macro_f1=0.7995 micro_f1=0.8875
+  verification_timeline: macro_f1=0.5984 micro_f1=0.6175
+  evidence_status: macro_f1=0.6468 micro_f1=0.7550
+  evidence_quality: macro_f1=0.4292 micro_f1=0.6550
+Epoch 12 step 50/100 loss=0.0350
+Epoch 12 step 100/100 loss=0.0098
+Epoch 12: loss=0.0602 weighted_score=0.60413
+  promise_status: macro_f1=0.8140 micro_f1=0.9000
+  verification_timeline: macro_f1=0.6264 micro_f1=0.6325
+  evidence_status: macro_f1=0.6673 micro_f1=0.7800
+  evidence_quality: macro_f1=0.4205 micro_f1=0.6725
+Epoch 13 step 50/100 loss=0.0078
+Epoch 13 step 100/100 loss=0.0109
+Epoch 13: loss=0.0212 weighted_score=0.60863
+  promise_status: macro_f1=0.8162 micro_f1=0.9050
+  verification_timeline: macro_f1=0.6140 micro_f1=0.6300
+  evidence_status: macro_f1=0.6807 micro_f1=0.7825
+  evidence_quality: macro_f1=0.4259 micro_f1=0.6800
+Epoch 14 step 50/100 loss=0.0061
+Epoch 14 step 100/100 loss=0.1196
+Epoch 14: loss=0.0104 weighted_score=0.60119
+  promise_status: macro_f1=0.8022 micro_f1=0.8950
+  verification_timeline: macro_f1=0.6210 micro_f1=0.6225
+  evidence_status: macro_f1=0.6688 micro_f1=0.7725
+  evidence_quality: macro_f1=0.4199 micro_f1=0.6750
+Epoch 15 step 50/100 loss=0.0061
+Epoch 15 step 100/100 loss=0.0060
+Epoch 15: loss=0.0072 weighted_score=0.60150
+  promise_status: macro_f1=0.8022 micro_f1=0.8950
+  verification_timeline: macro_f1=0.6203 micro_f1=0.6225
+  evidence_status: macro_f1=0.6656 micro_f1=0.7725
+  evidence_quality: macro_f1=0.4238 micro_f1=0.6775
+========================================================================
+Run directory: experiments/b3_p11/20261101_141543_C_macbert_s202/fold3
+Best epoch: 7
+Final weighted score: 0.62378
+========================================================================
+
+########################################################################
+# Fold 4/5  train=1600 val=400
+########################################################################
+Epoch 1 step 50/100 loss=4.6366
+Epoch 1 step 100/100 loss=3.5194
+Epoch 1: loss=4.4310 weighted_score=0.47900
+  promise_status: macro_f1=0.7247 micro_f1=0.8625
+  verification_timeline: macro_f1=0.3404 micro_f1=0.3775
+  evidence_status: macro_f1=0.5971 micro_f1=0.7325
+  evidence_quality: macro_f1=0.2968 micro_f1=0.4150
+Epoch 2 step 50/100 loss=3.5464
+Epoch 2 step 100/100 loss=2.8565
+Epoch 2: loss=3.4419 weighted_score=0.46989
+  promise_status: macro_f1=0.6191 micro_f1=0.6575/usr/local/lib/python3.12/dist-packages/torch/optim/lr_scheduler.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+
+  verification_timeline: macro_f1=0.3762 micro_f1=0.4750
+  evidence_status: macro_f1=0.5405 micro_f1=0.5675
+  evidence_quality: macro_f1=0.3642 micro_f1=0.5400
+Epoch 3 step 50/100 loss=2.9034
+Epoch 3 step 100/100 loss=2.8124
+Epoch 3: loss=2.6836 weighted_score=0.59461
+  promise_status: macro_f1=0.7954 micro_f1=0.8825
+  verification_timeline: macro_f1=0.5574 micro_f1=0.5700
+  evidence_status: macro_f1=0.6926 micro_f1=0.7925
+  evidence_quality: macro_f1=0.4118 micro_f1=0.6800
+Epoch 4 step 50/100 loss=2.1960
+Epoch 4 step 100/100 loss=2.4789
+Epoch 4: loss=2.0050 weighted_score=0.56492
+  promise_status: macro_f1=0.7546 micro_f1=0.8575
+  verification_timeline: macro_f1=0.5194 micro_f1=0.5250
+  evidence_status: macro_f1=0.6143 micro_f1=0.6900
+  evidence_quality: macro_f1=0.4338 micro_f1=0.6525
+Epoch 5 step 50/100 loss=1.8932
+Epoch 5 step 100/100 loss=1.2239
+Epoch 5: loss=1.3778 weighted_score=0.57058
+  promise_status: macro_f1=0.7679 micro_f1=0.8800
+  verification_timeline: macro_f1=0.5319 micro_f1=0.5575
+  evidence_status: macro_f1=0.6393 micro_f1=0.7575
+  evidence_quality: macro_f1=0.4155 micro_f1=0.6500
+Epoch 6 step 50/100 loss=1.4947
+Epoch 6 step 100/100 loss=1.2239
+Epoch 6: loss=1.0026 weighted_score=0.57319
+  promise_status: macro_f1=0.7551 micro_f1=0.8700
+  verification_timeline: macro_f1=0.5343 micro_f1=0.5350
+  evidence_status: macro_f1=0.6658 micro_f1=0.7650
+  evidence_quality: macro_f1=0.4065 micro_f1=0.6600
+Epoch 7 step 50/100 loss=0.5572
+Epoch 7 step 100/100 loss=0.8077
+Epoch 7: loss=0.6981 weighted_score=0.56894
+  promise_status: macro_f1=0.7490 micro_f1=0.8575
+  verification_timeline: macro_f1=0.5393 micro_f1=0.6025
+  evidence_status: macro_f1=0.6406 micro_f1=0.7525
+  evidence_quality: macro_f1=0.4174 micro_f1=0.6450
+Epoch 8 step 50/100 loss=0.4742
+Epoch 8 step 100/100 loss=0.3532
+Epoch 8: loss=0.4458 weighted_score=0.59382
+  promise_status: macro_f1=0.8105 micro_f1=0.8875
+  verification_timeline: macro_f1=0.5609 micro_f1=0.5775
+  evidence_status: macro_f1=0.6643 micro_f1=0.7675
+  evidence_quality: macro_f1=0.4238 micro_f1=0.6575
+Epoch 9 step 50/100 loss=0.2527
+Epoch 9 step 100/100 loss=0.1116
+Epoch 9: loss=0.2879 weighted_score=0.58230
+  promise_status: macro_f1=0.7400 micro_f1=0.8550
+  verification_timeline: macro_f1=0.5496 micro_f1=0.5575
+  evidence_status: macro_f1=0.6489 micro_f1=0.7475
+  evidence_quality: macro_f1=0.4491 micro_f1=0.6900
+Epoch 10 step 50/100 loss=0.1785
+Epoch 10 step 100/100 loss=0.0758
+Epoch 10: loss=0.1586 weighted_score=0.55945
+  promise_status: macro_f1=0.7362 micro_f1=0.8600
+  verification_timeline: macro_f1=0.5394 micro_f1=0.5650
+  evidence_status: macro_f1=0.6058 micro_f1=0.7400
+  evidence_quality: macro_f1=0.4273 micro_f1=0.6650
+Epoch 11 step 50/100 loss=0.0157
+Epoch 11 step 100/100 loss=0.0322
+Epoch 11: loss=0.0885 weighted_score=0.55228
+  promise_status: macro_f1=0.7353 micro_f1=0.8650
+  verification_timeline: macro_f1=0.5065 micro_f1=0.5500
+  evidence_status: macro_f1=0.6105 micro_f1=0.7475
+  evidence_quality: macro_f1=0.4174 micro_f1=0.6650
+Epoch 12 step 50/100 loss=0.0313
+Epoch 12 step 100/100 loss=0.0248
+Epoch 12: loss=0.0491 weighted_score=0.56343
+  promise_status: macro_f1=0.7423 micro_f1=0.8650
+  verification_timeline: macro_f1=0.5242 micro_f1=0.5725
+  evidence_status: macro_f1=0.6341 micro_f1=0.7475
+  evidence_quality: macro_f1=0.4174 micro_f1=0.6550
+Epoch 13 step 50/100 loss=0.0063
+Epoch 13 step 100/100 loss=0.0113
+Epoch 13: loss=0.0237 weighted_score=0.55861
+  promise_status: macro_f1=0.7347 micro_f1=0.8675
+  verification_timeline: macro_f1=0.5391 micro_f1=0.5700
+  evidence_status: macro_f1=0.6168 micro_f1=0.7500
+  evidence_quality: macro_f1=0.4164 micro_f1=0.6525
+Epoch 14 step 50/100 loss=0.0064
+Epoch 14 step 100/100 loss=0.0070
+Epoch 14: loss=0.0098 weighted_score=0.55517
+  promise_status: macro_f1=0.7353 micro_f1=0.8650
+  verification_timeline: macro_f1=0.5386 micro_f1=0.5650
+  evidence_status: macro_f1=0.6158 micro_f1=0.7525
+  evidence_quality: macro_f1=0.4074 micro_f1=0.6550
+Epoch 15 step 50/100 loss=0.0059
+Epoch 15 step 100/100 loss=0.0062
+Epoch 15: loss=0.0066 weighted_score=0.55485
+  promise_status: macro_f1=0.7420 micro_f1=0.8675
+  verification_timeline: macro_f1=0.5419 micro_f1=0.5700
+  evidence_status: macro_f1=0.6137 micro_f1=0.7500
+  evidence_quality: macro_f1=0.4031 micro_f1=0.6575
+========================================================================
+Run directory: experiments/b3_p11/20261101_141543_C_macbert_s202/fold4
+Best epoch: 3
+Final weighted score: 0.59461
+========================================================================
+
+########################################################################
+# Fold 5/5  train=1600 val=400
+########################################################################
+Epoch 1 step 50/100 loss=4.4149
+Epoch 1 step 100/100 loss=3.7724
+Epoch 1: loss=4.4124 weighted_score=0.45398
+  promise_status: macro_f1=0.6247 micro_f1=0.6625
+  verification_timeline: macro_f1=0.2797 micro_f1=0.3675
+  evidence_status: macro_f1=0.5148 micro_f1=0.5275
+  evidence_quality: macro_f1=0.3790 micro_f1=0.5725
+Epoch 2 step 50/100 loss=4.0201
+Epoch 2 step 100/100 loss=3.0346
+Epoch 2: loss=3.4529 weighted_score=0.55796
+  promise_status: macro_f1=0.7666 micro_f1=0.8675
+  verification_timeline: macro_f1=0.4218 micro_f1=0.5100
+  evidence_status: macro_f1=0.6495 micro_f1=0.7350
+  evidence_quality: macro_f1=0.4186 micro_f1=0.7075
+Epoch 3 step 50/100 loss=3.6351
+Epoch 3 step 100/100 loss=2.5643
+Epoch 3: loss=2.6703 weighted_score=0.53387
+  promise_status: macro_f1=0.7153 micro_f1=0.7775
+  verification_timeline: macro_f1=0.5088 micro_f1=0.5125
+  evidence_status: macro_f1=0.6190 micro_f1=0.6475
+  evidence_quality: macro_f1=0.3680 micro_f1=0.5575
+Epoch 4 step 50/100 loss=2.4681
+Epoch 4 step 100/100 loss=2.0246
+Epoch 4: loss=1.9108 weighted_score=0.58542
+  promise_status: macro_f1=0.7995 micro_f1=0.8875
+  verification_timeline: macro_f1=0.5509 micro_f1=0.5500
+  evidence_status: macro_f1=0.6554 micro_f1=0.7050
+  evidence_quality: macro_f1=0.4179 micro_f1=0.6075
+Epoch 5 step 50/100 loss=0.5336
+Epoch 5 step 100/100 loss=0.9415
+Epoch 5: loss=1.3374 weighted_score=0.58100
+  promise_status: macro_f1=0.7849 micro_f1=0.8800
+  verification_timeline: macro_f1=0.5318 micro_f1=0.5675
+  evidence_status: macro_f1=0.6588 micro_f1=0.7650
+  evidence_quality: macro_f1=0.4189 micro_f1=0.6650
+Epoch 6 step 50/100 loss=0.2931
+Epoch 6 step 100/100 loss=1.0056
+Epoch 6: loss=0.9248 weighted_score=0.59227
+  promise_status: macro_f1=0.7938 micro_f1=0.8850
+  verification_timeline: macro_f1=0.5954 micro_f1=0.6000
+  evidence_status: macro_f1=0.6568 micro_f1=0.7425
+  evidence_quality: macro_f1=0.4205 micro_f1=0.6450
+Epoch 7 step 50/100 loss=0.4208
+Epoch 7 step 100/100 loss=0.3717
+Epoch 7: loss=0.6538 weighted_score=0.60050
+  promise_status: macro_f1=0.8063 micro_f1=0.8875
+  verification_timeline: macro_f1=0.6107 micro_f1=0.5900
+  evidence_status: macro_f1=0.6636 micro_f1=0.7225
+  evidence_quality: macro_f1=0.4245 micro_f1=0.6600
+Epoch 8 step 50/100 loss=0.5802
+Epoch 8 step 100/100 loss=0.2241
+Epoch 8: loss=0.3909 weighted_score=0.62045
+  promise_status: macro_f1=0.8106 micro_f1=0.8925
+  verification_timeline: macro_f1=0.6056 micro_f1=0.5850
+  evidence_status: macro_f1=0.7011 micro_f1=0.7875
+  evidence_quality: macro_f1=0.4489 micro_f1=0.6975
+Epoch 9 step 50/100 loss=0.1046
+Epoch 9 step 100/100 loss=0.2142
+Epoch 9: loss=0.2121 weighted_score=0.61087
+  promise_status: macro_f1=0.7967 micro_f1=0.8800
+  verification_timeline: macro_f1=0.6084 micro_f1=0.6050
+  evidence_status: macro_f1=0.6856 micro_f1=0.7750
+  evidence_quality: macro_f1=0.4416 micro_f1=0.7125
+Epoch 10 step 50/100 loss=0.1876
+Epoch 10 step 100/100 loss=0.0902
+Epoch 10: loss=0.1111 weighted_score=0.58222
+  promise_status: macro_f1=0.8031 micro_f1=0.8850
+  verification_timeline: macro_f1=0.5469 micro_f1=0.5550
+  evidence_status: macro_f1=0.6283 micro_f1=0.7675
+  evidence_quality: macro_f1=0.4317 micro_f1=0.6650
+Epoch 11 step 50/100 loss=0.0250
+Epoch 11 step 100/100 loss=0.0455
+Epoch 11: loss=0.0615 weighted_score=0.58678
+  promise_status: macro_f1=0.7906 micro_f1=0.8825
+  verification_timeline: macro_f1=0.5759 micro_f1=0.5750
+  evidence_status: macro_f1=0.6435 micro_f1=0.7575
+  evidence_quality: macro_f1=0.4264 micro_f1=0.6750
+Epoch 12 step 50/100 loss=0.0270
+Epoch 12 step 100/100 loss=0.0116
+Epoch 12: loss=0.0205 weighted_score=0.60051
+  promise_status: macro_f1=0.8004 micro_f1=0.8900
+  verification_timeline: macro_f1=0.6332 micro_f1=0.6125
+  evidence_status: macro_f1=0.6516 micro_f1=0.7650
+  evidence_quality: macro_f1=0.4285 micro_f1=0.6850
+Epoch 13 step 50/100 loss=0.0158
+Epoch 13 step 100/100 loss=0.0060
+Epoch 13: loss=0.0119 weighted_score=0.60068
+  promise_status: macro_f1=0.8004 micro_f1=0.8900
+  verification_timeline: macro_f1=0.5989 micro_f1=0.5875
+  evidence_status: macro_f1=0.6601 micro_f1=0.7675
+  evidence_quality: macro_f1=0.4364 micro_f1=0.6850
+Epoch 14 step 50/100 loss=0.0046
+Epoch 14 step 100/100 loss=0.0062
+Epoch 14: loss=0.0061 weighted_score=0.60641
+  promise_status: macro_f1=0.8061 micro_f1=0.8925
+  verification_timeline: macro_f1=0.6142 micro_f1=0.5975
+  evidence_status: macro_f1=0.6690 micro_f1=0.7725
+  evidence_quality: macro_f1=0.4353 micro_f1=0.6875
+Epoch 15 step 50/100 loss=0.0046
+Epoch 15 step 100/100 loss=0.0042
+Epoch 15: loss=0.0054 weighted_score=0.60157
+  promise_status: macro_f1=0.8061 micro_f1=0.8925
+  verification_timeline: macro_f1=0.6032 micro_f1=0.5925
+  evidence_status: macro_f1=0.6642 micro_f1=0.7700
+  evidence_quality: macro_f1=0.4303 micro_f1=0.6850
+========================================================================
+Run directory: experiments/b3_p11/20261101_141543_C_macbert_s202/fold5
+Best epoch: 8
+Final weighted score: 0.62045
+========================================================================
+
+========================================================================
+CV 5-fold weighted_score: 0.61064 ± 0.01584
+  promise_status: 0.8099 ± 0.0123
+  verification_timeline: 0.5801 ± 0.0519
+  evidence_status: 0.6981 ± 0.0146
+  evidence_quality: 0.4348 ± 0.0125
+========================================================================
+Loading experiments/b3_p11/20261101_141543_C_macbert_s202/fold1/best_model.pt
+Loading experiments/b3_p11/20261101_141543_C_macbert_s202/fold2/best_model.pt
+Loading experiments/b3_p11/20261101_141543_C_macbert_s202/fold3/best_model.pt
+Loading experiments/b3_p11/20261101_141543_C_macbert_s202/fold4/best_model.pt
+Loading experiments/b3_p11/20261101_141543_C_macbert_s202/fold5/best_model.pt
+Wrote 2000 rows from 5 checkpoint(s) -> experiments/b3_p11/C_macbert_s202_test.csv
+Saved per-checkpoint probabilities -> experiments/b3_p11/C_macbert_s202_test_probs.pt
+== C_macbert_s202 done 2026-11-01 14:44:53
+EXIT 0

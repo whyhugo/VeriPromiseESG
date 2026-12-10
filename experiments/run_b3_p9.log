@@ -1,0 +1,360 @@
+== Dm_macbert_s77 start 2026-11-01 13:58:30
+[promise_status] pool 2000  dist {'No': np.int64(373), 'Yes': np.int64(1627)}
+    epoch 1 val macro-F1 0.7580
+    epoch 2 val macro-F1 0.8132
+    epoch 3 val macro-F1 0.7270
+    epoch 4 val macro-F1 0.7517
+    epoch 5 val macro-F1 0.7809
+    epoch 6 val macro-F1 0.7805
+    epoch 7 val macro-F1 0.7759
+    epoch 8 val macro-F1 0.7578
+    epoch 9 val macro-F1 0.7390
+    epoch 10 val macro-F1 0.7900
+    epoch 11 val macro-F1 0.7878
+    epoch 12 val macro-F1 0.7878
+    epoch 13 val macro-F1 0.7878
+    epoch 14 val macro-F1 0.7878
+    epoch 15 val macro-F1 0.7878
+  [promise_status] fold 1/5, epoch 2, 4.6 min
+    epoch 1 val macro-F1 0.7217
+    epoch 2 val macro-F1 0.8217
+    epoch 3 val macro-F1 0.8187
+    epoch 4 val macro-F1 0.7844
+    epoch 5 val macro-F1 0.7969
+    epoch 6 val macro-F1 0.8304
+    epoch 7 val macro-F1 0.8140
+    epoch 8 val macro-F1 0.8223
+    epoch 9 val macro-F1 0.8208
+    epoch 10 val macro-F1 0.8241
+    epoch 11 val macro-F1 0.8276
+    epoch 12 val macro-F1 0.8202
+    epoch 13 val macro-F1 0.8215
+    epoch 14 val macro-F1 0.8249
+    epoch 15 val macro-F1 0.8249
+  [promise_status] fold 2/5, epoch 6, 4.6 min
+    epoch 1 val macro-F1 0.7722
+    epoch 2 val macro-F1 0.7647
+    epoch 3 val macro-F1 0.7734
+    epoch 4 val macro-F1 0.8283
+    epoch 5 val macro-F1 0.7809
+    epoch 6 val macro-F1 0.8120
+    epoch 7 val macro-F1 0.8140
+    epoch 8 val macro-F1 0.7934
+    epoch 9 val macro-F1 0.8157
+    epoch 10 val macro-F1 0.8169
+    epoch 11 val macro-F1 0.8169
+    epoch 12 val macro-F1 0.8189
+    epoch 13 val macro-F1 0.8189
+    epoch 14 val macro-F1 0.8189
+    epoch 15 val macro-F1 0.8189
+  [promise_status] fold 3/5, epoch 4, 4.6 min
+    epoch 1 val macro-F1 0.7841
+    epoch 2 val macro-F1 0.7147
+    epoch 3 val macro-F1 0.6914
+    epoch 4 val macro-F1 0.7954
+    epoch 5 val macro-F1 0.7881
+    epoch 6 val macro-F1 0.7145
+    epoch 7 val macro-F1 0.7232
+    epoch 8 val macro-F1 0.7366
+    epoch 9 val macro-F1 0.7203
+    epoch 10 val macro-F1 0.7137
+    epoch 11 val macro-F1 0.7099
+    epoch 12 val macro-F1 0.7099
+    epoch 13 val macro-F1 0.7099
+    epoch 14 val macro-F1 0.7166
+    epoch 15 val macro-F1 0.7137
+  [promise_status] fold 4/5, epoch 4, 4.6 min
+    epoch 1 val macro-F1 0.7881
+    epoch 2 val macro-F1 0.7490
+    epoch 3 val macro-F1 0.7841
+    epoch 4 val macro-F1 0.7881
+    epoch 5 val macro-F1 0.7731
+    epoch 6 val macro-F1 0.7900
+    epoch 7 val macro-F1 0.7799
+    epoch 8 val macro-F1 0.7914
+    epoch 9 val macro-F1 0.7920
+    epoch 10 val macro-F1 0.7835
+    epoch 11 val macro-F1 0.7764
+    epoch 12 val macro-F1 0.7881
+    epoch 13 val macro-F1 0.7855
+    epoch 14 val macro-F1 0.7823
+    epoch 15 val macro-F1 0.7855
+  [promise_status] fold 5/5, epoch 9, 4.6 min
+[promise_status] OOF macro-F1 0.8120
+[evidence_status] pool 1627  dist {'No': np.int64(282), 'Yes': np.int64(1345)}
+    epoch 1 val macro-F1 0.4348
+    epoch 2 val macro-F1 0.6360
+    epoch 3 val macro-F1 0.7242
+    epoch 4 val macro-F1 0.7337
+    epoch 5 val macro-F1 0.6768
+    epoch 6 val macro-F1 0.7115
+    epoch 7 val macro-F1 0.7175
+    epoch 8 val macro-F1 0.7187
+    epoch 9 val macro-F1 0.7130
+    epoch 10 val macro-F1 0.7140
+    epoch 11 val macro-F1 0.7184
+    epoch 12 val macro-F1 0.7184
+    epoch 13 val macro-F1 0.7184
+    epoch 14 val macro-F1 0.7184
+    epoch 15 val macro-F1 0.7184
+  [evidence_status] fold 1/5, epoch 4, 3.8 min
+    epoch 1 val macro-F1 0.6946
+    epoch 2 val macro-F1 0.7555
+    epoch 3 val macro-F1 0.6340
+    epoch 4 val macro-F1 0.7768
+    epoch 5 val macro-F1 0.7484
+    epoch 6 val macro-F1 0.6942
+    epoch 7 val macro-F1 0.7759
+    epoch 8 val macro-F1 0.7557
+    epoch 9 val macro-F1 0.7053
+    epoch 10 val macro-F1 0.7187
+    epoch 11 val macro-F1 0.7521
+    epoch 12 val macro-F1 0.7521
+    epoch 13 val macro-F1 0.7598
+    epoch 14 val macro-F1 0.7598
+    epoch 15 val macro-F1 0.7598
+  [evidence_status] fold 2/5, epoch 4, 3.8 min
+    epoch 1 val macro-F1 0.7227
+    epoch 2 val macro-F1 0.6763
+    epoch 3 val macro-F1 0.7186
+    epoch 4 val macro-F1 0.7128
+    epoch 5 val macro-F1 0.7274
+    epoch 6 val macro-F1 0.6326
+    epoch 7 val macro-F1 0.7125
+    epoch 8 val macro-F1 0.6961
+    epoch 9 val macro-F1 0.7011
+    epoch 10 val macro-F1 0.6961
+    epoch 11 val macro-F1 0.7081
+    epoch 12 val macro-F1 0.7152
+    epoch 13 val macro-F1 0.7058
+    epoch 14 val macro-F1 0.7058
+    epoch 15 val macro-F1 0.7058
+  [evidence_status] fold 3/5, epoch 5, 3.8 min
+    epoch 1 val macro-F1 0.4264
+    epoch 2 val macro-F1 0.6793
+    epoch 3 val macro-F1 0.7029
+    epoch 4 val macro-F1 0.7627
+    epoch 5 val macro-F1 0.7164
+    epoch 6 val macro-F1 0.7101
+    epoch 7 val macro-F1 0.7341
+    epoch 8 val macro-F1 0.7200
+    epoch 9 val macro-F1 0.7292
+    epoch 10 val macro-F1 0.7245
+    epoch 11 val macro-F1 0.7002
+    epoch 12 val macro-F1 0.7138
+    epoch 13 val macro-F1 0.7138
+    epoch 14 val macro-F1 0.7138
+    epoch 15 val macro-F1 0.7138
+  [evidence_status] fold 4/5, epoch 4, 3.8 min
+    epoch 1 val macro-F1 0.5959
+    epoch 2 val macro-F1 0.7280
+    epoch 3 val macro-F1 0.6669
+    epoch 4 val macro-F1 0.7482
+    epoch 5 val macro-F1 0.7095
+    epoch 6 val macro-F1 0.7308
+    epoch 7 val macro-F1 0.7306
+    epoch 8 val macro-F1 0.7140
+    epoch 9 val macro-F1 0.7147
+    epoch 10 val macro-F1 0.7200
+    epoch 11 val macro-F1 0.7388
+    epoch 12 val macro-F1 0.7388
+    epoch 13 val macro-F1 0.7388
+    epoch 14 val macro-F1 0.7302
+    epoch 15 val macro-F1 0.7302
+  [evidence_status] fold 5/5, epoch 4, 3.8 min
+[evidence_status] OOF macro-F1 0.7498
+[verification_timeline] pool 1627  dist {'already': np.int64(718), 'within_2_years': np.int64(34), 'between_2_and_5_years': np.int64(498), 'more_than_5_years': np.int64(377)}
+    epoch 1 val macro-F1 0.3666
+    epoch 2 val macro-F1 0.5022
+    epoch 3 val macro-F1 0.4819
+    epoch 4 val macro-F1 0.4402
+    epoch 5 val macro-F1 0.5818
+    epoch 6 val macro-F1 0.4643
+    epoch 7 val macro-F1 0.5491
+    epoch 8 val macro-F1 0.5664
+    epoch 9 val macro-F1 0.4998
+    epoch 10 val macro-F1 0.4822
+    epoch 11 val macro-F1 0.5029
+    epoch 12 val macro-F1 0.5603
+    epoch 13 val macro-F1 0.5600
+    epoch 14 val macro-F1 0.5638
+    epoch 15 val macro-F1 0.5641
+  [verification_timeline] fold 1/5, epoch 5, 3.8 min
+    epoch 1 val macro-F1 0.3776
+    epoch 2 val macro-F1 0.4401
+    epoch 3 val macro-F1 0.4732
+    epoch 4 val macro-F1 0.5781
+    epoch 5 val macro-F1 0.5891
+    epoch 6 val macro-F1 0.6385
+    epoch 7 val macro-F1 0.5561
+    epoch 8 val macro-F1 0.4975
+    epoch 9 val macro-F1 0.6141
+    epoch 10 val macro-F1 0.5987
+    epoch 11 val macro-F1 0.5948
+    epoch 12 val macro-F1 0.6001
+    epoch 13 val macro-F1 0.5968
+    epoch 14 val macro-F1 0.6650
+    epoch 15 val macro-F1 0.6650
+  [verification_timeline] fold 2/5, epoch 14, 3.8 min
+    epoch 1 val macro-F1 0.3904
+    epoch 2 val macro-F1 0.4769
+    epoch 3 val macro-F1 0.4277
+    epoch 4 val macro-F1 0.4823
+    epoch 5 val macro-F1 0.5511
+    epoch 6 val macro-F1 0.5015
+    epoch 7 val macro-F1 0.5881
+    epoch 8 val macro-F1 0.5829
+    epoch 9 val macro-F1 0.5274
+    epoch 10 val macro-F1 0.5686
+    epoch 11 val macro-F1 0.5518
+    epoch 12 val macro-F1 0.5753
+    epoch 13 val macro-F1 0.5771
+    epoch 14 val macro-F1 0.5714
+    epoch 15 val macro-F1 0.5713
+  [verification_timeline] fold 3/5, epoch 7, 3.8 min
+    epoch 1 val macro-F1 0.3642
+    epoch 2 val macro-F1 0.4341
+    epoch 3 val macro-F1 0.4299
+    epoch 4 val macro-F1 0.5111
+    epoch 5 val macro-F1 0.4838
+    epoch 6 val macro-F1 0.5229
+    epoch 7 val macro-F1 0.5323
+    epoch 8 val macro-F1 0.5431
+    epoch 9 val macro-F1 0.5014
+    epoch 10 val macro-F1 0.5119
+    epoch 11 val macro-F1 0.5397
+    epoch 12 val macro-F1 0.5571
+    epoch 13 val macro-F1 0.5544
+    epoch 14 val macro-F1 0.5500
+    epoch 15 val macro-F1 0.5500
+  [verification_timeline] fold 4/5, epoch 12, 3.8 min
+    epoch 1 val macro-F1 0.3402
+    epoch 2 val macro-F1 0.3697
+    epoch 3 val macro-F1 0.5349
+    epoch 4 val macro-F1 0.5271
+    epoch 5 val macro-F1 0.4644
+    epoch 6 val macro-F1 0.5408
+    epoch 7 val macro-F1 0.5440
+    epoch 8 val macro-F1 0.5656
+    epoch 9 val macro-F1 0.5560
+    epoch 10 val macro-F1 0.5843
+    epoch 11 val macro-F1 0.5689
+    epoch 12 val macro-F1 0.5844
+    epoch 13 val macro-F1 0.5628
+    epoch 14 val macro-F1 0.5676
+    epoch 15 val macro-F1 0.5747
+  [verification_timeline] fold 5/5, epoch 12, 3.8 min
+[verification_timeline] OOF macro-F1 0.5937
+[evidence_quality] pool 1343  dist {'Not Clear': np.int64(225), 'Clear': np.int64(1118)}
+    epoch 1 val macro-F1 0.5341
+    epoch 2 val macro-F1 0.5605
+    epoch 3 val macro-F1 0.6849
+    epoch 4 val macro-F1 0.6646
+    epoch 5 val macro-F1 0.6953
+    epoch 6 val macro-F1 0.6320
+    epoch 7 val macro-F1 0.6780
+    epoch 8 val macro-F1 0.6582
+    epoch 9 val macro-F1 0.6470
+    epoch 10 val macro-F1 0.6662
+    epoch 11 val macro-F1 0.6549
+    epoch 12 val macro-F1 0.6650
+    epoch 13 val macro-F1 0.6650
+    epoch 14 val macro-F1 0.6650
+    epoch 15 val macro-F1 0.6650
+  [evidence_quality] fold 1/5, epoch 5, 3.1 min
+    epoch 1 val macro-F1 0.6792
+    epoch 2 val macro-F1 0.5842
+    epoch 3 val macro-F1 0.6396
+    epoch 4 val macro-F1 0.6720
+    epoch 5 val macro-F1 0.6536
+    epoch 6 val macro-F1 0.6014
+    epoch 7 val macro-F1 0.7222
+    epoch 8 val macro-F1 0.7107
+    epoch 9 val macro-F1 0.6979
+    epoch 10 val macro-F1 0.7166
+    epoch 11 val macro-F1 0.7255
+    epoch 12 val macro-F1 0.7045
+    epoch 13 val macro-F1 0.6936
+    epoch 14 val macro-F1 0.6936
+    epoch 15 val macro-F1 0.6936
+  [evidence_quality] fold 2/5, epoch 11, 3.1 min
+    epoch 1 val macro-F1 0.6976
+    epoch 2 val macro-F1 0.5605
+    epoch 3 val macro-F1 0.7142
+    epoch 4 val macro-F1 0.6782
+    epoch 5 val macro-F1 0.6937
+    epoch 6 val macro-F1 0.6958
+    epoch 7 val macro-F1 0.7044
+    epoch 8 val macro-F1 0.6719
+    epoch 9 val macro-F1 0.6955
+    epoch 10 val macro-F1 0.6998
+    epoch 11 val macro-F1 0.6866
+    epoch 12 val macro-F1 0.6953
+    epoch 13 val macro-F1 0.7044
+    epoch 14 val macro-F1 0.7044
+    epoch 15 val macro-F1 0.7044
+  [evidence_quality] fold 3/5, epoch 3, 3.1 min
+/usr/local/lib/python3.12/dist-packages/torch/optim/lr_scheduler.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+    epoch 1 val macro-F1 0.6554
+    epoch 2 val macro-F1 0.7068
+    epoch 3 val macro-F1 0.1567
+    epoch 4 val macro-F1 0.1567
+    epoch 5 val macro-F1 0.4488
+    epoch 6 val macro-F1 0.4488
+    epoch 7 val macro-F1 0.7104
+    epoch 8 val macro-F1 0.7021
+    epoch 9 val macro-F1 0.6373
+    epoch 10 val macro-F1 0.7865
+    epoch 11 val macro-F1 0.7509
+    epoch 12 val macro-F1 0.6434
+    epoch 13 val macro-F1 0.7210
+    epoch 14 val macro-F1 0.7222
+    epoch 15 val macro-F1 0.7166
+  [evidence_quality] fold 4/5, epoch 10, 3.1 min
+    epoch 1 val macro-F1 0.7145
+    epoch 2 val macro-F1 0.6784
+    epoch 3 val macro-F1 0.7120
+    epoch 4 val macro-F1 0.7376
+    epoch 5 val macro-F1 0.7273
+    epoch 6 val macro-F1 0.6492
+    epoch 7 val macro-F1 0.7599
+    epoch 8 val macro-F1 0.6535
+    epoch 9 val macro-F1 0.6878
+    epoch 10 val macro-F1 0.7255
+    epoch 11 val macro-F1 0.7207
+    epoch 12 val macro-F1 0.7383
+    epoch 13 val macro-F1 0.7273
+    epoch 14 val macro-F1 0.7433
+    epoch 15 val macro-F1 0.7321
+  [evidence_quality] fold 5/5, epoch 7, 3.1 min
+[evidence_quality] OOF macro-F1 0.7366
+wrote /workspace/VeriPromiseESG/research/output/dedicated_heads_full_Dm_macbert_s77.md
+# Dedicated heads for all four subtasks (cascade, recipe submitted)
+
+Generated by `research/scripts/13_dedicated_heads_full.py`. Encoder `hfl/chinese-macbert-large`, 5-fold CV on train+val, 15 epochs, lr 4e-05, split seed 42, initialisation seed 77; test touched once. Each head is trained on the conditioning its label definition implies; the cascade at inference uses predicted upstream labels, so the annotation hierarchy holds by construction.
+
+| subtask | OOF macro-F1 | epoch per fold |
+|---|---:|---|
+| `promise_status` | 0.8120 | 2 6 4 4 9 |
+| `evidence_status` | 0.7498 | 4 4 5 4 4 |
+| `verification_timeline` | 0.5937 | 5 14 7 12 12 |
+| `evidence_quality` | 0.7366 | 5 11 3 10 7 |
+
+`overall` is the unweighted mean of the four task Macro-F1 scores (the paper's metric); `total` is the competition weighting.
+
+**overall (unweighted): 0.6303**
+
+| system | total | PS (.20) | ES (.30) | EQ (.35) | VT (.15) |
+|---|---:|---:|---:|---:|---:|
+| official LLM w/o RAG | 0.4956 | 0.7298 | 0.5969 | 0.3549 | 0.3090 |
+| official LLM w/ RAG | 0.5111 | 0.7152 | 0.5958 | 0.3599 | 0.4227 |
+| competition ensemble `ens_3way_tuned.csv` | 0.6384 | 0.8191 | 0.7132 | 0.4642 | 0.6545 |
+| **dedicated heads (this work)** | **0.6088** | 0.7956 | 0.6896 | 0.4369 | 0.5993 |
+| delta | **-0.0297** | -0.0235 | -0.0237 | -0.0273 | -0.0552 |
+
+Structural consistency rate: **100.0%** (0 violations of 2000), against 94.2% for the competition ensemble.
+
+== Dm_macbert_s77 done 2026-11-01 15:14:56
+== all done 2026-11-01 15:14:56
+EXIT 0

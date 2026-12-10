@@ -1,0 +1,175 @@
+{
+  "fields": {
+    "promise_status": {
+      "macro_f1": 0.7804924603932049,
+      "micro_f1": 0.885,
+      "weight": 0.2,
+      "report": {
+        "Yes": {
+          "precision": 0.8974358974358975,
+          "recall": 0.9692307692307692,
+          "f1-score": 0.9319526627218935,
+          "support": 325.0
+        },
+        "No": {
+          "precision": 0.7959183673469388,
+          "recall": 0.52,
+          "f1-score": 0.6290322580645161,
+          "support": 75.0
+        },
+        "accuracy": 0.885,
+        "macro avg": {
+          "precision": 0.8466771323914182,
+          "recall": 0.7446153846153847,
+          "f1-score": 0.7804924603932049,
+          "support": 400.0
+        },
+        "weighted avg": {
+          "precision": 0.8784013605442178,
+          "recall": 0.885,
+          "f1-score": 0.8751550868486352,
+          "support": 400.0
+        }
+      },
+      "report_text": "              precision    recall  f1-score   support\n\n         Yes       0.90      0.97      0.93       325\n          No       0.80      0.52      0.63        75\n\n    accuracy                           0.89       400\n   macro avg       0.85      0.74      0.78       400\nweighted avg       0.88      0.89      0.88       400\n"
+    },
+    "verification_timeline": {
+      "macro_f1": 0.5626275721407022,
+      "micro_f1": 0.585,
+      "weight": 0.15,
+      "report": {
+        "already": {
+          "precision": 0.625,
+          "recall": 0.43795620437956206,
+          "f1-score": 0.5150214592274678,
+          "support": 137.0
+        },
+        "within_2_years": {
+          "precision": 0.30434782608695654,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.4375,
+          "support": 9.0
+        },
+        "between_2_and_5_years": {
+          "precision": 0.5692307692307692,
+          "recall": 0.6788990825688074,
+          "f1-score": 0.6192468619246861,
+          "support": 109.0
+        },
+        "more_than_5_years": {
+          "precision": 0.5523809523809524,
+          "recall": 0.8285714285714286,
+          "f1-score": 0.6628571428571428,
+          "support": 70.0
+        },
+        "N/A": {
+          "precision": 0.7608695652173914,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.5785123966942148,
+          "support": 75.0
+        },
+        "accuracy": 0.585,
+        "macro avg": {
+          "precision": 0.562365822583214,
+          "recall": 0.6379742319928485,
+          "f1-score": 0.5626275721407022,
+          "support": 400.0
+        },
+        "weighted avg": {
+          "precision": 0.6153554208472687,
+          "recall": 0.585,
+          "f1-score": 0.57945444404005,
+          "support": 400.0
+        }
+      },
+      "report_text": "                       precision    recall  f1-score   support\n\n              already       0.62      0.44      0.52       137\n       within_2_years       0.30      0.78      0.44         9\nbetween_2_and_5_years       0.57      0.68      0.62       109\n    more_than_5_years       0.55      0.83      0.66        70\n                  N/A       0.76      0.47      0.58        75\n\n             accuracy                           0.58       400\n            macro avg       0.56      0.64      0.56       400\n         weighted avg       0.62      0.58      0.58       400\n"
+    },
+    "evidence_status": {
+      "macro_f1": 0.6612426524168084,
+      "micro_f1": 0.75,
+      "weight": 0.3,
+      "report": {
+        "Yes": {
+          "precision": 0.8395522388059702,
+          "recall": 0.8364312267657993,
+          "f1-score": 0.8379888268156425,
+          "support": 269.0
+        },
+        "No": {
+          "precision": 0.43902439024390244,
+          "recall": 0.6428571428571429,
+          "f1-score": 0.5217391304347826,
+          "support": 56.0
+        },
+        "N/A": {
+          "precision": 0.78,
+          "recall": 0.52,
+          "f1-score": 0.624,
+          "support": 75.0
+        },
+        "accuracy": 0.75,
+        "macro avg": {
+          "precision": 0.6861922096832909,
+          "recall": 0.6664294565409807,
+          "f1-score": 0.6612426524168084,
+          "support": 400.0
+        },
+        "weighted avg": {
+          "precision": 0.7723122952311613,
+          "recall": 0.75,
+          "f1-score": 0.7535909642943891,
+          "support": 400.0
+        }
+      },
+      "report_text": "              precision    recall  f1-score   support\n\n         Yes       0.84      0.84      0.84       269\n          No       0.44      0.64      0.52        56\n         N/A       0.78      0.52      0.62        75\n\n    accuracy                           0.75       400\n   macro avg       0.69      0.67      0.66       400\nweighted avg       0.77      0.75      0.75       400\n"
+    },
+    "evidence_quality": {
+      "macro_f1": 0.47049965932318877,
+      "micro_f1": 0.7125,
+      "weight": 0.35,
+      "report": {
+        "Clear": {
+          "precision": 0.8097345132743363,
+          "recall": 0.8169642857142857,
+          "f1-score": 0.8133333333333334,
+          "support": 224.0
+        },
+        "Not Clear": {
+          "precision": 0.3283582089552239,
+          "recall": 0.5,
+          "f1-score": 0.3963963963963964,
+          "support": 44.0
+        },
+        "Misleading": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "N/A": {
+          "precision": 0.7476635514018691,
+          "recall": 0.6106870229007634,
+          "f1-score": 0.6722689075630253,
+          "support": 131.0
+        },
+        "accuracy": 0.7125,
+        "macro avg": {
+          "precision": 0.4714390684078573,
+          "recall": 0.48191282715376227,
+          "f1-score": 0.47049965932318877,
+          "support": 400.0
+        },
+        "weighted avg": {
+          "precision": 0.7344305435028151,
+          "recall": 0.7125,
+          "f1-score": 0.7192383374971612,
+          "support": 400.0
+        }
+      },
+      "report_text": "              precision    recall  f1-score   support\n\n       Clear       0.81      0.82      0.81       224\n   Not Clear       0.33      0.50      0.40        44\n  Misleading       0.00      0.00      0.00         1\n         N/A       0.75      0.61      0.67       131\n\n    accuracy                           0.71       400\n   macro avg       0.47      0.48      0.47       400\nweighted avg       0.73      0.71      0.72       400\n"
+    }
+  },
+  "weighted_score": 0.6035403043879048,
+  "best_epoch": 6,
+  "best_model_path": "experiments/b3_p3/20261101_132120_C_roberta_s101/fold5/best_model.pt"
+}
