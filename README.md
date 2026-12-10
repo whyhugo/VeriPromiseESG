@@ -3,7 +3,7 @@
 AI CUP 2026「ESG 永續承諾驗證競賽」本隊（TEAM_10671，國立臺灣師範大學）的系統與後續研究。
 
 - **競賽**：Private Leaderboard 第 1 名（0.6538，官方加權分數；344 隊參賽）
-- **論文**：〈TEAM_10671 at the NTCIR-19 AI CUP-VeriPromiseESG Track: Multi-Task Ensembles and Label-Hierarchy Error Analysis for Traditional Chinese ESG Promise Verification〉，NTCIR-19（paper 80），最終稿 [`research/paper/final/NTCIR-19_paper_80.pdf`](research/paper/final/NTCIR-19_paper_80.pdf)
+- **論文**：〈TEAM_10671 at the NTCIR-19 AI CUP-VeriPromiseESG Track: Multi-Task Ensembles and Label-Hierarchy Error Analysis for Traditional Chinese ESG Promise Verification〉，收錄於 NTCIR-19 AI Cup 論文集（2026 年 12 月，東京）：[官方 PDF](https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings19/pdf/ai_cup/08-AICUP-AICUP-WangH.pdf)；repo 內副本 [`research/paper/final/NTCIR-19_paper_80.pdf`](research/paper/final/NTCIR-19_paper_80.pdf)
 - **作者**：Hugo Hsiu-Yu Wang、Chao-Hung Cheng、De-En Lin、Xin-Shao Hon
 
 ## 任務
@@ -49,8 +49,11 @@ AI CUP 2026「ESG 永續承諾驗證競賽」本隊（TEAM_10671，國立臺灣�
 @inproceedings{wang2026team10671,
   title     = {{TEAM\_10671} at the {NTCIR-19} {AI CUP-VeriPromiseESG} Track: Multi-Task Ensembles and Label-Hierarchy Error Analysis for Traditional Chinese {ESG} Promise Verification},
   author    = {Wang, Hugo Hsiu-Yu and Cheng, Chao-Hung and Lin, De-En and Hon, Xin-Shao},
-  booktitle = {Proceedings of the 19th NTCIR Conference on Evaluation of Information Access Technologies},
-  year      = {2026}
+  booktitle = {Proceedings of the 19th NTCIR Conference on Evaluation of Information Access Technologies (AI Cup)},
+  address   = {Tokyo, Japan},
+  month     = dec,
+  year      = {2026},
+  url       = {https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings19/pdf/ai_cup/08-AICUP-AICUP-WangH.pdf}
 }
 ```
 
@@ -167,3 +170,7 @@ python3 scripts/predict_test.py \
 | `--max-len` | 384 | tokenizer 截斷長度 |
 | `--class-weight` | balanced | 對抗類別不平衡 |
 | `--seed` | 42 | 固定亂數（含 CV 切分），確保可重現 |
+
+## 授權
+
+程式碼以 MIT License 釋出（見 `LICENSE`）。`data/` 的競賽資料集與 `research/data/raw/` 的外部資料集，版權屬原提供者，不在此授權範圍內。
