@@ -41,7 +41,8 @@ AI CUP 2026「ESG 永續承諾驗證競賽」本隊（TEAM_10671，國立臺灣�
 | `data/` | 官方資料集與欄位定義（`DATA.md`） |
 | `notebooks/` | 主辦方提供的 baseline notebook |
 | `research/paper/` | NTCIR-19 論文：最終稿、投稿版、LaTeX 原始檔、海報用圖 |
-| `research/` 其他 | 論文實驗腳本與結果、另外兩條研究線，見 [`research/README.md`](research/README.md) |
+| `experiments/rev_s*`、`b2_p*`、`b3_p*` | 三批 RunPod 實驗的原始紀錄（不含模型權重），見 `research/paper/EXPERIMENT_LOG.md` |
+| `research/` 其他 | 論文的實驗腳本、結果與 RunPod 批次腳本，見 [`research/README.md`](research/README.md) |
 
 ## 引用
 
@@ -173,4 +174,4 @@ python3 scripts/predict_test.py \
 
 ## 授權
 
-程式碼以 MIT License 釋出（見 `LICENSE`）。`data/` 的競賽資料集與 `research/data/raw/` 的外部資料集，版權屬原提供者，不在此授權範圍內。
+程式碼以 MIT License 釋出（見 `LICENSE`）。`data/` 的競賽資料集版權屬原提供者，不在此授權範圍內。
