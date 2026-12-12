@@ -10,5 +10,3 @@
 | Chen et al. 2023. Multi-Lingual ESG Impact Type Identification. FinNLP 2023. | https://aclanthology.org/2023.finnlp-2.6/ | 同上 |
 | Chen et al. 2024. Multi-Lingual ESG Impact Duration Inference. FinNLP-KDF-ECONLP 2024. | https://aclanthology.org/2024.finnlp-1.22/ | 同上 |
 | NTCIR-18 AI CUP special session 的三篇隊伍論文（HsuH、ChaoC、ChiuY） | NTCIR-18 線上論文集的 AI CUP 部分：https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings18/AI_CUP/toc_ai_cup.html | 同類論文的寫作格式參考 |
-| Chuang et al. 2025. Learning to Route LLMs with Confidence Tokens. ICML 2025. | https://proceedings.mlr.press/v267/chuang25b.html | C 線重做的 Self-REF 方法 |
-| Meng et al. 2024. SimPO: Simple Preference Optimization with a Reference-Free Reward. NeurIPS 2024. | https://arxiv.org/abs/2405.14734 | C 線考慮過但未採用的方法 |
